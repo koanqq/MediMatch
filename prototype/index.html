@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PillPal – klickbarer Prototyp</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
+button{font:inherit;font-weight:600;min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;cursor:pointer}
+button:focus-visible,input:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2px}
+#demo{width:100%;max-width:560px;background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#demo p{margin:0;flex:1 1 100%;font-weight:700}
+#demo button{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+#demo button.l{background:#fff;color:#1a1a1a}
+#ph{position:relative;width:390px;height:844px;background:#fff;border-radius:40px;box-shadow:0 0 0 10px #1a1a1a;overflow:hidden;display:flex;flex-direction:column;font-size:16px;flex:none;margin:10px 0}
+#ph.big{font-size:19px}
+.hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:2px solid #1a1a1a}
+.hd h1{margin:0;font-size:1.25em}
+#mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#mn button{width:100%;text-align:left}
+#ac{flex:none;padding:12px 16px;border-top:2px solid #1a1a1a;display:grid;gap:8px}
+#ac:empty{display:none}
+#ac button.p{min-height:56px;font-size:1.1em}
+button.p{background:#0b4f9c;color:#fff}
+button.dn{background:#0b4d22;border-color:#0b4d22;color:#fff}
+button.dng{color:#7a0c0c;border-color:#7a0c0c}
+button[aria-pressed=true]{background:#0b4f9c;color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tb{flex:none;display:flex;border-top:2px solid #1a1a1a}
+#tb button{flex:1;min-width:0;height:64px;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;background:#fff;color:#1a1a1a}
+#tb button[aria-current]{background:#dce8f7;border-top:4px solid #0b4f9c;color:#06305f;font-weight:800;text-decoration:underline}
+p{margin:0}.mut{color:#4a4a4a}h2{margin:0;font-size:1.2em}
+.box{padding:12px;border-radius:12px;border:2px solid;font-weight:600}
+.g{background:#e3f3e8;color:#0b4d22;border-color:#0b4d22}
+.r{background:#fde7e7;color:#7a0c0c;border-color:#7a0c0c}
+.i{background:#e8f0fb;color:#0b3d7a;border-color:#0b3d7a}
+.card{border:3px solid #0b4f9c;border-radius:16px;padding:20px;text-align:center}
+.tm{font-size:2.4em;font-weight:800}.nm{font-size:1.4em}
+label{font-weight:600}
+input{font:inherit;min-height:48px;padding:8px 12px;border:2px solid #1a1a1a;border-radius:8px;width:100%}
+#t{position:absolute;left:16px;right:16px;bottom:150px;background:#1a1a1a;color:#fff;padding:12px;border-radius:12px;font-weight:600;z-index:5}
+#ov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9}
+#t[hidden],#ov[hidden]{display:none}
+</style></head><body>
+<div id="demo"><p>Demo-Leiste (simuliert Push-Benachrichtigungen)</p>
+<button data-a="dRem">🔔 Erinnerung auslösen</button>
+<button data-a="dMiss">⚠ Dosis verpasst auslösen</button>
+<button class="l" data-a="reset">↺ Zurücksetzen</button></div>
+<div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="ov" hidden></div><div id="t" role="status" hidden></div></div>
+<script>
+const $=s=>document.querySelector(s),b=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
+const MED=[['Ramipril 5 mg','08:00'],['Metformin 500 mg','13:00'],['Simvastatin 20 mg','20:00']],WT=[15,30,60],RM=['Ton und Vibration','Nur Vibration','Nur Ton'],X={1:0,3:2};
+let S,seen;
+const init=()=>({role:null,st:['welcome'],setup:0,taken:[1,0,0],at:['08:05','',''],rem:0,miss:null,done:0,link:1,shS:1,shV:1,rng:7,wk:0,inv:0,rm:0,wt:1,big:0,call:0});
+const nx=()=>S.taken.indexOf(0),tg=(a,l,v)=>b(a,`${l}: ${v?'✓ An':'✗ Aus'}`),
+dl=i=>new Date(2026,11,10-i).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+function toast(m){const t=$('#t');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3000)}
+function rows(){let h='';for(let i=0;i<S.rng;i++){let bad,t;
+if(i==0){bad=S.miss!==null;t=`Heute: bisher ${S.taken.filter(Boolean).length} von 3 genommen${bad?`. Verpasst: ${MED[S.miss][0]} (${MED[S.miss][1]})`:''}`}
+else if(i in X){bad=1;t=`${dl(i)}: 2 von 3 genommen. Verpasst: ${MED[X[i]][0]} (${MED[X[i]][1]})`}
+else{bad=0;t=`${dl(i)}: 3 von 3 genommen`}
+h+=`<div class="box ${bad?'r':'g'}">${bad?'✗':'✓'} ${t}</div>`}return h}
+const V={
+welcome:()=>['<p>Willkommen bei PillPal. Wie möchtest du die App nutzen? Du wählst nur einmal.</p>',b('role:p','Ich nehme Medikamente','p')+b('role:a','Ich unterstütze jemanden','p')],
+heute:()=>{const n=nx();return[(S.rem?'<div class="box i">🔔 Erinnerung: Jetzt fällig</div>':'')+(n<0?'<div class="box g">✓ Alles erledigt. Heute ist nichts mehr einzunehmen.</div>':`<p class="mut">Nächste Einnahme</p><div class="card"><div class="tm">${MED[n][1]} Uhr</div><div class="nm">${MED[n][0]}</div></div>`)+`<p>${MED.map((m,i)=>(S.taken[i]?'✓ ':'○ ')+m[1]).join(' · ')}</p>`,n<0?b('','Alles erledigt ✓','p dn'):b('snz','In 15 Min. erinnern')+b('take','Eingenommen','p')]},
+plan:()=>[(S.wk?[1,2,3,4,5,6,7].map(i=>`<div class="box i">${dl(-i)}: ${MED.map(m=>m[1]).join(' · ')} Uhr</div>`).join(''):MED.map((m,i)=>`<div class="box ${S.taken[i]?'g':'i'}">${S.taken[i]?'✓ genommen':'○ offen'} · ${m[1]} Uhr<br>${m[0]}</div>`).join(''))+'<p class="mut">Stand: 10.12.2026 · aktualisiert von der Praxis</p>',b('wk',S.wk?'Heute anzeigen':'Woche anzeigen','p')],
+verlauf:()=>[!S.link?'<div class="box i">Keine Verbindung zu Jürgen.</div>':!S.shV?'<div class="box i">Jürgen teilt den Verlauf derzeit nicht.</div>':rows()+(S.rng>7?'<p class="mut">Demo: ältere Tage mit vollständiger Einnahme.</p>':''),`<div class="seg"><button data-a="r7" aria-pressed="${S.rng==7}">${S.rng==7?'✓ ':''}7 Tage</button><button data-a="r30" aria-pressed="${S.rng==30}">${S.rng==30?'✓ ':''}30 Tage</button></div>`+b('call','📞 Anrufen')],
+status:()=>{if(!S.link)return['<div class="box i">Keine Verbindung zu Jürgen. Verbinde dich zuerst.</div>',b('manage','Verbindung herstellen','p')];
+const call=b('call','📞 Anrufen','p'),h='<h2>Jürgen Mertens</h2>';
+if(!S.shS)return[h+'<div class="box i">Jürgen teilt Status und Warnungen derzeit nicht.</div>',call];
+if(S.miss!==null){const m=MED[S.miss];return[h+`<div class="box r">✗ Dosis verpasst<br>${m[0]}, fällig ${m[1]} Uhr<br>Keine Bestätigung nach ${WT[S.wt]} Min.</div>`+(S.done?'<div class="box g">✓ Erledigt: Du hast dich gekümmert.</div>':''),(S.done?'':b('done','Als erledigt markieren'))+call]}
+const l=S.taken.lastIndexOf(1);
+return[h+`<div class="box g">✓ Alles genommen<br>${l<0?'Heute noch keine Einnahme':`Letzte Einnahme: ${MED[l][0]}, ${S.at[l]} Uhr`}</div>`,call]},
+verbinden:()=>S.role=='p'?[`<div class="box i">${S.link?'Verbunden mit: Nadine Berger':'Keine Verbindung'}</div>`+(S.inv?'<div class="box g" role="status">Einladungscode: <b>4821 7390</b><br>Nadine gibt ihn in ihrer Ansicht ein.</div>':'')+tg('shS','Status und Warnungen teilen',S.shS)+tg('shV','Verlauf teilen',S.shV)+(S.link?b('end','Verbindung beenden','dng'):''),b('inv','Einladung erstellen','p')]
+:[(S.setup?'<p>Gib den Code ein, den Jürgen dir geschickt hat.</p>':`<div class="box i">${S.link?'Verbunden mit: Jürgen Mertens':'Keine Verbindung'}</div>`)+'<label for="cd">Einladungscode</label><input id="cd" value="4821 7390" inputmode="numeric">',b('connect','Code eingeben und verbinden','p')+(S.link&&!S.setup?b('end','Verbindung beenden','dng'):'')],
+einst:()=>S.role=='p'?[`<div class="box i">Erinnerung: ${RM[S.rm]}</div>`+tg('big','Schrift größer',S.big)+b('sw','Rolle wechseln'),b('rm','Erinnerung anpassen','p')]
+:[`<div class="box i">Warnung nach ${WT[S.wt]} Min. ohne Bestätigung</div>`+b('manage','Verbindung verwalten')+b('sw','Rolle wechseln'),b('wt','Wartezeit der Warnung anpassen','p')]};
+function render(){const cur=S.st.at(-1),p=S.role=='p',[c,a]=V[cur](),tb=S.role&&!S.setup&&cur!='welcome',
+T={welcome:'Willkommen',heute:'Heute',plan:'Mein Plan',verlauf:'Verlauf',status:'Status',verbinden:p?'Familie':'Verbindung',einst:'Einstellungen'}[cur],
+tabs=p?[['heute','🏠','Heute'],['plan','💊','Plan'],['verbinden','👪','Familie'],['einst','⋯','Mehr']]:[['status','📊','Status'],['verlauf','📅','Verlauf'],['einst','⋯','Mehr']];
+$('#ph').className=S.big?'big':'';
+$('#hd').innerHTML=b('back','← Zurück')+`<h1 tabindex="-1">${T}</h1>`;
+$('#mn').innerHTML=c;$('#ac').innerHTML=a;
+$('#tb').innerHTML=tb?tabs.map(([id,i,l])=>`<button data-a="tab:${id}"${cur==id||(id=='einst'&&cur=='verbinden'&&!p)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join(''):'';
+$('#ov').hidden=!S.call;
+$('#ov').innerHTML=S.call?`<div class="hd">${b('back','← Zurück')}<h1>Telefon (extern)</h1></div><div style="padding:24px;display:grid;gap:12px"><div class="card"><div class="tm" aria-hidden="true">📞</div><div class="nm">Anruf bei Jürgen Mertens</div></div><p>Demo: Hier übernimmt die Telefon-App des Smartphones. Mit „Zurück“ geht es zu PillPal.</p></div>`:'';
+if(cur!=seen){seen=cur;$('h1').focus()}}
+function act(a){const[k,v]=a.split(':'),st0=S.role=='p'?'heute':'status',due=()=>{if(nx()<0)S.taken[1]=0};
+({role:()=>{S.role=v;if(v=='p'){S.setup=0;S.st=['heute']}else{S.setup=1;S.st=['welcome','verbinden']}},
+tab:()=>{S.st=v==st0?[st0]:[st0,v]},
+back:()=>{if(S.call)S.call=0;else if(S.st.length>1)S.st.pop();else toast('Prototyp: Hier würde die App in den Hintergrund wechseln.')},
+take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}toast('✓ Einnahme bestätigt: '+MED[n][0])}},
+snz:()=>{S.rem=0;toast('Erinnerung in 15 Minuten')},
+wk:()=>S.wk=!S.wk,r7:()=>S.rng=7,r30:()=>S.rng=30,call:()=>S.call=1,done:()=>S.done=1,
+inv:()=>{S.inv=1;toast('Einladung erstellt')},shS:()=>S.shS=!S.shS,shV:()=>S.shV=!S.shV,
+end:()=>{S.link=0;S.inv=0;toast('Verbindung beendet')},
+connect:()=>{S.link=1;S.setup=0;S.st=['status'];toast('Verbunden mit Jürgen Mertens')},
+rm:()=>S.rm=(S.rm+1)%3,wt:()=>S.wt=(S.wt+1)%3,big:()=>S.big=!S.big,manage:()=>S.st.push('verbinden'),
+sw:()=>{S.role=null;S.setup=0;S.st=['welcome']},
+dRem:()=>{S.role='p';S.setup=0;due();S.rem=1;S.call=0;S.st=['heute'];toast('🔔 Push: Zeit für '+MED[nx()][0])},
+dMiss:()=>{S.role='a';S.setup=0;due();S.miss=nx();S.done=0;S.call=0;S.st=['status'];toast('🔔 Push: Dosis verpasst – '+MED[S.miss][0])},
+reset:()=>S=init()}[k]||(()=>{}))();render()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a)});
+S=init();render();
+</script></body></html>
