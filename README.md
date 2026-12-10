@@ -35,10 +35,14 @@ Target facilities in the EU, UK, US, Canada and Australia. Estimated potential a
 
 ## Click prototype
 
-A clickable smartphone prototype (English UI; the German version is on the [`german`](https://github.com/koanqq/MediMatch/tree/german) branch) is in [`prototype/index.html`](prototype/index.html).
+A clickable smartphone prototype, available in **English** and **German**. Pick your language: [choose on the start page](https://koanqq.github.io/MediMatch/prototype/), or use the links below.
 
-- **Try it online:** https://koanqq.github.io/MediMatch/prototype/
-- **Run locally:** download `prototype/index.html` and open it in any browser. No installation needed.
+| | 🇬🇧 English | 🇩🇪 Deutsch |
+|---|---|---|
+| Try it online | [Open](https://koanqq.github.io/MediMatch/prototype/en/) | [Öffnen](https://koanqq.github.io/MediMatch/prototype/de/) |
+| File | [`prototype/en/index.html`](prototype/en/index.html) | [`prototype/de/index.html`](prototype/de/index.html) |
+
+**Run locally:** download the file for your language and open it in any browser. No installation needed.
 
 The prototype was built during the course's "From Idea to Click Prototype" session (PillPal exercise) and shows medication reminders, a medication plan, intake history, and a carer view with missed-dose alerts. The demo bar at the top simulates push notifications.
 
