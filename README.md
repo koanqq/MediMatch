@@ -37,7 +37,7 @@ Target facilities in the EU, UK, US, Canada and Australia. Estimated potential a
 
 A clickable smartphone prototype (German UI) is in [`prototype/index.html`](prototype/index.html).
 
-- **Try it online:** https://koanqq.github.io/medimatch/prototype/
+- **Try it online:** https://koanqq.github.io/MediMatch/prototype/
 - **Run locally:** download `prototype/index.html` and open it in any browser. No installation needed.
 
 The prototype was built during the course's "From Idea to Click Prototype" session (PillPal exercise) and shows medication reminders, a medication plan, intake history, and a carer view with missed-dose alerts. The demo bar at the top simulates push notifications.
