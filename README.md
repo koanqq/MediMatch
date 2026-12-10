@@ -35,7 +35,7 @@ Target facilities in the EU, UK, US, Canada and Australia. Estimated potential a
 
 ## Click prototype
 
-A clickable smartphone prototype (English UI; the German version is on the [`german`](../../tree/german) branch) is in [`prototype/index.html`](prototype/index.html).
+A clickable smartphone prototype (English UI; the German version is on the [`german`](https://github.com/koanqq/MediMatch/tree/german) branch) is in [`prototype/index.html`](prototype/index.html).
 
 - **Try it online:** https://koanqq.github.io/MediMatch/prototype/
 - **Run locally:** download `prototype/index.html` and open it in any browser. No installation needed.
