@@ -12,15 +12,15 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 
 ## How MediMatch works
 
-1. **Select patient** – the nurse opens the patient's medication profile (sorted by room or alphabetically).
-2. **3D blister pack** – MediMatch shows a 3D model of how the patient's blister pack should look, with medication names and dosages.
-3. **Automatic checks** – the app flags irregularities, warnings and hints (e.g. a dose reduced too fast, or a missing evening dose).
-4. **Pack and verify** – the nurse packs the blister exactly as shown on screen.
-5. **Document** – the administration is recorded and the next patient's pack is shown.
+1. **Select patient** – the nurse opens the patient's prescription (sorted by room or alphabetically).
+2. **Automatic checks** – the app flags irregularities, warnings and hints (e.g. a dose reduced too fast, or a missing evening dose).
+3. **See each medication** – for every medication due, the screen shows what it looks like and how many to give.
+4. **Fill the basket and swipe** – the nurse puts the medication into the patient's basket and swipes left or right to move to the next one.
+5. **Document** – the distribution is recorded and the next patient is shown.
 
 ## Technical concept
 
-- **Mobile scanning:** barcode scanning to identify medication packages (for the 3D model and inventory).
+- **Mobile scanning:** barcode scanning to identify medication packages (to confirm the right medication and for inventory).
 - **Medication database:** medication information and patient medication plans.
 - **Automated controls:** comparison of prepared vs. prescribed medication (may fall under the EU MDR).
 - **Documentation:** secure recording of medication administration, integrated with the hospital information system (HIS).
@@ -44,13 +44,12 @@ A clickable smartphone prototype, available in **English** and **German**. Pick 
 
 **Run locally:** download the file for your language and open it in any browser. No installation needed.
 
-The prototype shows the MediMatch nurse workflow on one ward shift with demo patients:
+The prototype shows how hospital nurses use MediMatch during a medication round (demo patients, morning round):
 
-1. **Patient list** sorted by room or alphabetically, with status (to prepare, check needed, done).
-2. **Patient profile** with the medication plan and automatic checks (e.g. a dose reduced too fast, a missing evening dose). The nurse acknowledges the warning or asks the physician.
-3. **3D blister pack** showing exactly how today's pack (morning, noon, evening, night) should look.
-4. **Barcode scanning** of each package against the prescription, including a wrong-strength example.
-5. **Packing** each compartment as shown, then **documentation** of the administration and a jump to the next patient.
+1. **Round overview:** patients sorted by room or alphabetically, with status (basket to fill, check needed, done).
+2. **Prescription:** what each patient is prescribed now and later today, with automatic checks (e.g. a dose reduced too fast, a missing evening dose) that the nurse acknowledges or sends to the physician.
+3. **Fill the basket, one medication at a time:** a card shows what the medication looks like (shape, colour, imprint) and how many to give. Once it is in the patient's basket, the nurse swipes left or right to get the next one.
+4. **Documentation** of the filled basket, then on to the next patient.
 
 Notifications (e.g. a prescription change) appear in the area above the phone, stay for 8 seconds, and disappear when clicked.
 

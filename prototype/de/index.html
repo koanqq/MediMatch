@@ -6,7 +6,7 @@
 body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
 button{font:inherit;font-weight:600;min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2px}
+button:focus-visible,h1:focus-visible,.sw:focus-visible{outline:3px solid #b35900;outline-offset:2px}
 #demo{width:100%;max-width:560px;min-height:84px;display:flex;align-items:center}
 #demo .nt{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:ntin .3s ease-out}
 #demo .nt .ic{font-size:1.6em}#demo .nt small{display:block;font-weight:400;color:#4a4a4a}
@@ -16,7 +16,7 @@ button:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2
 .hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:2px solid #1a1a1a}
 .hd button{margin-left:-8px}
 .hd h1{margin:0;font-size:1.25em}
-#mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-x:hidden}
 #mn>button{width:100%;text-align:left}
 #ac{flex:none;padding:12px 16px;border-top:2px solid #1a1a1a;display:grid;gap:8px}
 #ac:empty{display:none}
@@ -24,8 +24,7 @@ button:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2
 button.p{background:#0b4f9c;color:#fff}
 button.dn{background:#0b4d22;border-color:#0b4d22;color:#fff}
 button[aria-pressed=true]{background:#0b4f9c;color:#fff}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg,.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #tb{flex:none;display:flex;border-top:2px solid #1a1a1a}
 #tb button{flex:1;min-width:0;height:64px;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;background:#fff;color:#1a1a1a}
 #tb button[aria-current]{background:#dce8f7;border-top:4px solid #0b4f9c;color:#06305f;font-weight:800;text-decoration:underline}
@@ -37,17 +36,22 @@ p{margin:0}.mut{color:#4a4a4a}h2{margin:0;font-size:1.2em}
 .i{background:#e8f0fb;color:#0b3d7a;border-color:#0b3d7a}
 .pt{display:flex;flex-direction:column;gap:2px}.pt small{font-weight:500}
 .logo{font-size:2em;font-weight:800;color:#0b4f9c;text-align:center;margin-top:24px}
-.med{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid #1a1a1a;border-radius:12px}
-.med .sc{margin-left:auto;font-weight:700}
-.dot{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,#fff8 0,#fff0 45%),var(--c)}
-.bl{perspective:700px;padding:8px 0}
-.bl3{transform:rotateX(28deg);transform-origin:50% 80%;background:linear-gradient(#e9edf3,#c9d1dc);border:2px solid #8a95a5;border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;box-shadow:0 18px 18px -10px rgba(0,0,0,.35)}
-.cp{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#fdfdfd,#dfe4ea);box-shadow:inset 0 -4px 8px rgba(0,0,0,.18),inset 0 3px 4px #fff;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:6px;position:relative}
-.cp.done{outline:3px solid #0b4d22}
-.cp .dot{width:22px;height:22px;box-shadow:0 3px 3px rgba(0,0,0,.3)}
-.lb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.8em;font-weight:700;padding:0 10px}
-.cam{border:3px dashed #0b4f9c;border-radius:16px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f4f7fb;color:#0b3d7a;font-weight:700}
-.bc{font-size:2.2em;letter-spacing:-2px}
+.med{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid #1a1a1a;border-radius:12px}
+.med .q{margin-left:auto;font-weight:700;white-space:nowrap}
+.med.off{opacity:.5}
+.pill{flex:none;display:inline-block;border:1px solid rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 45%),var(--c);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.pill.round{width:26px;height:26px;border-radius:50%}
+.pill.oval{width:34px;height:22px;border-radius:50%}
+.pill.oblong{width:40px;height:18px;border-radius:9px}
+.pill.capsule{width:42px;height:18px;border-radius:9px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 45%),linear-gradient(90deg,var(--c) 50%,var(--c2) 50%)}
+.cardp .pill{transform:scale(3);margin:36px 0}
+.stage{position:relative}
+.sw{position:relative;border:3px solid #0b4f9c;border-radius:20px;padding:20px;text-align:center;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15);touch-action:pan-y;user-select:none;cursor:grab;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sw.anim{transition:transform .25s ease-out,opacity .25s}
+.sw .nm{font-size:1.5em;font-weight:800}.sw .qt{font-size:1.2em;font-weight:700;color:#0b4d22}
+.sw .bk{margin-top:8px;padding:8px 12px;border-radius:10px;background:#e8f0fb;color:#0b3d7a;font-weight:700}
+.prog{display:flex;justify-content:center;gap:8px}.prog i{width:12px;height:12px;border-radius:50%;background:#c4ccd8}.prog i.d{background:#0b4d22}.prog i.c{background:#0b4f9c;transform:scale(1.3)}
+.hint{text-align:center;font-weight:700;color:#0b3d7a}
 #t{position:absolute;left:16px;right:16px;bottom:150px;background:#1a1a1a;color:#fff;padding:12px;border-radius:12px;font-weight:600;z-index:5}
 </style></head><body>
 <div id="demo" role="region" aria-label="Benachrichtigungen" aria-live="polite"></div>
@@ -55,55 +59,64 @@ p{margin:0}.mut{color:#4a4a4a}h2{margin:0;font-size:1.2em}
 <script>
 const LANG='de';
 const D={
-en:{slots:['Morning','Noon','Evening','Night'],title:{welcome:'MediMatch',list:'Patients',patient:'Patient',blister:'3D blister pack',scan:'Scan packages',pack:'Pack blister',doc:'Documentation',log:'Records',more:'More'},
-tabs:['Patients','Records','More'],back:'← Back',
-welcome:'Medication safety for nursing staff',ward:'Ward 3B · Early shift',demo:'Prototype · demo data only',start:'Start shift',
-sortRoom:'By room',sortAZ:'A–Z',room:'Room',years:'years',stTodo:'○ To prepare',stWarn:'⚠ Check needed',stDone:'✓ Packed and documented',
-allDone:'✓ All blister packs for this shift are done.',
-meds:'Medication plan',openBl:'Open 3D blister pack',warnR:'⚠ Warning',warnY:'ⓘ Hint',ask:'Ask physician',ackB:'Acknowledge',asked:'✓ Physician asked. Continue as prescribed.',acked:'✓ Acknowledged',
+en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Fill basket',doc:'Documentation',log:'Records',more:'More'},
+tabs:['Round','Records','More'],back:'← Back',
+welcome:'Medication distribution for hospital nursing staff',ward:'Ward 3B · Morning round 08:00',demo:'Prototype · demo data only',start:'Start round',
+sortRoom:'By room',sortAZ:'A–Z',room:'Room',years:'years',medsNow:'meds now',stTodo:'○ Basket to fill',stWarn:'⚠ Check needed',stDone:'✓ Basket filled and documented',
+allDone:'✓ All baskets for this round are done.',
+nowRound:'Now (morning round)',laterRound:'Other times today',startFill:'Start filling basket',
+warnR:'⚠ Warning',warnY:'ⓘ Hint',ask:'Ask physician',ackB:'Acknowledge',asked:'✓ Physician asked. Continue as prescribed.',acked:'✓ Acknowledged',
 needAck:'Please handle the warning first.',sent:'Message sent to the ward physician',
-blInfo:'This is how today\'s blister pack should look.',toScan:'Scan packages',
-camHint:'Point the camera at the package barcode',scanNext:'Scan next package',scanAgain:'Scan again',
-ok:'✓ matches the prescription',wrong:(a,b)=>`✗ Wrong package: ${a} scanned, ${b} prescribed. Use the correct package.`,allScanned:'✓ All packages verified.',toPack:'Pack blister',
-packInfo:'Fill each compartment exactly as shown, then tap it.',packed:'Blister packed as shown',
-docInfo:'Check the summary and save the documentation.',patientL:'Patient',time:'Time',checks:'Checks',scans:'Barcode scans',allOk:'all verified',
-save:'Save documentation',saved:'Documentation saved',next:'Next patient',toList:'Back to patient list',
-logEmpty:'No documentation yet this shift.',logEntry:'blister packed and documented',
-big:'Larger text',on:'✓ On',off:'✗ Off',end:'End shift',bgToast:'Prototype: the app would move to the background here.',
-nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their blister pack`],dismiss:'Tap to dismiss',
+of:(a,b)=>`Medication ${a} of ${b}`,into:n=>`Put into the basket of ${n}`,swipe:'Swipe left or right when it is in the basket',
+prev:'← Previous',nextB:'In basket, next →',lastB:'In basket, finish ✓',tab:n=>n==1?'1 tablet':n+' tablets',caps:n=>n==1?'1 capsule':n+' capsules',
+complete:'✓ Basket complete',checkAll:'All medications for this round are in the basket.',toDoc:'Continue to documentation',
+docInfo:'Check the summary and save the documentation.',patientL:'Patient',time:'Time',checks:'Checks',inBasket:'In basket',
+save:'Save documentation',saved:'Documentation saved',next:'Next patient',toList:'Back to round',
+logEmpty:'No documentation yet this round.',logEntry:'basket filled and documented',
+big:'Larger text',on:'✓ On',off:'✗ Off',end:'End round',bgToast:'Prototype: the app would move to the background here.',
+nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their medication`],dismiss:'Tap to dismiss',
 after:'after surgery',firstStay:'first hospital stay',dementia:'early-stage dementia',epilepsy:'epilepsy, multiple chronic conditions',
 w0:'Lacosamid is reduced too fast: yesterday 200 mg per dose, today 100 mg. This could cause epileptic seizures.',
-w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitors are usually given twice a day.'},
-de:{slots:['Morgens','Mittags','Abends','Nachts'],title:{welcome:'MediMatch',list:'Patient:innen',patient:'Patient:in',blister:'3D-Blister',scan:'Packungen scannen',pack:'Blister befüllen',doc:'Dokumentation',log:'Protokoll',more:'Mehr'},
-tabs:['Patient:innen','Protokoll','Mehr'],back:'← Zurück',
-welcome:'Medikationssicherheit für Pflegekräfte',ward:'Station 3B · Frühdienst',demo:'Prototyp · nur Demodaten',start:'Schicht starten',
-sortRoom:'Nach Zimmer',sortAZ:'A–Z',room:'Zimmer',years:'Jahre',stTodo:'○ Vorzubereiten',stWarn:'⚠ Prüfung nötig',stDone:'✓ Befüllt und dokumentiert',
-allDone:'✓ Alle Blister dieser Schicht sind erledigt.',
-meds:'Medikationsplan',openBl:'3D-Blister öffnen',warnR:'⚠ Warnung',warnY:'ⓘ Hinweis',ask:'Arzt/Ärztin fragen',ackB:'Zur Kenntnis genommen',asked:'✓ Arzt/Ärztin gefragt. Weiter wie verordnet.',acked:'✓ Zur Kenntnis genommen',
+w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitors are usually given twice a day.',
+shape:{round:'round',oval:'oval',oblong:'oblong',capsule:'capsule'},col:{white:'white',dyellow:'dark yellow',blue:'blue',yellow:'yellow',pink:'pink',lblue:'light blue',redwhite:'red and white'},
+fmt:(c,s,k)=>k?`${c} ${s}`:`${c}, ${s} tablet`,q:['“','”'],look:'Looks like:'},
+de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Korb befüllen',doc:'Dokumentation',log:'Protokoll',more:'Mehr'},
+tabs:['Runde','Protokoll','Mehr'],back:'← Zurück',
+welcome:'Medikamentenverteilung für Pflegekräfte im Krankenhaus',ward:'Station 3B · Morgenrunde 08:00',demo:'Prototyp · nur Demodaten',start:'Runde starten',
+sortRoom:'Nach Zimmer',sortAZ:'A–Z',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',stTodo:'○ Korb befüllen',stWarn:'⚠ Prüfung nötig',stDone:'✓ Korb befüllt und dokumentiert',
+allDone:'✓ Alle Körbe dieser Runde sind erledigt.',
+nowRound:'Jetzt (Morgenrunde)',laterRound:'Andere Zeiten heute',startFill:'Korb befüllen',
+warnR:'⚠ Warnung',warnY:'ⓘ Hinweis',ask:'Arzt/Ärztin fragen',ackB:'Zur Kenntnis genommen',asked:'✓ Arzt/Ärztin gefragt. Weiter wie verordnet.',acked:'✓ Zur Kenntnis genommen',
 needAck:'Bitte zuerst die Warnung bearbeiten.',sent:'Nachricht an Stationsarzt/-ärztin gesendet',
-blInfo:'So sollte der heutige Blister aussehen.',toScan:'Packungen scannen',
-camHint:'Kamera auf den Barcode der Packung richten',scanNext:'Nächste Packung scannen',scanAgain:'Erneut scannen',
-ok:'✓ stimmt mit der Verordnung überein',wrong:(a,b)=>`✗ Falsche Packung: ${a} gescannt, ${b} verordnet. Bitte richtige Packung verwenden.`,allScanned:'✓ Alle Packungen geprüft.',toPack:'Blister befüllen',
-packInfo:'Jedes Fach genau wie gezeigt befüllen, dann antippen.',packed:'Blister wie gezeigt befüllt',
-docInfo:'Zusammenfassung prüfen und Dokumentation speichern.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',scans:'Barcode-Scans',allOk:'alle geprüft',
-save:'Dokumentation speichern',saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Liste',
-logEmpty:'In dieser Schicht noch keine Dokumentation.',logEntry:'Blister befüllt und dokumentiert',
-big:'Schrift größer',on:'✓ An',off:'✗ Aus',end:'Schicht beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
-nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf den Blister`],dismiss:'Zum Schließen tippen',
+of:(a,b)=>`Medikament ${a} von ${b}`,into:n=>`In den Korb von ${n} legen`,swipe:'Nach links oder rechts wischen, wenn es im Korb ist',
+prev:'← Zurück',nextB:'Im Korb, weiter →',lastB:'Im Korb, fertig ✓',tab:n=>n==1?'1 Tablette':n+' Tabletten',caps:n=>n==1?'1 Kapsel':n+' Kapseln',
+complete:'✓ Korb vollständig',checkAll:'Alle Medikamente dieser Runde sind im Korb.',toDoc:'Weiter zur Dokumentation',
+docInfo:'Zusammenfassung prüfen und Dokumentation speichern.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',inBasket:'Im Korb',
+save:'Dokumentation speichern',saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
+logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'Korb befüllt und dokumentiert',
+big:'Schrift größer',on:'✓ An',off:'✗ Aus',end:'Runde beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
+nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
 after:'nach Operation',firstStay:'erster Klinikaufenthalt',dementia:'beginnende Demenz',epilepsy:'Epilepsie, mehrere chronische Erkrankungen',
 w0:'Lacosamid wird zu schnell reduziert: gestern 200 mg pro Gabe, heute 100 mg. Das kann epileptische Anfälle auslösen.',
-w1:'Pantoprazol fehlt am Abend. Zusammen mit Cortison werden Protonenpumpenhemmer meist zweimal täglich gegeben.'}}[LANG];
+w1:'Pantoprazol fehlt am Abend. Zusammen mit Cortison werden Protonenpumpenhemmer meist zweimal täglich gegeben.',
+shape:{round:'rund',oval:'oval',oblong:'länglich',capsule:'Kapsel'},col:{white:'weiß',dyellow:'dunkelgelb',blue:'blau',yellow:'gelb',pink:'rosa',lblue:'hellblau',redwhite:'rot-weiß'},
+fmt:(c,s,k)=>k?`Kapsel, ${c}`:`Tablette, ${c}, ${s}`,q:['„','“'],look:'Aussehen:'}}[LANG];
+// [name, dose, schedule morning-noon-evening-night, shape, colour key, css colour(s), imprint]
 const P=[
-{n:'Helga Schneider',ln:'Schneider',age:78,room:'101',info:'epilepsy',meds:[['Lacosamid','100 mg',[1,0,1,0],'#f2c94c'],['Levetiracetam','500 mg',[1,0,1,0],'#6fcf97']],warn:['r','w0']},
-{n:'Peter Müller',ln:'Müller P',age:64,room:'102',info:'after',meds:[['Cortison','4 mg',[1,0,1,0],'#f2994a'],['Pantoprazol','10 mg',[1,0,0,0],'#bb6bd9']],warn:['y','w1']},
-{n:'Sarah Müller',ln:'Müller S',age:29,room:'103',info:'firstStay',meds:[['Ibuprofen','400 mg',[1,1,1,0],'#eb5757'],['Cefuroxim','500 mg',[1,0,1,0],'#ffffff']]},
-{n:'Peter Weber',ln:'Weber',age:72,room:'104',info:'dementia',meds:[['Donepezil','5 mg',[0,0,1,0],'#56ccf2'],['Metformin','500 mg',[1,0,1,0],'#f8f8f8'],['Ramipril','5 mg',[1,0,0,0],'#f2c94c']],wrongAt:1,wrongDose:'1000 mg'}];
+{n:'Helga Schneider',ln:'Schneider',age:78,room:'101',info:'epilepsy',meds:[['Lacosamid','100 mg',[1,0,1,0],'oval','dyellow',['#d9a400'],'SP 100'],['Levetiracetam','500 mg',[1,0,1,0],'oblong','blue',['#4a7fd6'],'L 500']],warn:['r','w0']},
+{n:'Peter Müller',ln:'Müller P',age:64,room:'102',info:'after',meds:[['Cortison','4 mg',[1,0,1,0],'round','white',['#f6f6f6'],'4'],['Pantoprazol','10 mg',[1,0,0,0],'oval','yellow',['#f2d14c'],'P 10']],warn:['y','w1']},
+{n:'Sarah Müller',ln:'Müller S',age:29,room:'103',info:'firstStay',meds:[['Ibuprofen','400 mg',[1,1,1,0],'oblong','white',['#f6f6f6'],'IBU 400'],['Cefuroxim','500 mg',[1,0,1,0],'capsule','redwhite',['#d64545','#f6f6f6'],'']]},
+{n:'Peter Weber',ln:'Weber',age:72,room:'104',info:'dementia',meds:[['Donepezil','5 mg',[0,0,1,0],'round','lblue',['#8cc7ef'],'5'],['Metformin','500 mg',[1,0,1,0],'round','white',['#f6f6f6'],'M 500'],['Ramipril','5 mg',[1,0,0,0],'oblong','pink',['#f2a7c3'],'R 5']]}];
+const R=0; // current round: morning
 const $=s=>document.querySelector(s),b=(a,t,c='',dis=0)=>`<button data-a="${a}" class="${c}"${dis?' disabled':''}>${t}</button>`;
 let S,seen;
-const init=()=>({st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,scan:[],wrong:0,res:null,pk:[0,0,0,0],done:0}))});
+const init=()=>({st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,k:0,done:0}))});
 const now=()=>new Date().toTimeString().slice(0,5),cp=()=>P[S.cur],cs=()=>S.pt[S.cur];
+const due=p=>p.meds.filter(m=>m[2][R]);
 const order=()=>P.map((p,i)=>i).sort((a,c)=>S.sort=='room'?P[a].room.localeCompare(P[c].room):P[a].ln.localeCompare(P[c].ln));
-const sched=d=>d.join('-');
+const pill=m=>`<span class="pill ${m[3]}" style="--c:${m[5][0]};--c2:${m[5][1]||m[5][0]}" aria-hidden="true"></span>`;
+const qty=m=>m[3]=='capsule'?D.caps(m[2][R]||1):D.tab(m[2][R]||1);
+const look=m=>`${D.fmt(D.col[m[4]],D.shape[m[3]],m[3]=='capsule')}${m[6]?` · ${D.q[0]}${m[6]}${D.q[1]}`:''}`;
 function toast(m){const t=$('#t');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3000)}
 function clearN(){clearTimeout(clearN.h);$('#demo').innerHTML=''}
 function notify(ic,ttl,m){$('#demo').innerHTML=`<button class="nt" data-a="ntx"><span class="ic" aria-hidden="true">${ic}</span><span><b>MediMatch · ${ttl}</b><br>${m}<small>${D.dismiss}</small></span></button>`;clearTimeout(clearN.h);clearN.h=setTimeout(clearN,8000)}
@@ -111,22 +124,23 @@ function later(ms,f){clearTimeout(later.h);later.h=setTimeout(f,ms)}
 function status(i){const s=S.pt[i];return s.done?['g',D.stDone]:P[i].warn&&!s.ack?['r',D.stWarn]:['i',D.stTodo]}
 function warnBox(){const p=cp(),s=cs();if(!p.warn)return'';const[l,k]=p.warn;
 return `<div class="box ${l}">${l=='r'?D.warnR:D.warnY}<br>${D[k]}</div>`+(s.ack?`<div class="box g">${s.ack==2?D.asked:D.acked}</div>`:`<div class="row2">${b('ask',D.ask)}${b('ack',D.ackB)}</div>`)}
-function blister(pk){const p=cp();return `<div class="bl"><div class="bl3">${[0,1,2,3].map(j=>`<div class="cp${pk&&pk[j]?' done':''}"${pk?` data-a="pk:${j}" role="button" tabindex="0" aria-pressed="${!!pk[j]}" aria-label="${D.slots[j]}"`:''}>${p.meds.filter(m=>m[2][j]).map(m=>`<span class="dot" style="--c:${m[3]}" title="${m[0]} ${m[1]}"></span>`).join('')}</div>`).join('')}</div></div><div class="lb">${D.slots.map((s,j)=>`<span>${pk&&pk[j]?'✓ ':''}${s}</span>`).join('')}</div>`}
-function legend(){return cp().meds.map(m=>`<div class="med"><span class="dot" style="--c:${m[3]}"></span><span><b>${m[0]} ${m[1]}</b><br><small>${sched(m[2])}</small></span></div>`).join('')}
+const row=(m,off)=>`<div class="med${off?' off':''}">${pill(m)}<span><b>${m[0]} ${m[1]}</b><br><small>${m[2].join('-')} · ${look(m)}</small></span>${off?'':`<span class="q">${qty(m)}</span>`}</div>`;
 const V={
 welcome:()=>[`<div class="logo">💊 MediMatch</div><p style="text-align:center">${D.welcome}</p><div class="box i" style="text-align:center">${D.ward}</div><p class="mut" style="text-align:center">${D.demo}</p>`,b('start',D.start,'p')],
 list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${D.allDone}</div>`:'')+
-order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
-patient:()=>{const p=cp();return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+`<h2>${D.meds}</h2>`+legend(),cs().done?`<div class="box g">${D.stDone}</div>`:b('bl',D.openBl,'p')]},
-blister:()=>[`<h2>${cp().n}</h2><p>${D.blInfo}</p>`+blister()+legend()+warnBox(),b('toscan',D.toScan,'p')],
-scan:()=>{const p=cp(),s=cs(),n=p.meds.findIndex((m,i)=>!s.scan[i]),all=n<0;
-return[`<div class="cam"><span class="bc" aria-hidden="true">▌▍▌▌▍▌▍▍▌</span>${all?D.allScanned:D.camHint}</div>`+(s.res?`<div class="box ${s.res[0]}" role="status">${s.res[1]}</div>`:'')+
-p.meds.map((m,i)=>`<div class="med"><span class="dot" style="--c:${m[3]}"></span><b>${m[0]} ${m[1]}</b><span class="sc">${s.scan[i]?'✓':'○'}</span></div>`).join(''),
-all?b('topack',D.toPack,'p'):b('scan',s.res&&s.res[0]=='r'?D.scanAgain:D.scanNext,'p')]},
-pack:()=>{const s=cs(),need=[0,1,2,3].filter(j=>cp().meds.some(m=>m[2][j])),ok=need.every(j=>s.pk[j]);
-return[`<h2>${cp().n}</h2><p>${D.packInfo}</p>`+blister(s.pk)+legend(),b('packed',D.packed,'p dn',!ok)]},
-doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${now()}</div>`+legend()+
-(p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.scans}: ${p.meds.length}/${p.meds.length} ${D.allOk}</div>`,
+order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]} · ${due(p).length} ${D.medsNow}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
+patient:()=>{const p=cp(),other=p.meds.filter(m=>!m[2][R]);return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+
+`<h2>${D.nowRound}</h2>`+due(p).map(m=>row(m)).join('')+(other.length?`<h2>${D.laterRound}</h2>`+other.map(m=>row(m,1)).join(''):''),
+cs().done?`<div class="box g">${D.stDone}</div>`:b('fill',D.startFill,'p')]},
+fill:()=>{const p=cp(),s=cs(),ms=due(p),n=ms.length;
+if(s.k>=n)return[`<div class="box g" style="font-size:1.2em;text-align:center">${D.complete}</div><p>${D.checkAll}</p>`+ms.map(m=>row(m)).join(''),b('todoc',D.toDoc,'p dn')+b('prev',D.prev)];
+const m=ms[s.k];
+return[`<div class="prog" aria-hidden="true">${ms.map((x,i)=>`<i class="${i<s.k?'d':i==s.k?'c':''}"></i>`).join('')}</div><p class="hint">${D.of(s.k+1,n)}</p>
+<div class="stage"><div class="sw cardp" id="sw" tabindex="0" aria-label="${m[0]} ${m[1]}, ${qty(m)}. ${D.swipe}">
+${pill(m)}<div class="nm">${m[0]} ${m[1]}</div><div class="qt">${qty(m)}</div><div>${D.look} ${look(m)}</div><div class="bk">🧺 ${D.into(p.n)}</div></div></div>
+<p class="hint">⇆ ${D.swipe}</p>`,`<div class="row2">${b('prev',D.prev,'',s.k==0)}${b('adv',s.k==n-1?D.lastB:D.nextB,'p')}</div>`]},
+doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${now()}</div>`+
+(p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.inBasket}: ${due(p).length}/${due(p).length}</div>`+due(p).map(m=>row(m)).join(''),
 s.done?(nextI()<0?b('tolist',D.toList,'p'):b('next',D.next,'p')+b('tolist',D.toList)):b('save',D.save,'p dn')]},
 log:()=>[S.log.length?S.log.map(l=>`<div class="box g">${l}</div>`).join(''):`<p class="mut">${D.logEmpty}</p>`,''],
 more:()=>[b('big',`${D.big}: ${S.big?D.on:D.off}`),b('end',D.end,'p')]};
@@ -136,22 +150,24 @@ $('#ph').className=S.big?'big':'';
 $('#hd').innerHTML=(cur=='welcome'?'':b('back',D.back))+`<h1 tabindex="-1">${D.title[cur]}</h1>`;
 $('#mn').innerHTML=c;$('#ac').innerHTML=a;
 $('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
-if(cur!=seen){seen=cur;$('h1').focus()}}
+if(cur!=seen){seen=cur;$('h1').focus()}bindSwipe()}
+function fly(dir){const c=$('#sw');if(!c)return act('adv');c.classList.add('anim');c.style.transform=`translateX(${dir*420}px) rotate(${dir*18}deg)`;c.style.opacity=0;setTimeout(()=>act('adv'),230)}
+function bindSwipe(){const c=$('#sw');if(!c)return;let x0=null,dx=0;
+c.onpointerdown=e=>{x0=e.clientX;dx=0;c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.classList.remove('anim')};
+c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/15}deg)`};
+c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>90)fly(Math.sign(dx));else{c.classList.add('anim');c.style.transform=''}};
+c.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();fly(e.key=='ArrowRight'?1:-1)}}}
 function act(a){const[k,v]=a.split(':'),s=S.pt[S.cur],p=P[S.cur];
 ({start:()=>{S.st=['list'];later(5000,()=>notify('💊',D.nRx[0],D.nRx[1]))},
 tab:()=>{S.st=[v]},
 back:()=>{if(S.st.length>1)S.st.pop();else toast(D.bgToast)},
 sort:()=>S.sort=v,
 open:()=>{S.cur=+v;S.st=['list','patient']},
-bl:()=>S.st.push('blister'),
 ask:()=>{s.ack=2;toast(D.sent)},ack:()=>s.ack=1,
-toscan:()=>{if(p.warn&&!s.ack)return toast(D.needAck);S.st.push('scan')},
-scan:()=>{const n=p.meds.findIndex((m,i)=>!s.scan[i]),m=p.meds[n];
-if(p.wrongAt===n&&!s.wrong){s.wrong=1;s.res=['r',D.wrong(`${m[0]} ${p.wrongDose}`,`${m[0]} ${m[1]}`)]}
-else{s.scan[n]=1;s.res=['g',`${m[0]} ${m[1]} ${D.ok}`]}},
-topack:()=>S.st.push('pack'),
-pk:()=>s.pk[+v]=s.pk[+v]?0:1,
-packed:()=>S.st.push('doc'),
+fill:()=>{if(p.warn&&!s.ack)return toast(D.needAck);s.k=0;S.st.push('fill')},
+adv:()=>{s.k=Math.min(s.k+1,due(p).length)},
+prev:()=>{s.k=Math.max(s.k-1,0)},
+todoc:()=>S.st.push('doc'),
 save:()=>{s.done=1;S.log.unshift(`${now()} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}`);toast('✓ '+D.saved);const n=nextI();if(n>=0)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
 next:()=>{S.cur=nextI();S.st=['list','patient']},
 tolist:()=>S.st=['list'],
@@ -159,6 +175,5 @@ big:()=>S.big=!S.big,
 end:()=>{clearTimeout(later.h);clearN();S=init()},
 ntx:()=>clearN()}[k]||(()=>{}))();render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a)});
-document.addEventListener('keydown',e=>{const t=e.target.closest('[role=button][data-a]');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(t.dataset.a)}});
 S=init();render();
 </script></body></html>
