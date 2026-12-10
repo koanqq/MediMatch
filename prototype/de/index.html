@@ -74,7 +74,7 @@ function render(){const cur=S.st.at(-1),p=S.role=='p',[c,a]=V[cur](),tb=S.role&&
 T={welcome:'Willkommen',heute:'Heute',plan:'Mein Plan',verlauf:'Verlauf',status:'Status',verbinden:p?'Familie':'Verbindung',einst:'Einstellungen'}[cur],
 tabs=p?[['heute','🏠','Heute'],['plan','💊','Plan'],['verbinden','👪','Familie'],['einst','⋯','Mehr']]:[['status','📊','Status'],['verlauf','📅','Verlauf'],['einst','⋯','Mehr']];
 $('#ph').className=S.big?'big':'';
-$('#hd').innerHTML=b('back','← Zurück')+`<h1 tabindex="-1">${T}</h1>`;
+$('#hd').innerHTML=(cur=='welcome'?'':b('back','← Zurück'))+`<h1 tabindex="-1">${T}</h1>`;
 $('#mn').innerHTML=c;$('#ac').innerHTML=a;
 $('#tb').innerHTML=tb?tabs.map(([id,i,l])=>`<button data-a="tab:${id}"${cur==id||(id=='einst'&&cur=='verbinden'&&!p)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join(''):'';
 $('#ov').hidden=!S.call;
