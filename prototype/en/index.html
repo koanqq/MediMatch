@@ -6,10 +6,10 @@
 body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
 button{font:inherit;font-weight:600;min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;cursor:pointer}
 button:focus-visible,input:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2px}
-#demo{width:100%;max-width:560px;background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#demo p{margin:0;flex:1 1 100%;font-weight:700}
-#demo button{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
-#demo button.l{background:#fff;color:#1a1a1a}
+#demo{width:100%;max-width:560px;min-height:84px;display:flex;align-items:center}
+#demo .nt{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:ntin .3s ease-out}
+#demo .nt .ic{font-size:1.6em}#demo .nt small{display:block;font-weight:400;color:#4a4a4a}
+@keyframes ntin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 #ph{position:relative;width:390px;height:844px;background:#fff;border-radius:40px;box-shadow:0 0 0 10px #1a1a1a;overflow:hidden;display:flex;flex-direction:column;font-size:16px;flex:none;margin:10px 0}
 #ph.big{font-size:19px}
 .hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:2px solid #1a1a1a}
@@ -40,10 +40,7 @@ input{font:inherit;min-height:48px;padding:8px 12px;border:2px solid #1a1a1a;bor
 #ov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9}
 #t[hidden],#ov[hidden]{display:none}
 </style></head><body>
-<div id="demo"><p>Demo bar (simulates push notifications)</p>
-<button data-a="dRem">🔔 Trigger reminder</button>
-<button data-a="dMiss">⚠ Trigger missed dose</button>
-<button class="l" data-a="reset">↺ Reset</button></div>
+<div id="demo" role="region" aria-label="Notifications" aria-live="polite"></div>
 <div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Main navigation"></nav><div id="ov" hidden></div><div id="t" role="status" hidden></div></div>
 <script>
 const $=s=>document.querySelector(s),b=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
@@ -83,21 +80,26 @@ $('#tb').innerHTML=tb?tabs.map(([id,i,l])=>`<button data-a="tab:${id}"${cur==id|
 $('#ov').hidden=!S.call;
 $('#ov').innerHTML=S.call?`<div class="hd">${b('back','← Back')}<h1>Phone (external)</h1></div><div style="padding:24px;display:grid;gap:12px"><div class="card"><div class="tm" aria-hidden="true">📞</div><div class="nm">Calling Jürgen Mertens</div></div><p>Demo: the phone app takes over here. Tap “Back” to return to PillPal.</p></div>`:'';
 if(cur!=seen){seen=cur;$('h1').focus()}}
+function clearN(){clearTimeout(clearN.h);$('#demo').innerHTML=''}
+function notify(ic,ttl,m){$('#demo').innerHTML=`<button class="nt" data-a="ntx"><span class="ic" aria-hidden="true">${ic}</span><span><b>PillPal · ${ttl}</b><br>${m}<small>Tap to dismiss</small></span></button>`;clearTimeout(clearN.h);clearN.h=setTimeout(clearN,8000)}
+function stop(){clearTimeout(sched.h);clearN()}
+function sched(ms){clearTimeout(sched.h);sched.h=setTimeout(()=>{const due=()=>{if(nx()<0)S.taken[1]=0};
+if(S.role=='p'){due();S.rem=1;notify('🔔',MED[nx()][1],'time for '+MED[nx()][0])}
+else if(S.role=='a'&&S.link){due();S.miss=nx();S.done=0;notify('⚠','Dose missed',MED[S.miss][0]+' ('+MED[S.miss][1]+') – Jürgen has not confirmed')}
+render()},ms)}
 function act(a){const[k,v]=a.split(':'),st0=S.role=='p'?'heute':'status',due=()=>{if(nx()<0)S.taken[1]=0};
-({role:()=>{S.role=v;if(v=='p'){S.setup=0;S.st=['heute']}else{S.setup=1;S.st=['welcome','verbinden']}},
+({role:()=>{S.role=v;if(v=='p'){S.setup=0;S.st=['heute'];sched(5000)}else{S.setup=1;S.st=['welcome','verbinden']}},
 tab:()=>{S.st=v==st0?[st0]:[st0,v]},
 back:()=>{if(S.call)S.call=0;else if(S.st.length>1)S.st.pop();else toast('Prototype: the app would move to the background here.')},
-take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}toast('✓ Dose confirmed: '+MED[n][0])}},
+take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}if(nx()>=0)sched(10000);toast('✓ Dose confirmed: '+MED[n][0])}},
 snz:()=>{S.rem=0;toast('Reminder in 15 minutes')},
 wk:()=>S.wk=!S.wk,r7:()=>S.rng=7,r30:()=>S.rng=30,call:()=>S.call=1,done:()=>S.done=1,
 inv:()=>{S.inv=1;toast('Invitation created')},shS:()=>S.shS=!S.shS,shV:()=>S.shV=!S.shV,
-end:()=>{S.link=0;S.inv=0;toast('Connection ended')},
-connect:()=>{S.link=1;S.setup=0;S.st=['status'];toast('Connected to Jürgen Mertens')},
+end:()=>{S.link=0;stop();S.inv=0;toast('Connection ended')},
+connect:()=>{S.link=1;S.setup=0;S.st=['status'];sched(5000);toast('Connected to Jürgen Mertens')},
 rm:()=>S.rm=(S.rm+1)%3,wt:()=>S.wt=(S.wt+1)%3,big:()=>S.big=!S.big,manage:()=>S.st.push('verbinden'),
-sw:()=>{S.role=null;S.setup=0;S.st=['welcome']},
-dRem:()=>{S.role='p';S.setup=0;due();S.rem=1;S.call=0;S.st=['heute'];toast('🔔 Push: time for '+MED[nx()][0])},
-dMiss:()=>{S.role='a';S.setup=0;due();S.miss=nx();S.done=0;S.call=0;S.st=['status'];toast('🔔 Push: dose missed – '+MED[S.miss][0])},
-reset:()=>S=init()}[k]||(()=>{}))();render()}
+sw:()=>{stop();S.role=null;S.setup=0;S.st=['welcome']},
+ntx:()=>clearN()}[k]||(()=>{}))();render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a)});
 S=init();render();
 </script></body></html>

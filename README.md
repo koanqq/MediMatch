@@ -44,7 +44,7 @@ A clickable smartphone prototype, available in **English** and **German**. Pick 
 
 **Run locally:** download the file for your language and open it in any browser. No installation needed.
 
-The prototype was built during the course's "From Idea to Click Prototype" session (PillPal exercise) and shows medication reminders, a medication plan, intake history, and a carer view with missed-dose alerts. The demo bar at the top simulates push notifications.
+The prototype was built during the course's "From Idea to Click Prototype" session (PillPal exercise) and shows medication reminders, a medication plan, intake history, and a carer view with missed-dose alerts. Push notifications appear in the area above the phone a few seconds after you choose a role (patient: dose reminder; carer: missed-dose alert). They disappear after a few seconds or when you click them.
 
 ## Team
 
