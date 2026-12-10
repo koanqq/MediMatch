@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PillPal – clickable prototype</title>
+<title>MediMatch – clickable prototype</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
 button{font:inherit;font-weight:600;min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;cursor:pointer}
-button:focus-visible,input:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,h1:focus-visible{outline:3px solid #b35900;outline-offset:2px}
 #demo{width:100%;max-width:560px;min-height:84px;display:flex;align-items:center}
 #demo .nt{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:ntin .3s ease-out}
 #demo .nt .ic{font-size:1.6em}#demo .nt small{display:block;font-weight:400;color:#4a4a4a}
 @keyframes ntin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 #ph{position:relative;width:390px;height:844px;background:#fff;border-radius:40px;box-shadow:0 0 0 10px #1a1a1a;overflow:hidden;display:flex;flex-direction:column;font-size:16px;flex:none;margin:10px 0}
 #ph.big{font-size:19px}
-.hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:2px solid #1a1a1a}
+.hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:2px solid #1a1a1a}
+.hd button{margin-left:-8px}
 .hd h1{margin:0;font-size:1.25em}
 #mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-#mn button{width:100%;text-align:left}
+#mn>button{width:100%;text-align:left}
 #ac{flex:none;padding:12px 16px;border-top:2px solid #1a1a1a;display:grid;gap:8px}
 #ac:empty{display:none}
 #ac button.p{min-height:56px;font-size:1.1em}
 button.p{background:#0b4f9c;color:#fff}
 button.dn{background:#0b4d22;border-color:#0b4d22;color:#fff}
-button.dng{color:#7a0c0c;border-color:#7a0c0c}
 button[aria-pressed=true]{background:#0b4f9c;color:#fff}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #tb{flex:none;display:flex;border-top:2px solid #1a1a1a}
 #tb button{flex:1;min-width:0;height:64px;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;background:#fff;color:#1a1a1a}
 #tb button[aria-current]{background:#dce8f7;border-top:4px solid #0b4f9c;color:#06305f;font-weight:800;text-decoration:underline}
@@ -31,75 +33,132 @@ p{margin:0}.mut{color:#4a4a4a}h2{margin:0;font-size:1.2em}
 .box{padding:12px;border-radius:12px;border:2px solid;font-weight:600}
 .g{background:#e3f3e8;color:#0b4d22;border-color:#0b4d22}
 .r{background:#fde7e7;color:#7a0c0c;border-color:#7a0c0c}
+.y{background:#fff4d6;color:#6b4500;border-color:#8a5a00}
 .i{background:#e8f0fb;color:#0b3d7a;border-color:#0b3d7a}
-.card{border:3px solid #0b4f9c;border-radius:16px;padding:20px;text-align:center}
-.tm{font-size:2.4em;font-weight:800}.nm{font-size:1.4em}
-label{font-weight:600}
-input{font:inherit;min-height:48px;padding:8px 12px;border:2px solid #1a1a1a;border-radius:8px;width:100%}
+.pt{display:flex;flex-direction:column;gap:2px}.pt small{font-weight:500}
+.logo{font-size:2em;font-weight:800;color:#0b4f9c;text-align:center;margin-top:24px}
+.med{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid #1a1a1a;border-radius:12px}
+.med .sc{margin-left:auto;font-weight:700}
+.dot{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,#fff8 0,#fff0 45%),var(--c)}
+.bl{perspective:700px;padding:8px 0}
+.bl3{transform:rotateX(28deg);transform-origin:50% 80%;background:linear-gradient(#e9edf3,#c9d1dc);border:2px solid #8a95a5;border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;box-shadow:0 18px 18px -10px rgba(0,0,0,.35)}
+.cp{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#fdfdfd,#dfe4ea);box-shadow:inset 0 -4px 8px rgba(0,0,0,.18),inset 0 3px 4px #fff;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:6px;position:relative}
+.cp.done{outline:3px solid #0b4d22}
+.cp .dot{width:22px;height:22px;box-shadow:0 3px 3px rgba(0,0,0,.3)}
+.lb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.8em;font-weight:700;padding:0 10px}
+.cam{border:3px dashed #0b4f9c;border-radius:16px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f4f7fb;color:#0b3d7a;font-weight:700}
+.bc{font-size:2.2em;letter-spacing:-2px}
 #t{position:absolute;left:16px;right:16px;bottom:150px;background:#1a1a1a;color:#fff;padding:12px;border-radius:12px;font-weight:600;z-index:5}
-#ov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9}
-#t[hidden],#ov[hidden]{display:none}
 </style></head><body>
 <div id="demo" role="region" aria-label="Notifications" aria-live="polite"></div>
-<div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Main navigation"></nav><div id="ov" hidden></div><div id="t" role="status" hidden></div></div>
+<div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Main navigation"></nav><div id="t" role="status" hidden></div></div>
 <script>
-const $=s=>document.querySelector(s),b=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
-const MED=[['Ramipril 5 mg','08:00'],['Metformin 500 mg','13:00'],['Simvastatin 20 mg','20:00']],WT=[15,30,60],RM=['Sound and vibration','Vibration only','Sound only'],X={1:0,3:2};
+const LANG='en';
+const D={
+en:{slots:['Morning','Noon','Evening','Night'],title:{welcome:'MediMatch',list:'Patients',patient:'Patient',blister:'3D blister pack',scan:'Scan packages',pack:'Pack blister',doc:'Documentation',log:'Records',more:'More'},
+tabs:['Patients','Records','More'],back:'← Back',
+welcome:'Medication safety for nursing staff',ward:'Ward 3B · Early shift',demo:'Prototype · demo data only',start:'Start shift',
+sortRoom:'By room',sortAZ:'A–Z',room:'Room',years:'years',stTodo:'○ To prepare',stWarn:'⚠ Check needed',stDone:'✓ Packed and documented',
+allDone:'✓ All blister packs for this shift are done.',
+meds:'Medication plan',openBl:'Open 3D blister pack',warnR:'⚠ Warning',warnY:'ⓘ Hint',ask:'Ask physician',ackB:'Acknowledge',asked:'✓ Physician asked. Continue as prescribed.',acked:'✓ Acknowledged',
+needAck:'Please handle the warning first.',sent:'Message sent to the ward physician',
+blInfo:'This is how today\'s blister pack should look.',toScan:'Scan packages',
+camHint:'Point the camera at the package barcode',scanNext:'Scan next package',scanAgain:'Scan again',
+ok:'✓ matches the prescription',wrong:(a,b)=>`✗ Wrong package: ${a} scanned, ${b} prescribed. Use the correct package.`,allScanned:'✓ All packages verified.',toPack:'Pack blister',
+packInfo:'Fill each compartment exactly as shown, then tap it.',packed:'Blister packed as shown',
+docInfo:'Check the summary and save the documentation.',patientL:'Patient',time:'Time',checks:'Checks',scans:'Barcode scans',allOk:'all verified',
+save:'Save documentation',saved:'Documentation saved',next:'Next patient',toList:'Back to patient list',
+logEmpty:'No documentation yet this shift.',logEntry:'blister packed and documented',
+big:'Larger text',on:'✓ On',off:'✗ Off',end:'End shift',bgToast:'Prototype: the app would move to the background here.',
+nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their blister pack`],dismiss:'Tap to dismiss',
+after:'after surgery',firstStay:'first hospital stay',dementia:'early-stage dementia',epilepsy:'epilepsy, multiple chronic conditions',
+w0:'Lacosamid is reduced too fast: yesterday 200 mg per dose, today 100 mg. This could cause epileptic seizures.',
+w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitors are usually given twice a day.'},
+de:{slots:['Morgens','Mittags','Abends','Nachts'],title:{welcome:'MediMatch',list:'Patient:innen',patient:'Patient:in',blister:'3D-Blister',scan:'Packungen scannen',pack:'Blister befüllen',doc:'Dokumentation',log:'Protokoll',more:'Mehr'},
+tabs:['Patient:innen','Protokoll','Mehr'],back:'← Zurück',
+welcome:'Medikationssicherheit für Pflegekräfte',ward:'Station 3B · Frühdienst',demo:'Prototyp · nur Demodaten',start:'Schicht starten',
+sortRoom:'Nach Zimmer',sortAZ:'A–Z',room:'Zimmer',years:'Jahre',stTodo:'○ Vorzubereiten',stWarn:'⚠ Prüfung nötig',stDone:'✓ Befüllt und dokumentiert',
+allDone:'✓ Alle Blister dieser Schicht sind erledigt.',
+meds:'Medikationsplan',openBl:'3D-Blister öffnen',warnR:'⚠ Warnung',warnY:'ⓘ Hinweis',ask:'Arzt/Ärztin fragen',ackB:'Zur Kenntnis genommen',asked:'✓ Arzt/Ärztin gefragt. Weiter wie verordnet.',acked:'✓ Zur Kenntnis genommen',
+needAck:'Bitte zuerst die Warnung bearbeiten.',sent:'Nachricht an Stationsarzt/-ärztin gesendet',
+blInfo:'So sollte der heutige Blister aussehen.',toScan:'Packungen scannen',
+camHint:'Kamera auf den Barcode der Packung richten',scanNext:'Nächste Packung scannen',scanAgain:'Erneut scannen',
+ok:'✓ stimmt mit der Verordnung überein',wrong:(a,b)=>`✗ Falsche Packung: ${a} gescannt, ${b} verordnet. Bitte richtige Packung verwenden.`,allScanned:'✓ Alle Packungen geprüft.',toPack:'Blister befüllen',
+packInfo:'Jedes Fach genau wie gezeigt befüllen, dann antippen.',packed:'Blister wie gezeigt befüllt',
+docInfo:'Zusammenfassung prüfen und Dokumentation speichern.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',scans:'Barcode-Scans',allOk:'alle geprüft',
+save:'Dokumentation speichern',saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Liste',
+logEmpty:'In dieser Schicht noch keine Dokumentation.',logEntry:'Blister befüllt und dokumentiert',
+big:'Schrift größer',on:'✓ An',off:'✗ Aus',end:'Schicht beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
+nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf den Blister`],dismiss:'Zum Schließen tippen',
+after:'nach Operation',firstStay:'erster Klinikaufenthalt',dementia:'beginnende Demenz',epilepsy:'Epilepsie, mehrere chronische Erkrankungen',
+w0:'Lacosamid wird zu schnell reduziert: gestern 200 mg pro Gabe, heute 100 mg. Das kann epileptische Anfälle auslösen.',
+w1:'Pantoprazol fehlt am Abend. Zusammen mit Cortison werden Protonenpumpenhemmer meist zweimal täglich gegeben.'}}[LANG];
+const P=[
+{n:'Helga Schneider',ln:'Schneider',age:78,room:'101',info:'epilepsy',meds:[['Lacosamid','100 mg',[1,0,1,0],'#f2c94c'],['Levetiracetam','500 mg',[1,0,1,0],'#6fcf97']],warn:['r','w0']},
+{n:'Peter Müller',ln:'Müller P',age:64,room:'102',info:'after',meds:[['Cortison','4 mg',[1,0,1,0],'#f2994a'],['Pantoprazol','10 mg',[1,0,0,0],'#bb6bd9']],warn:['y','w1']},
+{n:'Sarah Müller',ln:'Müller S',age:29,room:'103',info:'firstStay',meds:[['Ibuprofen','400 mg',[1,1,1,0],'#eb5757'],['Cefuroxim','500 mg',[1,0,1,0],'#ffffff']]},
+{n:'Peter Weber',ln:'Weber',age:72,room:'104',info:'dementia',meds:[['Donepezil','5 mg',[0,0,1,0],'#56ccf2'],['Metformin','500 mg',[1,0,1,0],'#f8f8f8'],['Ramipril','5 mg',[1,0,0,0],'#f2c94c']],wrongAt:1,wrongDose:'1000 mg'}];
+const $=s=>document.querySelector(s),b=(a,t,c='',dis=0)=>`<button data-a="${a}" class="${c}"${dis?' disabled':''}>${t}</button>`;
 let S,seen;
-const init=()=>({role:null,st:['welcome'],setup:0,taken:[1,0,0],at:['08:05','',''],rem:0,miss:null,done:0,link:1,shS:1,shV:1,rng:7,wk:0,inv:0,rm:0,wt:1,big:0,call:0});
-const nx=()=>S.taken.indexOf(0),tg=(a,l,v)=>b(a,`${l}: ${v?'✓ On':'✗ Off'}`),
-dl=i=>new Date(2026,11,10-i).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit'});
+const init=()=>({st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,scan:[],wrong:0,res:null,pk:[0,0,0,0],done:0}))});
+const now=()=>new Date().toTimeString().slice(0,5),cp=()=>P[S.cur],cs=()=>S.pt[S.cur];
+const order=()=>P.map((p,i)=>i).sort((a,c)=>S.sort=='room'?P[a].room.localeCompare(P[c].room):P[a].ln.localeCompare(P[c].ln));
+const sched=d=>d.join('-');
 function toast(m){const t=$('#t');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3000)}
-function rows(){let h='';for(let i=0;i<S.rng;i++){let bad,t;
-if(i==0){bad=S.miss!==null;t=`Today: ${S.taken.filter(Boolean).length} of 3 taken so far${bad?`. Missed: ${MED[S.miss][0]} (${MED[S.miss][1]})`:''}`}
-else if(i in X){bad=1;t=`${dl(i)}: 2 of 3 taken. Missed: ${MED[X[i]][0]} (${MED[X[i]][1]})`}
-else{bad=0;t=`${dl(i)}: 3 of 3 taken`}
-h+=`<div class="box ${bad?'r':'g'}">${bad?'✗':'✓'} ${t}</div>`}return h}
-const V={
-welcome:()=>['<p>Welcome to PillPal. How would you like to use the app? You only choose once.</p>',b('role:p','I take medication','p')+b('role:a','I support someone','p')],
-heute:()=>{const n=nx();return[(S.rem?'<div class="box i">🔔 Reminder: due now</div>':'')+(n<0?'<div class="box g">✓ All done. Nothing left to take today.</div>':`<p class="mut">Next dose</p><div class="card"><div class="tm">${MED[n][1]}</div><div class="nm">${MED[n][0]}</div></div>`)+`<p>${MED.map((m,i)=>(S.taken[i]?'✓ ':'○ ')+m[1]).join(' · ')}</p>`,n<0?b('','All done ✓','p dn'):b('snz','Remind me in 15 min')+b('take','Taken','p')]},
-plan:()=>[(S.wk?[1,2,3,4,5,6,7].map(i=>`<div class="box i">${dl(-i)}: ${MED.map(m=>m[1]).join(' · ')}</div>`).join(''):MED.map((m,i)=>`<div class="box ${S.taken[i]?'g':'i'}">${S.taken[i]?'✓ taken':'○ open'} · ${m[1]}<br>${m[0]}</div>`).join(''))+'<p class="mut">As of 10 Dec 2026 · updated by the doctor\'s office</p>',b('wk',S.wk?'Show today':'Show week','p')],
-verlauf:()=>[!S.link?'<div class="box i">Not connected to Jürgen.</div>':!S.shV?'<div class="box i">Jürgen is not sharing their history right now.</div>':rows()+(S.rng>7?'<p class="mut">Demo: older days with all doses taken.</p>':''),`<div class="seg"><button data-a="r7" aria-pressed="${S.rng==7}">${S.rng==7?'✓ ':''}7 days</button><button data-a="r30" aria-pressed="${S.rng==30}">${S.rng==30?'✓ ':''}30 days</button></div>`+b('call','📞 Call')],
-status:()=>{if(!S.link)return['<div class="box i">Not connected to Jürgen. Connect first.</div>',b('manage','Connect','p')];
-const call=b('call','📞 Call','p'),h='<h2>Jürgen Mertens</h2>';
-if(!S.shS)return[h+'<div class="box i">Jürgen is not sharing status and alerts right now.</div>',call];
-if(S.miss!==null){const m=MED[S.miss];return[h+`<div class="box r">✗ Dose missed<br>${m[0]}, due ${m[1]}<br>No confirmation after ${WT[S.wt]} min.</div>`+(S.done?'<div class="box g">✓ Done: you took care of it.</div>':''),(S.done?'':b('done','Mark as done'))+call]}
-const l=S.taken.lastIndexOf(1);
-return[h+`<div class="box g">✓ All taken<br>${l<0?'No dose taken yet today':`Last dose: ${MED[l][0]}, ${S.at[l]}`}</div>`,call]},
-verbinden:()=>S.role=='p'?[`<div class="box i">${S.link?'Connected to: Nadine Berger':'Not connected'}</div>`+(S.inv?'<div class="box g" role="status">Invitation code: <b>4821 7390</b><br>Nadine enters it in her view.</div>':'')+tg('shS','Share status and alerts',S.shS)+tg('shV','Share history',S.shV)+(S.link?b('end','End connection','dng'):''),b('inv','Create invitation','p')]
-:[(S.setup?'<p>Enter the code Jürgen sent you.</p>':`<div class="box i">${S.link?'Connected to: Jürgen Mertens':'Not connected'}</div>`)+'<label for="cd">Invitation code</label><input id="cd" value="4821 7390" inputmode="numeric">',b('connect','Enter code and connect','p')+(S.link&&!S.setup?b('end','End connection','dng'):'')],
-einst:()=>S.role=='p'?[`<div class="box i">Reminder: ${RM[S.rm]}</div>`+tg('big','Larger text',S.big)+b('sw','Switch role'),b('rm','Change reminder','p')]
-:[`<div class="box i">Alert after ${WT[S.wt]} min without confirmation</div>`+b('manage','Manage connection')+b('sw','Switch role'),b('wt','Change alert delay','p')]};
-function render(){const cur=S.st.at(-1),p=S.role=='p',[c,a]=V[cur](),tb=S.role&&!S.setup&&cur!='welcome',
-T={welcome:'Welcome',heute:'Today',plan:'My plan',verlauf:'History',status:'Status',verbinden:p?'Family':'Connection',einst:'Settings'}[cur],
-tabs=p?[['heute','🏠','Today'],['plan','💊','Plan'],['verbinden','👪','Family'],['einst','⋯','More']]:[['status','📊','Status'],['verlauf','📅','History'],['einst','⋯','More']];
-$('#ph').className=S.big?'big':'';
-$('#hd').innerHTML=(cur=='welcome'?'':b('back','← Back'))+`<h1 tabindex="-1">${T}</h1>`;
-$('#mn').innerHTML=c;$('#ac').innerHTML=a;
-$('#tb').innerHTML=tb?tabs.map(([id,i,l])=>`<button data-a="tab:${id}"${cur==id||(id=='einst'&&cur=='verbinden'&&!p)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join(''):'';
-$('#ov').hidden=!S.call;
-$('#ov').innerHTML=S.call?`<div class="hd">${b('back','← Back')}<h1>Phone (external)</h1></div><div style="padding:24px;display:grid;gap:12px"><div class="card"><div class="tm" aria-hidden="true">📞</div><div class="nm">Calling Jürgen Mertens</div></div><p>Demo: the phone app takes over here. Tap “Back” to return to PillPal.</p></div>`:'';
-if(cur!=seen){seen=cur;$('h1').focus()}}
 function clearN(){clearTimeout(clearN.h);$('#demo').innerHTML=''}
-function notify(ic,ttl,m){$('#demo').innerHTML=`<button class="nt" data-a="ntx"><span class="ic" aria-hidden="true">${ic}</span><span><b>PillPal · ${ttl}</b><br>${m}<small>Tap to dismiss</small></span></button>`;clearTimeout(clearN.h);clearN.h=setTimeout(clearN,8000)}
-function stop(){clearTimeout(sched.h);clearN()}
-function sched(ms){clearTimeout(sched.h);sched.h=setTimeout(()=>{const due=()=>{if(nx()<0)S.taken[1]=0};
-if(S.role=='p'){due();S.rem=1;notify('🔔',MED[nx()][1],'time for '+MED[nx()][0])}
-else if(S.role=='a'&&S.link){due();S.miss=nx();S.done=0;notify('⚠','Dose missed',MED[S.miss][0]+' ('+MED[S.miss][1]+') – Jürgen has not confirmed')}
-render()},ms)}
-function act(a){const[k,v]=a.split(':'),st0=S.role=='p'?'heute':'status',due=()=>{if(nx()<0)S.taken[1]=0};
-({role:()=>{S.role=v;if(v=='p'){S.setup=0;S.st=['heute'];sched(5000)}else{S.setup=1;S.st=['welcome','verbinden']}},
-tab:()=>{S.st=v==st0?[st0]:[st0,v]},
-back:()=>{if(S.call)S.call=0;else if(S.st.length>1)S.st.pop();else toast('Prototype: the app would move to the background here.')},
-take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}if(nx()>=0)sched(10000);toast('✓ Dose confirmed: '+MED[n][0])}},
-snz:()=>{S.rem=0;toast('Reminder in 15 minutes')},
-wk:()=>S.wk=!S.wk,r7:()=>S.rng=7,r30:()=>S.rng=30,call:()=>S.call=1,done:()=>S.done=1,
-inv:()=>{S.inv=1;toast('Invitation created')},shS:()=>S.shS=!S.shS,shV:()=>S.shV=!S.shV,
-end:()=>{S.link=0;stop();S.inv=0;toast('Connection ended')},
-connect:()=>{S.link=1;S.setup=0;S.st=['status'];sched(5000);toast('Connected to Jürgen Mertens')},
-rm:()=>S.rm=(S.rm+1)%3,wt:()=>S.wt=(S.wt+1)%3,big:()=>S.big=!S.big,manage:()=>S.st.push('verbinden'),
-sw:()=>{stop();S.role=null;S.setup=0;S.st=['welcome']},
+function notify(ic,ttl,m){$('#demo').innerHTML=`<button class="nt" data-a="ntx"><span class="ic" aria-hidden="true">${ic}</span><span><b>MediMatch · ${ttl}</b><br>${m}<small>${D.dismiss}</small></span></button>`;clearTimeout(clearN.h);clearN.h=setTimeout(clearN,8000)}
+function later(ms,f){clearTimeout(later.h);later.h=setTimeout(f,ms)}
+function status(i){const s=S.pt[i];return s.done?['g',D.stDone]:P[i].warn&&!s.ack?['r',D.stWarn]:['i',D.stTodo]}
+function warnBox(){const p=cp(),s=cs();if(!p.warn)return'';const[l,k]=p.warn;
+return `<div class="box ${l}">${l=='r'?D.warnR:D.warnY}<br>${D[k]}</div>`+(s.ack?`<div class="box g">${s.ack==2?D.asked:D.acked}</div>`:`<div class="row2">${b('ask',D.ask)}${b('ack',D.ackB)}</div>`)}
+function blister(pk){const p=cp();return `<div class="bl"><div class="bl3">${[0,1,2,3].map(j=>`<div class="cp${pk&&pk[j]?' done':''}"${pk?` data-a="pk:${j}" role="button" tabindex="0" aria-pressed="${!!pk[j]}" aria-label="${D.slots[j]}"`:''}>${p.meds.filter(m=>m[2][j]).map(m=>`<span class="dot" style="--c:${m[3]}" title="${m[0]} ${m[1]}"></span>`).join('')}</div>`).join('')}</div></div><div class="lb">${D.slots.map((s,j)=>`<span>${pk&&pk[j]?'✓ ':''}${s}</span>`).join('')}</div>`}
+function legend(){return cp().meds.map(m=>`<div class="med"><span class="dot" style="--c:${m[3]}"></span><span><b>${m[0]} ${m[1]}</b><br><small>${sched(m[2])}</small></span></div>`).join('')}
+const V={
+welcome:()=>[`<div class="logo">💊 MediMatch</div><p style="text-align:center">${D.welcome}</p><div class="box i" style="text-align:center">${D.ward}</div><p class="mut" style="text-align:center">${D.demo}</p>`,b('start',D.start,'p')],
+list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${D.allDone}</div>`:'')+
+order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
+patient:()=>{const p=cp();return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+`<h2>${D.meds}</h2>`+legend(),cs().done?`<div class="box g">${D.stDone}</div>`:b('bl',D.openBl,'p')]},
+blister:()=>[`<h2>${cp().n}</h2><p>${D.blInfo}</p>`+blister()+legend()+warnBox(),b('toscan',D.toScan,'p')],
+scan:()=>{const p=cp(),s=cs(),n=p.meds.findIndex((m,i)=>!s.scan[i]),all=n<0;
+return[`<div class="cam"><span class="bc" aria-hidden="true">▌▍▌▌▍▌▍▍▌</span>${all?D.allScanned:D.camHint}</div>`+(s.res?`<div class="box ${s.res[0]}" role="status">${s.res[1]}</div>`:'')+
+p.meds.map((m,i)=>`<div class="med"><span class="dot" style="--c:${m[3]}"></span><b>${m[0]} ${m[1]}</b><span class="sc">${s.scan[i]?'✓':'○'}</span></div>`).join(''),
+all?b('topack',D.toPack,'p'):b('scan',s.res&&s.res[0]=='r'?D.scanAgain:D.scanNext,'p')]},
+pack:()=>{const s=cs(),need=[0,1,2,3].filter(j=>cp().meds.some(m=>m[2][j])),ok=need.every(j=>s.pk[j]);
+return[`<h2>${cp().n}</h2><p>${D.packInfo}</p>`+blister(s.pk)+legend(),b('packed',D.packed,'p dn',!ok)]},
+doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${now()}</div>`+legend()+
+(p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.scans}: ${p.meds.length}/${p.meds.length} ${D.allOk}</div>`,
+s.done?(nextI()<0?b('tolist',D.toList,'p'):b('next',D.next,'p')+b('tolist',D.toList)):b('save',D.save,'p dn')]},
+log:()=>[S.log.length?S.log.map(l=>`<div class="box g">${l}</div>`).join(''):`<p class="mut">${D.logEmpty}</p>`,''],
+more:()=>[b('big',`${D.big}: ${S.big?D.on:D.off}`),b('end',D.end,'p')]};
+function nextI(){return order().find(i=>!S.pt[i].done)??-1}
+function render(){const cur=S.st.at(-1),[c,a]=V[cur](),tabs=[['list','🛏️'],['log','📋'],['more','⋯']];
+$('#ph').className=S.big?'big':'';
+$('#hd').innerHTML=(cur=='welcome'?'':b('back',D.back))+`<h1 tabindex="-1">${D.title[cur]}</h1>`;
+$('#mn').innerHTML=c;$('#ac').innerHTML=a;
+$('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
+if(cur!=seen){seen=cur;$('h1').focus()}}
+function act(a){const[k,v]=a.split(':'),s=S.pt[S.cur],p=P[S.cur];
+({start:()=>{S.st=['list'];later(5000,()=>notify('💊',D.nRx[0],D.nRx[1]))},
+tab:()=>{S.st=[v]},
+back:()=>{if(S.st.length>1)S.st.pop();else toast(D.bgToast)},
+sort:()=>S.sort=v,
+open:()=>{S.cur=+v;S.st=['list','patient']},
+bl:()=>S.st.push('blister'),
+ask:()=>{s.ack=2;toast(D.sent)},ack:()=>s.ack=1,
+toscan:()=>{if(p.warn&&!s.ack)return toast(D.needAck);S.st.push('scan')},
+scan:()=>{const n=p.meds.findIndex((m,i)=>!s.scan[i]),m=p.meds[n];
+if(p.wrongAt===n&&!s.wrong){s.wrong=1;s.res=['r',D.wrong(`${m[0]} ${p.wrongDose}`,`${m[0]} ${m[1]}`)]}
+else{s.scan[n]=1;s.res=['g',`${m[0]} ${m[1]} ${D.ok}`]}},
+topack:()=>S.st.push('pack'),
+pk:()=>s.pk[+v]=s.pk[+v]?0:1,
+packed:()=>S.st.push('doc'),
+save:()=>{s.done=1;S.log.unshift(`${now()} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}`);toast('✓ '+D.saved);const n=nextI();if(n>=0)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
+next:()=>{S.cur=nextI();S.st=['list','patient']},
+tolist:()=>S.st=['list'],
+big:()=>S.big=!S.big,
+end:()=>{clearTimeout(later.h);clearN();S=init()},
 ntx:()=>clearN()}[k]||(()=>{}))();render()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a)});
+document.addEventListener('keydown',e=>{const t=e.target.closest('[role=button][data-a]');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(t.dataset.a)}});
 S=init();render();
 </script></body></html>

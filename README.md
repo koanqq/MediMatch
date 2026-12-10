@@ -44,7 +44,17 @@ A clickable smartphone prototype, available in **English** and **German**. Pick 
 
 **Run locally:** download the file for your language and open it in any browser. No installation needed.
 
-The prototype was built during the course's "From Idea to Click Prototype" session (PillPal exercise) and shows medication reminders, a medication plan, intake history, and a carer view with missed-dose alerts. Push notifications appear in the area above the phone a few seconds after you choose a role (patient: dose reminder; carer: missed-dose alert). They disappear after a few seconds or when you click them.
+The prototype shows the MediMatch nurse workflow on one ward shift with demo patients:
+
+1. **Patient list** sorted by room or alphabetically, with status (to prepare, check needed, done).
+2. **Patient profile** with the medication plan and automatic checks (e.g. a dose reduced too fast, a missing evening dose). The nurse acknowledges the warning or asks the physician.
+3. **3D blister pack** showing exactly how today's pack (morning, noon, evening, night) should look.
+4. **Barcode scanning** of each package against the prescription, including a wrong-strength example.
+5. **Packing** each compartment as shown, then **documentation** of the administration and a jump to the next patient.
+
+Notifications (e.g. a prescription change) appear in the area above the phone, stay for 8 seconds, and disappear when clicked.
+
+The earlier PillPal course-exercise prototype is kept on the [`pillpal`](https://github.com/koanqq/MediMatch/tree/pillpal) branch.
 
 ## Team
 
