@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PillPal – klickbarer Prototyp</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PillPal – clickable prototype</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -40,63 +40,63 @@ input{font:inherit;min-height:48px;padding:8px 12px;border:2px solid #1a1a1a;bor
 #ov{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9}
 #t[hidden],#ov[hidden]{display:none}
 </style></head><body>
-<div id="demo"><p>Demo-Leiste (simuliert Push-Benachrichtigungen)</p>
-<button data-a="dRem">🔔 Erinnerung auslösen</button>
-<button data-a="dMiss">⚠ Dosis verpasst auslösen</button>
-<button class="l" data-a="reset">↺ Zurücksetzen</button></div>
-<div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="ov" hidden></div><div id="t" role="status" hidden></div></div>
+<div id="demo"><p>Demo bar (simulates push notifications)</p>
+<button data-a="dRem">🔔 Trigger reminder</button>
+<button data-a="dMiss">⚠ Trigger missed dose</button>
+<button class="l" data-a="reset">↺ Reset</button></div>
+<div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Main navigation"></nav><div id="ov" hidden></div><div id="t" role="status" hidden></div></div>
 <script>
 const $=s=>document.querySelector(s),b=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
-const MED=[['Ramipril 5 mg','08:00'],['Metformin 500 mg','13:00'],['Simvastatin 20 mg','20:00']],WT=[15,30,60],RM=['Ton und Vibration','Nur Vibration','Nur Ton'],X={1:0,3:2};
+const MED=[['Ramipril 5 mg','08:00'],['Metformin 500 mg','13:00'],['Simvastatin 20 mg','20:00']],WT=[15,30,60],RM=['Sound and vibration','Vibration only','Sound only'],X={1:0,3:2};
 let S,seen;
 const init=()=>({role:null,st:['welcome'],setup:0,taken:[1,0,0],at:['08:05','',''],rem:0,miss:null,done:0,link:1,shS:1,shV:1,rng:7,wk:0,inv:0,rm:0,wt:1,big:0,call:0});
-const nx=()=>S.taken.indexOf(0),tg=(a,l,v)=>b(a,`${l}: ${v?'✓ An':'✗ Aus'}`),
-dl=i=>new Date(2026,11,10-i).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+const nx=()=>S.taken.indexOf(0),tg=(a,l,v)=>b(a,`${l}: ${v?'✓ On':'✗ Off'}`),
+dl=i=>new Date(2026,11,10-i).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit'});
 function toast(m){const t=$('#t');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3000)}
 function rows(){let h='';for(let i=0;i<S.rng;i++){let bad,t;
-if(i==0){bad=S.miss!==null;t=`Heute: bisher ${S.taken.filter(Boolean).length} von 3 genommen${bad?`. Verpasst: ${MED[S.miss][0]} (${MED[S.miss][1]})`:''}`}
-else if(i in X){bad=1;t=`${dl(i)}: 2 von 3 genommen. Verpasst: ${MED[X[i]][0]} (${MED[X[i]][1]})`}
-else{bad=0;t=`${dl(i)}: 3 von 3 genommen`}
+if(i==0){bad=S.miss!==null;t=`Today: ${S.taken.filter(Boolean).length} of 3 taken so far${bad?`. Missed: ${MED[S.miss][0]} (${MED[S.miss][1]})`:''}`}
+else if(i in X){bad=1;t=`${dl(i)}: 2 of 3 taken. Missed: ${MED[X[i]][0]} (${MED[X[i]][1]})`}
+else{bad=0;t=`${dl(i)}: 3 of 3 taken`}
 h+=`<div class="box ${bad?'r':'g'}">${bad?'✗':'✓'} ${t}</div>`}return h}
 const V={
-welcome:()=>['<p>Willkommen bei PillPal. Wie möchtest du die App nutzen? Du wählst nur einmal.</p>',b('role:p','Ich nehme Medikamente','p')+b('role:a','Ich unterstütze jemanden','p')],
-heute:()=>{const n=nx();return[(S.rem?'<div class="box i">🔔 Erinnerung: Jetzt fällig</div>':'')+(n<0?'<div class="box g">✓ Alles erledigt. Heute ist nichts mehr einzunehmen.</div>':`<p class="mut">Nächste Einnahme</p><div class="card"><div class="tm">${MED[n][1]} Uhr</div><div class="nm">${MED[n][0]}</div></div>`)+`<p>${MED.map((m,i)=>(S.taken[i]?'✓ ':'○ ')+m[1]).join(' · ')}</p>`,n<0?b('','Alles erledigt ✓','p dn'):b('snz','In 15 Min. erinnern')+b('take','Eingenommen','p')]},
-plan:()=>[(S.wk?[1,2,3,4,5,6,7].map(i=>`<div class="box i">${dl(-i)}: ${MED.map(m=>m[1]).join(' · ')} Uhr</div>`).join(''):MED.map((m,i)=>`<div class="box ${S.taken[i]?'g':'i'}">${S.taken[i]?'✓ genommen':'○ offen'} · ${m[1]} Uhr<br>${m[0]}</div>`).join(''))+'<p class="mut">Stand: 10.12.2026 · aktualisiert von der Praxis</p>',b('wk',S.wk?'Heute anzeigen':'Woche anzeigen','p')],
-verlauf:()=>[!S.link?'<div class="box i">Keine Verbindung zu Jürgen.</div>':!S.shV?'<div class="box i">Jürgen teilt den Verlauf derzeit nicht.</div>':rows()+(S.rng>7?'<p class="mut">Demo: ältere Tage mit vollständiger Einnahme.</p>':''),`<div class="seg"><button data-a="r7" aria-pressed="${S.rng==7}">${S.rng==7?'✓ ':''}7 Tage</button><button data-a="r30" aria-pressed="${S.rng==30}">${S.rng==30?'✓ ':''}30 Tage</button></div>`+b('call','📞 Anrufen')],
-status:()=>{if(!S.link)return['<div class="box i">Keine Verbindung zu Jürgen. Verbinde dich zuerst.</div>',b('manage','Verbindung herstellen','p')];
-const call=b('call','📞 Anrufen','p'),h='<h2>Jürgen Mertens</h2>';
-if(!S.shS)return[h+'<div class="box i">Jürgen teilt Status und Warnungen derzeit nicht.</div>',call];
-if(S.miss!==null){const m=MED[S.miss];return[h+`<div class="box r">✗ Dosis verpasst<br>${m[0]}, fällig ${m[1]} Uhr<br>Keine Bestätigung nach ${WT[S.wt]} Min.</div>`+(S.done?'<div class="box g">✓ Erledigt: Du hast dich gekümmert.</div>':''),(S.done?'':b('done','Als erledigt markieren'))+call]}
+welcome:()=>['<p>Welcome to PillPal. How would you like to use the app? You only choose once.</p>',b('role:p','I take medication','p')+b('role:a','I support someone','p')],
+heute:()=>{const n=nx();return[(S.rem?'<div class="box i">🔔 Reminder: due now</div>':'')+(n<0?'<div class="box g">✓ All done. Nothing left to take today.</div>':`<p class="mut">Next dose</p><div class="card"><div class="tm">${MED[n][1]}</div><div class="nm">${MED[n][0]}</div></div>`)+`<p>${MED.map((m,i)=>(S.taken[i]?'✓ ':'○ ')+m[1]).join(' · ')}</p>`,n<0?b('','All done ✓','p dn'):b('snz','Remind me in 15 min')+b('take','Taken','p')]},
+plan:()=>[(S.wk?[1,2,3,4,5,6,7].map(i=>`<div class="box i">${dl(-i)}: ${MED.map(m=>m[1]).join(' · ')}</div>`).join(''):MED.map((m,i)=>`<div class="box ${S.taken[i]?'g':'i'}">${S.taken[i]?'✓ taken':'○ open'} · ${m[1]}<br>${m[0]}</div>`).join(''))+'<p class="mut">As of 10 Dec 2026 · updated by the doctor\'s office</p>',b('wk',S.wk?'Show today':'Show week','p')],
+verlauf:()=>[!S.link?'<div class="box i">Not connected to Jürgen.</div>':!S.shV?'<div class="box i">Jürgen is not sharing their history right now.</div>':rows()+(S.rng>7?'<p class="mut">Demo: older days with all doses taken.</p>':''),`<div class="seg"><button data-a="r7" aria-pressed="${S.rng==7}">${S.rng==7?'✓ ':''}7 days</button><button data-a="r30" aria-pressed="${S.rng==30}">${S.rng==30?'✓ ':''}30 days</button></div>`+b('call','📞 Call')],
+status:()=>{if(!S.link)return['<div class="box i">Not connected to Jürgen. Connect first.</div>',b('manage','Connect','p')];
+const call=b('call','📞 Call','p'),h='<h2>Jürgen Mertens</h2>';
+if(!S.shS)return[h+'<div class="box i">Jürgen is not sharing status and alerts right now.</div>',call];
+if(S.miss!==null){const m=MED[S.miss];return[h+`<div class="box r">✗ Dose missed<br>${m[0]}, due ${m[1]}<br>No confirmation after ${WT[S.wt]} min.</div>`+(S.done?'<div class="box g">✓ Done: you took care of it.</div>':''),(S.done?'':b('done','Mark as done'))+call]}
 const l=S.taken.lastIndexOf(1);
-return[h+`<div class="box g">✓ Alles genommen<br>${l<0?'Heute noch keine Einnahme':`Letzte Einnahme: ${MED[l][0]}, ${S.at[l]} Uhr`}</div>`,call]},
-verbinden:()=>S.role=='p'?[`<div class="box i">${S.link?'Verbunden mit: Nadine Berger':'Keine Verbindung'}</div>`+(S.inv?'<div class="box g" role="status">Einladungscode: <b>4821 7390</b><br>Nadine gibt ihn in ihrer Ansicht ein.</div>':'')+tg('shS','Status und Warnungen teilen',S.shS)+tg('shV','Verlauf teilen',S.shV)+(S.link?b('end','Verbindung beenden','dng'):''),b('inv','Einladung erstellen','p')]
-:[(S.setup?'<p>Gib den Code ein, den Jürgen dir geschickt hat.</p>':`<div class="box i">${S.link?'Verbunden mit: Jürgen Mertens':'Keine Verbindung'}</div>`)+'<label for="cd">Einladungscode</label><input id="cd" value="4821 7390" inputmode="numeric">',b('connect','Code eingeben und verbinden','p')+(S.link&&!S.setup?b('end','Verbindung beenden','dng'):'')],
-einst:()=>S.role=='p'?[`<div class="box i">Erinnerung: ${RM[S.rm]}</div>`+tg('big','Schrift größer',S.big)+b('sw','Rolle wechseln'),b('rm','Erinnerung anpassen','p')]
-:[`<div class="box i">Warnung nach ${WT[S.wt]} Min. ohne Bestätigung</div>`+b('manage','Verbindung verwalten')+b('sw','Rolle wechseln'),b('wt','Wartezeit der Warnung anpassen','p')]};
+return[h+`<div class="box g">✓ All taken<br>${l<0?'No dose taken yet today':`Last dose: ${MED[l][0]}, ${S.at[l]}`}</div>`,call]},
+verbinden:()=>S.role=='p'?[`<div class="box i">${S.link?'Connected to: Nadine Berger':'Not connected'}</div>`+(S.inv?'<div class="box g" role="status">Invitation code: <b>4821 7390</b><br>Nadine enters it in her view.</div>':'')+tg('shS','Share status and alerts',S.shS)+tg('shV','Share history',S.shV)+(S.link?b('end','End connection','dng'):''),b('inv','Create invitation','p')]
+:[(S.setup?'<p>Enter the code Jürgen sent you.</p>':`<div class="box i">${S.link?'Connected to: Jürgen Mertens':'Not connected'}</div>`)+'<label for="cd">Invitation code</label><input id="cd" value="4821 7390" inputmode="numeric">',b('connect','Enter code and connect','p')+(S.link&&!S.setup?b('end','End connection','dng'):'')],
+einst:()=>S.role=='p'?[`<div class="box i">Reminder: ${RM[S.rm]}</div>`+tg('big','Larger text',S.big)+b('sw','Switch role'),b('rm','Change reminder','p')]
+:[`<div class="box i">Alert after ${WT[S.wt]} min without confirmation</div>`+b('manage','Manage connection')+b('sw','Switch role'),b('wt','Change alert delay','p')]};
 function render(){const cur=S.st.at(-1),p=S.role=='p',[c,a]=V[cur](),tb=S.role&&!S.setup&&cur!='welcome',
-T={welcome:'Willkommen',heute:'Heute',plan:'Mein Plan',verlauf:'Verlauf',status:'Status',verbinden:p?'Familie':'Verbindung',einst:'Einstellungen'}[cur],
-tabs=p?[['heute','🏠','Heute'],['plan','💊','Plan'],['verbinden','👪','Familie'],['einst','⋯','Mehr']]:[['status','📊','Status'],['verlauf','📅','Verlauf'],['einst','⋯','Mehr']];
+T={welcome:'Welcome',heute:'Today',plan:'My plan',verlauf:'History',status:'Status',verbinden:p?'Family':'Connection',einst:'Settings'}[cur],
+tabs=p?[['heute','🏠','Today'],['plan','💊','Plan'],['verbinden','👪','Family'],['einst','⋯','More']]:[['status','📊','Status'],['verlauf','📅','History'],['einst','⋯','More']];
 $('#ph').className=S.big?'big':'';
-$('#hd').innerHTML=b('back','← Zurück')+`<h1 tabindex="-1">${T}</h1>`;
+$('#hd').innerHTML=b('back','← Back')+`<h1 tabindex="-1">${T}</h1>`;
 $('#mn').innerHTML=c;$('#ac').innerHTML=a;
 $('#tb').innerHTML=tb?tabs.map(([id,i,l])=>`<button data-a="tab:${id}"${cur==id||(id=='einst'&&cur=='verbinden'&&!p)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join(''):'';
 $('#ov').hidden=!S.call;
-$('#ov').innerHTML=S.call?`<div class="hd">${b('back','← Zurück')}<h1>Telefon (extern)</h1></div><div style="padding:24px;display:grid;gap:12px"><div class="card"><div class="tm" aria-hidden="true">📞</div><div class="nm">Anruf bei Jürgen Mertens</div></div><p>Demo: Hier übernimmt die Telefon-App des Smartphones. Mit „Zurück“ geht es zu PillPal.</p></div>`:'';
+$('#ov').innerHTML=S.call?`<div class="hd">${b('back','← Back')}<h1>Phone (external)</h1></div><div style="padding:24px;display:grid;gap:12px"><div class="card"><div class="tm" aria-hidden="true">📞</div><div class="nm">Calling Jürgen Mertens</div></div><p>Demo: the phone app takes over here. Tap “Back” to return to PillPal.</p></div>`:'';
 if(cur!=seen){seen=cur;$('h1').focus()}}
 function act(a){const[k,v]=a.split(':'),st0=S.role=='p'?'heute':'status',due=()=>{if(nx()<0)S.taken[1]=0};
 ({role:()=>{S.role=v;if(v=='p'){S.setup=0;S.st=['heute']}else{S.setup=1;S.st=['welcome','verbinden']}},
 tab:()=>{S.st=v==st0?[st0]:[st0,v]},
-back:()=>{if(S.call)S.call=0;else if(S.st.length>1)S.st.pop();else toast('Prototyp: Hier würde die App in den Hintergrund wechseln.')},
-take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}toast('✓ Einnahme bestätigt: '+MED[n][0])}},
-snz:()=>{S.rem=0;toast('Erinnerung in 15 Minuten')},
+back:()=>{if(S.call)S.call=0;else if(S.st.length>1)S.st.pop();else toast('Prototype: the app would move to the background here.')},
+take:()=>{const n=nx();if(n>=0){S.taken[n]=1;S.at[n]=new Date().toTimeString().slice(0,5);S.rem=0;if(S.miss===n){S.miss=null;S.done=0}toast('✓ Dose confirmed: '+MED[n][0])}},
+snz:()=>{S.rem=0;toast('Reminder in 15 minutes')},
 wk:()=>S.wk=!S.wk,r7:()=>S.rng=7,r30:()=>S.rng=30,call:()=>S.call=1,done:()=>S.done=1,
-inv:()=>{S.inv=1;toast('Einladung erstellt')},shS:()=>S.shS=!S.shS,shV:()=>S.shV=!S.shV,
-end:()=>{S.link=0;S.inv=0;toast('Verbindung beendet')},
-connect:()=>{S.link=1;S.setup=0;S.st=['status'];toast('Verbunden mit Jürgen Mertens')},
+inv:()=>{S.inv=1;toast('Invitation created')},shS:()=>S.shS=!S.shS,shV:()=>S.shV=!S.shV,
+end:()=>{S.link=0;S.inv=0;toast('Connection ended')},
+connect:()=>{S.link=1;S.setup=0;S.st=['status'];toast('Connected to Jürgen Mertens')},
 rm:()=>S.rm=(S.rm+1)%3,wt:()=>S.wt=(S.wt+1)%3,big:()=>S.big=!S.big,manage:()=>S.st.push('verbinden'),
 sw:()=>{S.role=null;S.setup=0;S.st=['welcome']},
-dRem:()=>{S.role='p';S.setup=0;due();S.rem=1;S.call=0;S.st=['heute'];toast('🔔 Push: Zeit für '+MED[nx()][0])},
-dMiss:()=>{S.role='a';S.setup=0;due();S.miss=nx();S.done=0;S.call=0;S.st=['status'];toast('🔔 Push: Dosis verpasst – '+MED[S.miss][0])},
+dRem:()=>{S.role='p';S.setup=0;due();S.rem=1;S.call=0;S.st=['heute'];toast('🔔 Push: time for '+MED[nx()][0])},
+dMiss:()=>{S.role='a';S.setup=0;due();S.miss=nx();S.done=0;S.call=0;S.st=['status'];toast('🔔 Push: dose missed – '+MED[S.miss][0])},
 reset:()=>S=init()}[k]||(()=>{}))();render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a)});
 S=init();render();
