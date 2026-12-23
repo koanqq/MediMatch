@@ -80,6 +80,10 @@ The earlier PillPal course-exercise prototype is kept on the [`pillpal`](https:/
 
 Tatiana Chrzeszczyk · Koan Chung
 
+## Use of AI
+
+The clickable prototype was built with the support of **Claude**, an AI assistant by Anthropic.
+
 ## Status
 
 Course prototype for teaching purposes. Not a medical device and not for clinical use.
