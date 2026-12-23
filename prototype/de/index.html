@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fa%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f86dd%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b4f9c%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22fb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317a589%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a7a5e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22rotate%28-45%2060%2060%29%22%3E%3Cpath%20d%3D%22M58%2034H34a26%2026%200%200%200%200%2052H58Z%22%20fill%3D%22url%28%23fa%29%22/%3E%3Cpath%20d%3D%22M62%2034H86a26%2026%200%200%201%200%2052H62Z%22%20fill%3D%22url%28%23fb%29%22/%3E%3Cpath%20d%3D%22M30%2042H52%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M68%2042H88%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M38%2062L54%2078L84%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <title>MediMatch – klickbarer Prototyp</title>
 <style>
 *{box-sizing:border-box}
@@ -17,6 +18,8 @@ button:focus-visible,h1:focus-visible,.sw:focus-visible{outline:3px solid #b3590
 .hd button{margin-left:-8px}
 .hd h1{margin:0;font-size:1.25em}
 #mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-x:hidden}
+#mn>*{flex-shrink:0}
+#mn .ad{display:flex;align-items:center;gap:12px;justify-content:space-between}.tg{flex:none;padding:4px 10px;border-radius:20px;border:2px solid #4a4a4a;color:#4a4a4a;font-size:.9em}.tg.on{background:#0b4d22;border-color:#0b4d22;color:#fff}
 #mn>button{width:100%;text-align:left}
 #ac{flex:none;padding:12px 16px;border-top:2px solid #1a1a1a;display:grid;gap:8px}
 #ac:empty{display:none}
@@ -52,65 +55,138 @@ p{margin:0}.mut{color:#4a4a4a}h2{margin:0;font-size:1.2em}
 .sw .bk{margin-top:8px;padding:8px 12px;border-radius:10px;background:#e8f0fb;color:#0b3d7a;font-weight:700}
 .prog{display:flex;justify-content:center;gap:8px}.prog i{width:12px;height:12px;border-radius:50%;background:#c4ccd8}.prog i.d{background:#0b4d22}.prog i.c{background:#0b4f9c;transform:scale(1.3)}
 .hint{text-align:center;font-weight:700;color:#0b3d7a}
+.bc{height:64px;width:100%;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 5px,#111 5px 9px,#fff 9px 11px,#111 11px 12px,#fff 12px 16px,#111 16px 19px,#fff 19px 21px)}
+.lab{border:2px dashed #1a1a1a;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.demo{border-style:dashed;font-weight:500;color:#4a4a4a;border-color:#4a4a4a}
+.scan{position:absolute;inset:0;background:rgba(10,20,40,.82);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;z-index:9}
+.scan div{position:relative;width:240px;padding:16px;background:#fff;border-radius:12px}
+.scan div::after{content:'';position:absolute;left:8px;right:8px;height:3px;background:#e02020;top:10%;animation:sl .8s ease-in-out infinite alternate}
+@keyframes sl{to{top:88%}}
 #t{position:absolute;left:16px;right:16px;bottom:150px;background:#1a1a1a;color:#fff;padding:12px;border-radius:12px;font-weight:600;z-index:5}
+/* Blau-grüne Gestaltung */
+:root{--bl:#0b4f9c;--gn:#0a7a5e;--gr:linear-gradient(100deg,#0b4f9c,#0a7a5e)}
+body{background:linear-gradient(160deg,#dbe8f6,#d9efe8)}
+.hd{position:relative;border-bottom:0}
+.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--gr)}
+.hd h1{color:#0a3a70;outline:none}.mk{margin-left:auto;margin-right:14px;width:38px;height:38px;flex:none}.mk svg{width:100%;height:100%;display:block}
+#mn{background:#f4faf9}#ac{background:#fff;border-top:1px solid #cfe0e0}
+button.p,button[aria-pressed=true]{background:var(--gr);border-color:transparent;color:#fff;background-origin:border-box}
+button.dn{background:var(--gn);border-color:var(--gn)}
+#mn>button.pt{border:1px solid #c3d9e2;border-left:6px solid var(--gn);background:#fff;box-shadow:0 2px 8px rgba(11,79,156,.08)}
+#mn .ad,#mn>button:not(.pt):not([aria-pressed=true]){box-shadow:0 2px 8px rgba(11,79,156,.06)}
+.med{border:1px solid #c3d9e2;background:#fff;box-shadow:0 2px 8px rgba(11,79,156,.06)}
+.box{border-width:1px}.g{background:#e2f4ee;color:#07523f;border-color:#0a7a5e}
+.sw{border:2px solid var(--gn)}.sw .qt{color:#07644d}.prog i.d{background:var(--gn)}
+.tg.on{background:var(--gn);border-color:var(--gn)}
+#tb{border-top:1px solid #cfe0e0}#tb button[aria-current]{background:#e2f4ee;border-top:4px solid var(--gn);color:#07523f}
+#ph.home .hd,#ph.home #tb{display:none}
+#ph.home #mn{background:linear-gradient(175deg,#e6f0fb 0,#ffffff 48%,#e0f4ed 100%);justify-content:center}
+#ph.home #ac{background:#e0f4ed;border:0;padding:12px 24px 40px}
+.wel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.wel .logo{margin:0;font-size:3em;letter-spacing:-.02em;line-height:1;outline:none}.wel .logo span:first-child{color:var(--bl)}.wel .logo span:last-child{color:var(--gn)}
+.sym{width:190px;height:190px;filter:drop-shadow(0 14px 20px rgba(11,79,156,.25))}.sym svg{width:100%;height:100%;display:block}
+.slog{font-size:1.2em;font-weight:600;color:#274b5e;max-width:280px}
+/* Protokoll, Auswertung, Übung */
+button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac{display:grid;gap:12px}
+.in{font-weight:500}.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid #9cc9bd;display:grid;gap:12px}
+.tl li{display:grid;gap:2px;position:relative}.tl li::before{content:'';position:absolute;left:-21.5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bl)}.tl .bad::before{background:#b3261e}.tl .bad{color:#7a120c}.tl .ok::before{background:var(--gn)}.tl b{font-variant-numeric:tabular-nums}
+.kp{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #c3d9e2;border-radius:14px;padding:12px 16px}.kp b{font-size:1.8em;color:var(--gn);min-width:1.4em}
+#mn>button.lg{background:#e2f4ee;color:#07523f;border:1px solid var(--gn)}
+.box.t{background:#fff0e0;color:#6b3200;border-color:#b45309}.tb{background:#b45309;color:#fff;font-weight:700;text-align:center;border-radius:10px;padding:8px}.tc{color:#8a3d00}
+#ph.tr{--gr:linear-gradient(100deg,#9a4a06,#b45309)}#ph.tr #mn{background:#fff8f0}
 </style></head><body>
 <div id="demo" role="region" aria-label="Benachrichtigungen" aria-live="polite"></div>
 <div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="t" role="status" hidden></div></div>
 <script>
 const LANG='de';
 const D={
-en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Fill basket',doc:'Documentation',log:'Records',more:'More'},
-tabs:['Round','Records','More'],back:'← Back',
-welcome:'Medication distribution for hospital nursing staff',ward:'Ward 3B · Morning round 08:00',demo:'Prototype · demo data only',start:'Start round',
-sortRoom:'By room',sortAZ:'A–Z',room:'Room',years:'years',medsNow:'meds now',stTodo:'○ Basket to fill',stWarn:'⚠ Check needed',stDone:'✓ Basket filled and documented',
-allDone:'✓ All baskets for this round are done.',
-nowRound:'Now (morning round)',laterRound:'Other times today',startFill:'Start filling basket',
+en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Add-ons',help:'After an error',proto:'Protocol',stats:'Ward analysis',train:'Practice mode',doc:'Documentation',log:'Handover',more:'More'},
+tabs:['Round','Handover','More'],back:'← Back',
+welcome:'The nurse’s best friend on every medication round',start:'Start round',
+sortRoom:'By room',sortAZ:'A–Z',room:'Room',years:'years',medsNow:'meds now',medNow:'med now',stTodo:'○ Pillbox to prepare',stWarn:'⚠ Check needed',stReady:'▣ Pillbox ready, give at bedside',stDone:'✓ Given and documented',
+allDone:'✓ All medication for this round has been given.',
+nowRound:'Now (morning round)',laterRound:'Other times today',startFill:'Prepare pillbox',startBed:'Go to bedside',
 warnR:'⚠ Warning',warnY:'ⓘ Hint',ask:'Ask physician',ackB:'Acknowledge',asked:'✓ Physician asked. Continue as prescribed.',acked:'✓ Acknowledged',
 needAck:'Please handle the warning first.',sent:'Message sent to the ward physician',
-of:(a,b)=>`Medication ${a} of ${b}`,into:n=>`Put into the basket of ${n}`,swipe:'Swipe left or right when it is in the basket',
-prev:'← Previous',nextB:'In basket, next →',lastB:'In basket, finish ✓',tab:n=>n==1?'1 tablet':n+' tablets',caps:n=>n==1?'1 capsule':n+' capsules',
-complete:'✓ Basket complete',checkAll:'All medications for this round are in the basket.',toDoc:'Continue to documentation',
-docInfo:'Check the summary and save the documentation.',patientL:'Patient',time:'Time',checks:'Checks',inBasket:'In basket',
-save:'Save documentation',saved:'Documentation saved',next:'Next patient',toList:'Back to round',
-logEmpty:'No documentation yet this round.',logEntry:'basket filled and documented',
+of:(a,b)=>`Medication ${a} of ${b}`,into:n=>`Put into the pillbox of ${n}`,swipe:'Compare with the image, then swipe when it is in the pillbox',scanFirst:'Scan the package first',
+prev:'← Previous',nextB:'In pillbox, next →',lastB:'In pillbox, finish ✓',scanPkg:'▥ Scan package',pkgOk:'✓ Package matches the order',badPkg:'Demo: scan wrong package',pkgBad:(m,n)=>`⚠ Wrong package: ${m} is not in the order for ${n}. Put it back and scan again.`,scanning:'Scanning …',tab:n=>n==1?'1 tablet':n+' tablets',caps:n=>n==1?'1 capsule':n+' capsules',
+complete:'✓ Pillbox complete',checkAll:'Compare the contents with the images once more.',toDoc:'Create pillbox barcode',labelInfo:'Stick this label on the pillbox. It is linked to one patient, one day and one time slot.',slot:'Morning, 08:00',boxReady:'Pillbox ready',nextPrep:'Prepare next patient',wbScan:'1. Scan wristband',pbScan:'2. Scan pillbox',wbOk:n=>`✓ Wristband: ${n}`,pbOk:'✓ Pillbox belongs to this patient and time slot',badBox:'Demo: scan wrong pillbox',boxBad:(a,n)=>`⚠ Wrong pillbox: it belongs to ${a}, not to ${n}. Do not give the medication.`,wbFirst:'Scan the wristband first',rights:['Right patient','Right medication','Right dose','Right route (by mouth)','Right time'],same:'Order unchanged since preparation',compare:'Compare the tablets with the images',byMe:'Given by: Lena Becker, nurse',byTr:'Given by: trainee, supervised by Lena Becker',tapBy:'tap to change',obs:'Intake observed',needObs:'Please confirm that you observed the intake.',confirm:'Confirm administration',openL:'Open',doneL:'Completed',noOpen:'No open administrations.',
+docInfo:'The administration has been saved.',patientL:'Patient',time:'Time',checks:'Checks',inBasket:'Medications given',
+saved:'Documentation saved',next:'Next patient',toList:'Back to round',
+logEmpty:'No documentation yet this round.',logEntry:'given and documented',
 big:'Larger text',on:'✓ On',off:'✗ Off',end:'End round',bgToast:'Prototype: the app would move to the background here.',
 nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their medication`],dismiss:'Tap to dismiss',
+before:'surgery tomorrow',addons:'Add-ons',addonsShort:'Overview, switch on or off',addonsInfo:'The hospital decides which add-ons are active. Tap to switch on or off.',
+ad:{flag:['Support level flag','Marks patients who need supervised intake.'],delay:['Order delay alert','Reminds the team when an order is still open.'],roles:['Roles and training levels','Records delegated tasks with the supervising nurse.'],perio:['Perioperative medication','Reminders before and after surgery: continue, pause or ask the physician.'],help:['Support after an error','Shows the next steps and where nurses can find support.'],train:['Practice mode','Trainees practise the round with fictional patients and practice codes.']},
+flagT:'Supervised intake: stay until the medication has been swallowed.',delayT:'⏱ Order still open: a dose change for Elif Yilmaz (Room 103) was requested 2 hours ago.',remind:'Remind physician',reminded:'✓ Physician reminded',
+opPre:'Surgery tomorrow',opPreL:['Bisoprolol: do not pause','Ramipril: pause on the day of surgery'],opPost:'After surgery',opPostL:['Have every medication checked again before restarting it.'],opDoc:'Suggestion only. The physician decides.',
+intakeT:'How to take it',meal:{pre:'1 hour before a meal',with:'with or after a meal',post:'after a meal',any:'with or without food',fast:'fasting, with at least 200 ml tap water; stay upright for 30 minutes'},
+water:'Sit the patient upright and give a full glass of water (about 200 ml), unless there is a fluid restriction or a swallowing disorder.',fluid:'Fluid restriction: give only the amount of water ordered by the physician.',mix:'⏱ Different intake times: some medication is taken before the meal, some with or after it. Plan both times.',
+proto:'Protocol',protoShort:'Every step with time and person',protoInfo:'Every scan, alert and reaction is saved automatically. Entries cannot be overwritten; a correction appears as a new entry.',where:'Place',
+ev:{order:'Order opened',ask:'Warning: physician asked',ack:'Warning acknowledged',pkg:m=>`Package scanned: ${m}`,badpkg:m=>`Alert: wrong package (${m}) stopped`,label:'Pillbox complete, barcode created',wb:'Wristband scanned',pb:'Pillbox scanned, five rights checked',badpb:'Alert: wrong pillbox stopped',obs:'Intake observed',give:'Administration confirmed',quiz:'Practice question answered correctly'},
+stats:'Ward analysis',statsShort:'Learn from the data, without names',statsInfo:'Shows where processes can improve. No names of nurses or patients.',st1:'Medication rounds documented',st2:'Wrong packages stopped',st3:'Wrong pillboxes stopped',st4:'Warnings handled',statsHint:'Example question: do alerts happen more often at certain times or with similar packages?',
+trainBtn:'Practise',train:'Practice mode',trainShort:'Practise with fictional patients',trainInfo:'Trainees practise the whole round with fictional patients. Practice data never enters the real documentation. Practice does not replace supervision by a nurse.',trainGo:'Start practice',trainBar:'PRACTICE · fictional patients',trainEnd:'End practice',trainAgain:'Practise again',trainBy:'Practised by: trainee',trainCode:'PRACTICE CODE · not valid on the ward',trainDone:(a,b)=>`Practice finished: ${a} of ${b} questions right at the first try.`,quizT:'Practice question',needQuiz:'Please answer the practice question first.',right:'✓ Correct.',wrongA:'Not quite. Try again.',
+quiz:[['When is pantoprazole given?',['After breakfast','1 hour before a meal','The time does not matter'],1,'Pantoprazole is taken 1 hour before a meal, with some water.'],['What matters with alendronic acid?',['Take it with milk at breakfast','Take it lying down before sleep','Fasting, 200 ml tap water, upright for 30 minutes'],2,'Otherwise the tablet can irritate the oesophagus and is absorbed poorly.'],['The pillbox does not match the wristband. What do you do?',['Do not give it and clarify with the nurse','Give it, the tablets look right','Scan until it works'],0,'Never give medication when a scan does not match.']],
+reflux:'reflux',osteo:'osteoporosis',diab:'type 2 diabetes',
+help:'After an error',helpShort:'Next steps and support for you',h1:'1. Protect the patient',h1t:'Stay with the patient, check their condition and inform the physician at once.',h1b:'Inform physician',h1d:'✓ Physician informed',h2:'2. Report the event',h2t:'Record what happened, without blame. This also applies to near misses.',h2b:'Create report',h2d:'✓ Report created',h3:'3. Look after yourself',h3t:'Errors can weigh heavily on nurses. You do not have to deal with this alone.',h3b:'Ask a colleague I trust to call me',h3d:'✓ Request sent confidentially',line:'PSU HELPLINE for healthcare staff in Germany:<br><b>0800 0 911 912</b><br>daily 9 am to 9 pm, free and confidential, anonymous if you wish',wrong:'Something went wrong?',
 after:'after surgery',firstStay:'first hospital stay',dementia:'early-stage dementia',epilepsy:'epilepsy, multiple chronic conditions',
 w0:'Lacosamid is reduced too fast: yesterday 200 mg per dose, today 100 mg. This could cause epileptic seizures.',
 w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitors are usually given twice a day.',
 shape:{round:'round',oval:'oval',oblong:'oblong',capsule:'capsule'},col:{white:'white',dyellow:'dark yellow',blue:'blue',yellow:'yellow',pink:'pink',lblue:'light blue',redwhite:'red and white'},
 fmt:(c,s,k)=>k?`${c} ${s}`:`${c}, ${s} tablet`,q:['“','”'],look:'Looks like:'},
-de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Korb befüllen',doc:'Dokumentation',log:'Protokoll',more:'Mehr'},
-tabs:['Runde','Protokoll','Mehr'],back:'← Zurück',
-welcome:'Medikamentenverteilung für Pflegekräfte im Krankenhaus',ward:'Station 3B · Morgenrunde 08:00',demo:'Prototyp · nur Demodaten',start:'Runde starten',
-sortRoom:'Nach Zimmer',sortAZ:'A–Z',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',stTodo:'○ Korb befüllen',stWarn:'⚠ Prüfung nötig',stDone:'✓ Korb befüllt und dokumentiert',
-allDone:'✓ Alle Körbe dieser Runde sind erledigt.',
-nowRound:'Jetzt (Morgenrunde)',laterRound:'Andere Zeiten heute',startFill:'Korb befüllen',
+de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Pillenbox stellen',label:'Pillenbox-Barcode',bed:'Am Patientenbett',addons:'Zusatzfunktionen',help:'Nach einem Fehler',proto:'Protokoll',stats:'Auswertung',train:'Übungsmodus',doc:'Dokumentation',log:'Übergabe',more:'Mehr'},
+tabs:['Runde','Übergabe','Mehr'],back:'← Zurück',
+welcome:'Der beste Freund der Pflege bei jeder Medikamentenrunde',start:'Runde starten',
+sortRoom:'Nach Zimmer',sortAZ:'A–Z',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',medNow:'Medikament jetzt',stTodo:'○ Pillenbox stellen',stWarn:'⚠ Prüfung nötig',stReady:'▣ Pillenbox bereit, am Bett geben',stDone:'✓ Gegeben und dokumentiert',
+allDone:'✓ Alle Medikamente dieser Runde wurden gegeben.',
+nowRound:'Jetzt (Morgenrunde)',laterRound:'Andere Zeiten heute',startFill:'Pillenbox stellen',startBed:'Zum Patientenbett',
 warnR:'⚠ Warnung',warnY:'ⓘ Hinweis',ask:'Arzt/Ärztin fragen',ackB:'Zur Kenntnis genommen',asked:'✓ Arzt/Ärztin gefragt. Weiter wie verordnet.',acked:'✓ Zur Kenntnis genommen',
 needAck:'Bitte zuerst die Warnung bearbeiten.',sent:'Nachricht an Stationsarzt/-ärztin gesendet',
-of:(a,b)=>`Medikament ${a} von ${b}`,into:n=>`In den Korb von ${n} legen`,swipe:'Nach links oder rechts wischen, wenn es im Korb ist',
-prev:'← Zurück',nextB:'Im Korb, weiter →',lastB:'Im Korb, fertig ✓',tab:n=>n==1?'1 Tablette':n+' Tabletten',caps:n=>n==1?'1 Kapsel':n+' Kapseln',
-complete:'✓ Korb vollständig',checkAll:'Alle Medikamente dieser Runde sind im Korb.',toDoc:'Weiter zur Dokumentation',
-docInfo:'Zusammenfassung prüfen und Dokumentation speichern.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',inBasket:'Im Korb',
-save:'Dokumentation speichern',saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
-logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'Korb befüllt und dokumentiert',
+of:(a,b)=>`Medikament ${a} von ${b}`,into:n=>`In die Pillenbox von ${n} legen`,swipe:'Mit dem Bild vergleichen, dann wischen, wenn es in der Pillenbox ist',scanFirst:'Bitte zuerst die Packung scannen',
+prev:'← Zurück',nextB:'In der Box, weiter →',lastB:'In der Box, fertig ✓',scanPkg:'▥ Packung scannen',pkgOk:'✓ Packung passt zur Verordnung',badPkg:'Demo: falsche Packung scannen',pkgBad:(m,n)=>`⚠ Falsche Packung: ${m} ist für ${n} nicht verordnet. Bitte zurücklegen und neu scannen.`,scanning:'Scan läuft …',tab:n=>n==1?'1 Tablette':n+' Tabletten',caps:n=>n==1?'1 Kapsel':n+' Kapseln',
+complete:'✓ Pillenbox vollständig',checkAll:'Bitte den Inhalt noch einmal mit den Bildern vergleichen.',toDoc:'Pillenbox-Barcode erstellen',labelInfo:'Etikett auf die Pillenbox kleben. Es gehört zu genau einem Patienten, einem Tag und einem Zeitpunkt.',slot:'Morgens, 08:00',boxReady:'Pillenbox bereit',nextPrep:'Nächste Pillenbox stellen',wbScan:'1. Armband scannen',pbScan:'2. Pillenbox scannen',wbOk:n=>`✓ Armband: ${n}`,pbOk:'✓ Pillenbox gehört zu Patient:in und Zeitpunkt',badBox:'Demo: falsche Pillenbox scannen',boxBad:(a,n)=>`⚠ Falsche Pillenbox: Sie gehört zu ${a}, nicht zu ${n}. Medikamente nicht geben.`,wbFirst:'Bitte zuerst das Armband scannen',rights:['Richtige:r Patient:in','Richtiges Medikament','Richtige Dosis','Richtiger Weg (oral)','Richtige Zeit'],same:'Verordnung seit dem Stellen unverändert',compare:'Tabletten mit den Bildern vergleichen',byMe:'Gegeben von: Lena Becker, Pflegefachkraft',byTr:'Gegeben von: Auszubildende:r, Aufsicht Lena Becker',tapBy:'zum Ändern tippen',obs:'Einnahme beobachtet',needObs:'Bitte bestätigen, dass die Einnahme beobachtet wurde.',confirm:'Gabe bestätigen',openL:'Offen',doneL:'Erledigt',noOpen:'Keine offenen Gaben.',
+docInfo:'Die Gabe wurde gespeichert.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',inBasket:'Gegebene Medikamente',
+saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
+logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'gegeben und dokumentiert',
 big:'Schrift größer',on:'✓ An',off:'✗ Aus',end:'Runde beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
 nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
+before:'Operation morgen',addons:'Zusatzfunktionen',addonsShort:'Übersicht, ein- und ausschalten',addonsInfo:'Das Krankenhaus entscheidet, welche Zusatzfunktionen aktiv sind. Zum Ein- und Ausschalten tippen.',
+ad:{flag:['Unterstützungsstufe','Markiert Patient:innen, die eine beaufsichtigte Einnahme brauchen.'],delay:['Verzögerungs-Hinweis','Erinnert das Team, wenn eine Anordnung noch offen ist.'],roles:['Rollen und Ausbildungsstufen','Hält delegierte Aufgaben mit der Aufsicht fest.'],perio:['Perioperative Medikation','Erinnerungen vor und nach der OP: weitergeben, pausieren oder ärztlich klären.'],help:['Hilfe nach einem Fehler','Zeigt die nächsten Schritte und wo Pflegekräfte Unterstützung finden.'],train:['Übungsmodus','Auszubildende üben die Runde mit erfundenen Patient:innen und Übungscodes.']},
+flagT:'Beaufsichtigte Einnahme: dabeibleiben, bis die Medikamente geschluckt sind.',delayT:'⏱ Anordnung noch offen: Eine Dosisänderung für Elif Yilmaz (Zimmer 103) wurde vor 2 Stunden angefragt.',remind:'Arzt/Ärztin erinnern',reminded:'✓ Arzt/Ärztin erinnert',
+opPre:'Operation morgen',opPreL:['Bisoprolol: nicht pausieren','Ramipril: am OP-Tag pausieren'],opPost:'Nach der Operation',opPostL:['Jedes Medikament vor dem Wiederansetzen neu prüfen lassen.'],opDoc:'Nur ein Vorschlag. Die Entscheidung trifft der Arzt oder die Ärztin.',
+intakeT:'Einnahmehinweise',meal:{pre:'1 Stunde vor einer Mahlzeit',with:'zu oder nach einer Mahlzeit',post:'nach einer Mahlzeit',any:'unabhängig von Mahlzeiten',fast:'nüchtern, mit mindestens 200 ml Leitungswasser; 30 Minuten aufrecht bleiben'},
+water:'Aufrecht hinsetzen lassen und ein volles Glas Wasser geben (etwa 200 ml), außer bei Trinkmengenbegrenzung oder Schluckstörung.',fluid:'Trinkmengenbegrenzung: nur die ärztlich angeordnete Wassermenge geben.',mix:'⏱ Verschiedene Einnahmezeiten: Ein Teil wird vor der Mahlzeit genommen, ein Teil dazu oder danach. Bitte beide Zeiten einplanen.',
+proto:'Protokoll',protoShort:'Jeder Schritt mit Uhrzeit und Person',protoInfo:'Jeder Scan, jede Warnung und jede Reaktion wird automatisch gespeichert. Einträge lassen sich nicht überschreiben, eine Korrektur erscheint als neuer Eintrag.',where:'Ort',
+ev:{order:'Verordnung geöffnet',ask:'Warnung: Arzt/Ärztin gefragt',ack:'Warnung zur Kenntnis genommen',pkg:m=>`Packung gescannt: ${m}`,badpkg:m=>`Alarm: falsche Packung (${m}) gestoppt`,label:'Pillenbox vollständig, Barcode erstellt',wb:'Armband gescannt',pb:'Pillenbox gescannt, fünf Rechte geprüft',badpb:'Alarm: falsche Pillenbox gestoppt',obs:'Einnahme beobachtet',give:'Gabe bestätigt',quiz:'Übungsfrage richtig beantwortet'},
+stats:'Auswertung der Station',statsShort:'Aus den Daten lernen, ohne Namen',statsInfo:'Zeigt, wo Abläufe besser werden können. Ohne Namen von Pflegekräften oder Patient:innen.',st1:'Dokumentierte Gaben',st2:'Falsche Packungen gestoppt',st3:'Falsche Pillenboxen gestoppt',st4:'Bearbeitete Warnungen',statsHint:'Beispielfrage: Häufen sich Alarme zu bestimmten Uhrzeiten oder bei ähnlichen Packungen?',
+trainBtn:'Üben',train:'Übungsmodus',trainShort:'Üben mit erfundenen Patient:innen',trainInfo:'Auszubildende üben die ganze Runde mit erfundenen Patient:innen. Übungsdaten kommen nie in die echte Dokumentation. Die Übung ersetzt nicht die Praxisanleitung.',trainGo:'Übung starten',trainBar:'ÜBUNG · erfundene Patient:innen',trainEnd:'Übung beenden',trainAgain:'Noch einmal üben',trainBy:'Geübt von: Auszubildende:r',trainCode:'ÜBUNGSCODE · auf Station nicht gültig',trainDone:(a,b)=>`Übung geschafft: ${a} von ${b} Fragen beim ersten Versuch richtig.`,quizT:'Übungsfrage',needQuiz:'Bitte zuerst die Übungsfrage beantworten.',right:'✓ Richtig.',wrongA:'Noch nicht richtig. Versuch es noch einmal.',
+quiz:[['Wann wird Pantoprazol gegeben?',['Nach dem Frühstück','1 Stunde vor einer Mahlzeit','Der Zeitpunkt ist egal'],1,'Pantoprazol wird 1 Stunde vor einer Mahlzeit mit etwas Wasser eingenommen.'],['Worauf kommt es bei Alendronsäure an?',['Mit Milch zum Frühstück geben','Im Liegen vor dem Schlafen geben','Nüchtern, 200 ml Leitungswasser, 30 Minuten aufrecht'],2,'Sonst kann die Tablette die Speiseröhre reizen und wird schlecht aufgenommen.'],['Die Pillenbox passt nicht zum Armband. Was tust du?',['Nicht geben und mit der Pflegefachkraft klären','Geben, die Tabletten sehen richtig aus','So lange scannen, bis es klappt'],0,'Wenn ein Scan nicht passt, wird das Medikament nie gegeben.']],
+reflux:'Reflux',osteo:'Osteoporose',diab:'Diabetes Typ 2',
+help:'Nach einem Fehler',helpShort:'Nächste Schritte und Hilfe für dich',h1:'1. Patient:in schützen',h1t:'Bei der Person bleiben, Zustand prüfen und sofort ärztlich Bescheid geben.',h1b:'Arzt/Ärztin informieren',h1d:'✓ Arzt/Ärztin informiert',h2:'2. Ereignis melden',h2t:'Festhalten, was passiert ist, ohne Schuldzuweisung. Das gilt auch für Beinahefehler.',h2b:'Meldung erstellen',h2d:'✓ Meldung erstellt',h3:'3. Auf dich achten',h3t:'Fehler können Pflegekräfte stark belasten. Du musst damit nicht allein bleiben.',h3b:'Vertraute Kollegin / Kollegen um Rückruf bitten',h3d:'✓ Anfrage vertraulich gesendet',line:'PSU-HELPLINE für Beschäftigte im Gesundheitswesen:<br><b>0800 0 911 912</b><br>täglich 9 bis 21 Uhr, kostenfrei und vertraulich, auf Wunsch anonym',wrong:'Etwas ist schiefgelaufen?',
 after:'nach Operation',firstStay:'erster Klinikaufenthalt',dementia:'beginnende Demenz',epilepsy:'Epilepsie, mehrere chronische Erkrankungen',
 w0:'Lacosamid wird zu schnell reduziert: gestern 200 mg pro Gabe, heute 100 mg. Das kann epileptische Anfälle auslösen.',
 w1:'Pantoprazol fehlt am Abend. Zusammen mit Cortison werden Protonenpumpenhemmer meist zweimal täglich gegeben.',
 shape:{round:'rund',oval:'oval',oblong:'länglich',capsule:'Kapsel'},col:{white:'weiß',dyellow:'dunkelgelb',blue:'blau',yellow:'gelb',pink:'rosa',lblue:'hellblau',redwhite:'rot-weiß'},
 fmt:(c,s,k)=>k?`Kapsel, ${c}`:`Tablette, ${c}, ${s}`,q:['„','“'],look:'Aussehen:'}}[LANG];
 // [name, dose, schedule morning-noon-evening-night, shape, colour key, css colour(s), imprint]
-const P=[
+let P=[
 {n:'Helga Schneider',ln:'Schneider',age:78,room:'101',info:'epilepsy',meds:[['Lacosamid','100 mg',[1,0,1,0],'oval','dyellow',['#d9a400'],'SP 100'],['Levetiracetam','500 mg',[1,0,1,0],'oblong','blue',['#4a7fd6'],'L 500']],warn:['r','w0']},
-{n:'Peter Müller',ln:'Müller P',age:64,room:'102',info:'after',meds:[['Cortison','4 mg',[1,0,1,0],'round','white',['#f6f6f6'],'4'],['Pantoprazol','10 mg',[1,0,0,0],'oval','yellow',['#f2d14c'],'P 10']],warn:['y','w1']},
-{n:'Sarah Müller',ln:'Müller S',age:29,room:'103',info:'firstStay',meds:[['Ibuprofen','400 mg',[1,1,1,0],'oblong','white',['#f6f6f6'],'IBU 400'],['Cefuroxim','500 mg',[1,0,1,0],'capsule','redwhite',['#d64545','#f6f6f6'],'']]},
-{n:'Peter Weber',ln:'Weber',age:72,room:'104',info:'dementia',meds:[['Donepezil','5 mg',[0,0,1,0],'round','lblue',['#8cc7ef'],'5'],['Metformin','500 mg',[1,0,1,0],'round','white',['#f6f6f6'],'M 500'],['Ramipril','5 mg',[1,0,0,0],'oblong','pink',['#f2a7c3'],'R 5']]}];
+{n:'Peter Müller',ln:'Müller',age:64,room:'102',info:'after',meds:[['Cortison','4 mg',[1,0,1,0],'round','white',['#f6f6f6'],'4'],['Pantoprazol','20 mg',[1,0,0,0],'oval','yellow',['#f2d14c'],'P 20']],warn:['y','w1']},
+{n:'Elif Yilmaz',ln:'Yilmaz',age:29,room:'103',info:'firstStay',meds:[['Ibuprofen','400 mg',[1,1,1,0],'oblong','white',['#f6f6f6'],'IBU 400'],['Cefuroxim','500 mg',[1,0,1,0],'capsule','redwhite',['#d64545','#f6f6f6'],'']]},
+{n:'Peter Weber',ln:'Weber',age:72,room:'104',info:'dementia',meds:[['Donepezil','5 mg',[0,0,1,0],'round','lblue',['#8cc7ef'],'5'],['Metformin','500 mg',[1,0,1,0],'round','white',['#f6f6f6'],'M 500'],['Ramipril','5 mg',[1,0,0,0],'oblong','pink',['#f2a7c3'],'R 5']]},
+{n:'Anna Fischer',ln:'Fischer',age:67,room:'105',info:'before',op:1,flu:1,meds:[['Bisoprolol','5 mg',[1,0,0,0],'round','white',['#f6f6f6'],'B 5'],['Ramipril','5 mg',[1,0,0,0],'oblong','pink',['#f2a7c3'],'R 5']]}];
 const R=0; // current round: morning
+const REAL=P,TRAIN=[
+{n:LANG=='de'?'Max Muster':'Max Sample',ln:'A',age:70,room:'Ü1',info:'reflux',meds:[['Pantoprazol','20 mg',[1,0,0,0],'oval','yellow',['#f2d14c'],'P 20']]},
+{n:LANG=='de'?'Erika Beispiel':'Erika Example',ln:'B',age:66,room:'Ü2',info:'osteo',meds:[['Alendronsäure','70 mg',[1,0,0,0],'oval','white',['#f6f6f6'],'A 70']]},
+{n:LANG=='de'?'Tom Test':'Tom Test',ln:'C',age:58,room:'Ü3',info:'diab',meds:[['Metformin','500 mg',[1,0,1,0],'round','white',['#f6f6f6'],'M 500']]}];
+// intake hints: based on German product information (Fachinformation)
+const MEAL={Lacosamid:'any',Levetiracetam:'any',Cortison:'with',Pantoprazol:'pre',Ibuprofen:'with',Cefuroxim:'post',Donepezil:'any',Metformin:'with',Ramipril:'any',Bisoprolol:'any','Alendronsäure':'fast'};
+const LOGO=k=>`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f86dd"/><stop offset="1" stop-color="#0b4f9c"/></linearGradient><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17a589"/><stop offset="1" stop-color="#0a7a5e"/></linearGradient></defs><g transform="rotate(-45 60 60)"><path d="M58 34H34a26 26 0 0 0 0 52H58Z" fill="url(#${k}a)"/><path d="M62 34H86a26 26 0 0 1 0 52H62Z" fill="url(#${k}b)"/><path d="M30 42H52" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M68 42H88" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/></g><path d="M38 62L54 78L84 44" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const $=s=>document.querySelector(s),b=(a,t,c='',dis=0)=>`<button data-a="${a}" class="${c}"${dis?' disabled':''}>${t}</button>`;
 let S,seen;
-const init=()=>({st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,k:0,done:0}))});
+const init=()=>({cnt:{pkg:0,pb:0},ad:{flag:1,delay:1,roles:1,perio:1,help:1,train:1},rem:0,hp:{},st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,k:0,sc:{},err:'',prep:0,wb:0,pb:0,obs:0,by:0,done:0,tl:[],q:-1,qf:0}))});
+let S0=null;const who=s=>S.tr?D.trainBy:s.by?D.byTr:D.byMe,ev=(k,x)=>{const s=cs();s.tl.push([new Date().toTimeString().slice(0,8),k,x])};
 const now=()=>new Date().toTimeString().slice(0,5),cp=()=>P[S.cur],cs=()=>S.pt[S.cur];
 const due=p=>p.meds.filter(m=>m[2][R]);
 const order=()=>P.map((p,i)=>i).sort((a,c)=>S.sort=='room'?P[a].room.localeCompare(P[c].room):P[a].ln.localeCompare(P[c].ln));
@@ -121,37 +197,56 @@ function toast(m){const t=$('#t');t.textContent=m;t.hidden=false;clearTimeout(to
 function clearN(){clearTimeout(clearN.h);$('#demo').innerHTML=''}
 function notify(ic,ttl,m){$('#demo').innerHTML=`<button class="nt" data-a="ntx"><span class="ic" aria-hidden="true">${ic}</span><span><b>MediMatch · ${ttl}</b><br>${m}<small>${D.dismiss}</small></span></button>`;clearTimeout(clearN.h);clearN.h=setTimeout(clearN,8000)}
 function later(ms,f){clearTimeout(later.h);later.h=setTimeout(f,ms)}
-function status(i){const s=S.pt[i];return s.done?['g',D.stDone]:P[i].warn&&!s.ack?['r',D.stWarn]:['i',D.stTodo]}
+function status(i){const s=S.pt[i];return s.done?['g',D.stDone]:s.prep?['y',D.stReady]:P[i].warn&&!s.ack?['r',D.stWarn]:['i',D.stTodo]}
+const sup=()=>S.ad.flag&&cp().info=='dementia';
+function extra(){const p=cp(),o=S.ad.perio&&(p.op?['opPre','opPreL']:p.info=='after'?['opPost','opPostL']:0);
+return(sup()?`<div class="box i">${D.flagT}</div>`:'')+(o?`<div class="box i">${D[o[0]]}<br>${D[o[1]].map(x=>'• '+x).join('<br>')}<br><small>${D.opDoc}</small></div>`:'')}
 function warnBox(){const p=cp(),s=cs();if(!p.warn)return'';const[l,k]=p.warn;
 return `<div class="box ${l}">${l=='r'?D.warnR:D.warnY}<br>${D[k]}</div>`+(s.ack?`<div class="box g">${s.ack==2?D.asked:D.acked}</div>`:`<div class="row2">${b('ask',D.ask)}${b('ack',D.ackB)}</div>`)}
 const row=(m,off)=>`<div class="med${off?' off':''}">${pill(m)}<span><b>${m[0]} ${m[1]}</b><br><small>${m[2].join('-')} · ${look(m)}</small></span>${off?'':`<span class="q">${qty(m)}</span>`}</div>`;
+const intake=()=>{const p=cp(),ms=due(p),k=ms.map(m=>MEAL[m[0]]);return `<div class="box i in"><b>${D.intakeT}</b><br>${ms.map((m,i)=>`• ${m[0]}: ${D.meal[k[i]]}`).join('<br>')}<br>• ${p.flu?D.fluid:D.water}</div>`+(k.includes('pre')&&k.some(x=>x=='with'||x=='post')?`<div class="box y">${D.mix}</div>`:'')};
+const quizBox=()=>{const q=D.quiz[S.cur],s=cs();return `<div class="box t"><b>${D.quizT}</b><br>${q[0]}</div>`+(s.q==q[2]?`<div class="box g">${D.right} ${q[3]}</div>`:(s.q>=0?`<div class="box y" role="alert">${D.wrongA}</div>`:'')+q[1].map((x,i)=>b('quiz:'+i,x)).join(''))};
 const V={
-welcome:()=>[`<div class="logo">💊 MediMatch</div><p style="text-align:center">${D.welcome}</p><div class="box i" style="text-align:center">${D.ward}</div><p class="mut" style="text-align:center">${D.demo}</p>`,b('start',D.start,'p')],
-list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${D.allDone}</div>`:'')+
-order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]} · ${due(p).length} ${D.medsNow}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
-patient:()=>{const p=cp(),other=p.meds.filter(m=>!m[2][R]);return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+
-`<h2>${D.nowRound}</h2>`+due(p).map(m=>row(m)).join('')+(other.length?`<h2>${D.laterRound}</h2>`+other.map(m=>row(m,1)).join(''):''),
-cs().done?`<div class="box g">${D.stDone}</div>`:b('fill',D.startFill,'p')]},
+welcome:()=>[`<div class="wel"><h1 class="logo" tabindex="-1"><span>Medi</span><span>Match</span></h1><div class="sym">${LOGO('w')}</div><p class="slog">${D.welcome}</p></div>`,b('start',D.start,'p')+(S.ad.train?b('train',D.trainBtn,'pr'):'')],
+list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${S.tr?D.trainDone(S.pt.filter(s=>!s.qf).length,P.length):D.allDone}</div>`+(S.tr?b('again',D.trainAgain)+b('trainend',D.trainEnd):''):'')+(S.ad.delay&&!S.tr?S.rem?`<div class="box g">${D.reminded}</div>`:`<div class="box y">${D.delayT}</div>`+b('remind',D.remind):'')+
+order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]} · ${due(p).length} ${due(p).length==1?D.medNow:D.medsNow}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
+patient:()=>{const p=cp(),other=p.meds.filter(m=>!m[2][R]);return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+extra()+
+`<h2>${D.nowRound}</h2>`+due(p).map(m=>row(m)).join('')+intake()+(other.length?`<h2>${D.laterRound}</h2>`+other.map(m=>row(m,1)).join(''):''),
+cs().done?`<div class="box g">${D.stDone}</div>`:cs().prep?b('bed',D.startBed,'p'):b('fill',D.startFill,'p')]},
 fill:()=>{const p=cp(),s=cs(),ms=due(p),n=ms.length;
 if(s.k>=n)return[`<div class="box g" style="font-size:1.2em;text-align:center">${D.complete}</div><p>${D.checkAll}</p>`+ms.map(m=>row(m)).join(''),b('todoc',D.toDoc,'p dn')+b('prev',D.prev)];
-const m=ms[s.k];
+const m=ms[s.k],ok=s.sc[s.k];
 return[`<div class="prog" aria-hidden="true">${ms.map((x,i)=>`<i class="${i<s.k?'d':i==s.k?'c':''}"></i>`).join('')}</div><p class="hint">${D.of(s.k+1,n)}</p>
+${s.err?`<div class="box r" role="alert">${s.err}</div>`:ok?`<div class="box g">${D.pkgOk}</div>`:''}
 <div class="stage"><div class="sw cardp" id="sw" tabindex="0" aria-label="${m[0]} ${m[1]}, ${qty(m)}. ${D.swipe}">
-${pill(m)}<div class="nm">${m[0]} ${m[1]}</div><div class="qt">${qty(m)}</div><div>${D.look} ${look(m)}</div><div class="bk">🧺 ${D.into(p.n)}</div></div></div>
-<p class="hint">⇆ ${D.swipe}</p>`,`<div class="row2">${b('prev',D.prev,'',s.k==0)}${b('adv',s.k==n-1?D.lastB:D.nextB,'p')}</div>`]},
-doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${now()}</div>`+
-(p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.inBasket}: ${due(p).length}/${due(p).length}</div>`+due(p).map(m=>row(m)).join(''),
-s.done?(nextI()<0?b('tolist',D.toList,'p'):b('next',D.next,'p')+b('tolist',D.toList)):b('save',D.save,'p dn')]},
-log:()=>[S.log.length?S.log.map(l=>`<div class="box g">${l}</div>`).join(''):`<p class="mut">${D.logEmpty}</p>`,''],
-more:()=>[b('big',`${D.big}: ${S.big?D.on:D.off}`),b('end',D.end,'p')]};
+${pill(m)}<div class="nm">${m[0]} ${m[1]}</div><div class="qt">${qty(m)}</div><div>${D.look} ${look(m)}</div><div class="bk">${D.into(p.n)}</div></div></div>
+<p class="hint">${ok?'⇆ '+D.swipe:D.scanFirst}</p>`,ok?`<div class="row2">${b('prev',D.prev,'',s.k==0)}${b('adv',s.k==n-1?D.lastB:D.nextB,'p')}</div>`:b('scan:pkg',D.scanPkg,'p')+b('bad:pkg',D.badPkg,'demo')]},
+label:()=>{const p=cp();return[`<div class="box g" style="text-align:center">✓ ${D.boxReady}</div><div class="lab"><b>${p.n}</b><span>${D.room} ${p.room}</span><span>${today()} · ${D.slot}</span><div class="bc" role="img" aria-label="Barcode"></div>${S.tr?`<b class="tc">${D.trainCode}</b>`:''}</div><p>${D.labelInfo}</p>`,
+b('bed',D.startBed,'p')+(nextP()<0?b('tolist',D.toList):b('nextprep',D.nextPrep))]},
+bed:()=>{const p=cp(),s=cs(),ok=s.wb&&s.pb;return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${D.slot}</p>`+(s.wb?`<div class="box g">${D.wbOk(p.n)}</div>`:'')+(s.err?`<div class="box r" role="alert">${s.err}</div>`:'')+
+(ok?`<div class="box g">${D.pbOk}</div><div class="box i">${D.rights.map(x=>'✓ '+x).join('<br>')}<br>✓ ${D.same}</div><h2>${D.compare}</h2>`+due(p).map(m=>row(m)).join('')+(S.tr?quizBox():intake())+(S.ad.roles&&!S.tr?b('by',`${s.by?D.byTr:D.byMe}<br><small class="mut">${D.tapBy}</small>`):'')+(sup()?`<div class="box i">${D.flagT}</div>`:'')+(sup()?`<button data-a="obs" aria-pressed="${!!s.obs}">${s.obs?'✓':'○'} ${D.obs}</button>`:''):''),
+ok?b('give',D.confirm,'p dn'):!s.wb?b('scan:wb',D.wbScan,'p'):b('scan:pb',D.pbScan,'p')+b('bad:pb',D.badBox,'demo')]},
+doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${s.at}<br>${who(s)}${s.obs?'<br>✓ '+D.obs:''}</div>`+
+(p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.inBasket}: ${due(p).length}/${due(p).length}</div>`+due(p).map(m=>row(m)).join('')+b('proto:'+S.cur,`${D.proto} ›<br><small class="mut">${D.protoShort}</small>`)+(S.ad.help&&!S.tr?b('help',D.wrong+' ›'):''),
+(nextI()<0?b('tolist',D.toList,'p'):b('next',D.next,'p')+b('tolist',D.toList))]},
+log:()=>[`<h2>${D.openL}</h2>`+(order().filter(i=>!S.pt[i].done).map(i=>`<div class="box ${status(i)[0]}">${D.room} ${P[i].room} · ${P[i].n}<br><small>${status(i)[1]}</small></div>`).join('')||`<p class="mut">${D.noOpen}</p>`)+`<h2>${D.doneL}</h2>`+(S.log.length?S.log.map(([l,i])=>`<button data-a="proto:${i}" class="lg">${l}<br><small>${D.proto} ›</small></button>`).join(''):`<p class="mut">${D.logEmpty}</p>`),''],
+proto:()=>{const p=P[S.pc],s=S.pt[S.pc];return[`<h2>${p.n}</h2><p>${D.protoInfo}</p><div class="box i">${D.where}: ${D.room} ${p.room}<br>${who(s)}<br>${today()}</div><ol class="tl">${s.tl.map(([t,k,x])=>`<li class="${k.startsWith('bad')?'bad':k=='give'?'ok':''}"><b>${t}</b><span>${typeof D.ev[k]=='function'?D.ev[k](x):D.ev[k]}</span></li>`).join('')}</ol>`,'']},
+stats:()=>[`<p>${D.statsInfo}</p>`+[['st1',S.log.length],['st2',S.cnt.pkg],['st3',S.cnt.pb],['st4',S.pt.filter(s=>s.ack).length]].map(([k,n])=>`<div class="kp"><b>${n}</b><span>${D[k]}</span></div>`).join('')+`<div class="box i">${D.statsHint}</div>`,''],
+train:()=>[`<div class="box t">${D.trainInfo}</div>`+TRAIN.map(p=>`<div class="med"><span><b>${p.n}</b><br><small>${D[p.info]} · ${p.meds.map(m=>m[0]+' '+m[1]).join(', ')}</small></span></div>`).join(''),b('traingo',D.trainGo,'p')],
+more:()=>[S.tr?b('trainend',D.trainEnd):b('big',`${D.big}: ${S.big?D.on:D.off}`)+b('addons',`${D.addons} ›<br><small class="mut">${D.addonsShort}</small>`)+(S.ad.train?b('train',`${D.train} ›<br><small class="mut">${D.trainShort}</small>`):'')+b('stats',`${D.stats} ›<br><small class="mut">${D.statsShort}</small>`)+(S.ad.help?b('help',`${D.help} ›<br><small class="mut">${D.helpShort}</small>`):''),S.tr?'':b('end',D.end,'p')],
+addons:()=>[`<p>${D.addonsInfo}</p>`+Object.keys(D.ad).map(k=>`<button data-a="ad:${k}" class="ad" role="switch" aria-checked="${!!S.ad[k]}"><span><b>${D.ad[k][0]}</b><br><small class="mut">${D.ad[k][1]}</small></span><span class="tg${S.ad[k]?' on':''}">${S.ad[k]?D.on:D.off}</span></button>`).join(''),''],
+help:()=>[[1,2,3].map(i=>`<div class="box ${i==1?'r':i==2?'y':'i'}">${D['h'+i]}<br><span style="font-weight:400">${D['h'+i+'t']}</span></div>`+(S.hp[i]?`<div class="box g">${D['h'+i+'d']}</div>`:b('hp:'+i,D['h'+i+'b']))).join('')+`<div class="box i" style="text-align:center;font-weight:500">${D.line}</div>`,'']};
+const today=()=>new Date().toLocaleDateString(LANG=='de'?'de-DE':'en-GB');
+function nextP(){return order().find(i=>!S.pt[i].done&&!S.pt[i].prep)??-1}
+function scan(f){const o=document.createElement('div');o.className='scan';o.innerHTML=`<div><span class="bc" style="display:block"></span></div>${D.scanning}`;$('#ph').append(o);setTimeout(()=>{o.remove();f();render()},900)}
 function nextI(){return order().find(i=>!S.pt[i].done)??-1}
 function render(){const cur=S.st.at(-1),[c,a]=V[cur](),tabs=[['list','🛏️'],['log','📋'],['more','⋯']];
-$('#ph').className=S.big?'big':'';
-$('#hd').innerHTML=(cur=='welcome'?'':b('back',D.back))+`<h1 tabindex="-1">${D.title[cur]}</h1>`;
-$('#mn').innerHTML=c;$('#ac').innerHTML=a;
+$('#ph').className=(S.big?'big':'')+(S.tr?' tr':'')+(cur=='welcome'?' home':'');
+$('#hd').innerHTML=cur=='welcome'?'':b('back',D.back)+`<h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
+$('#mn').innerHTML=(S.tr?`<div class="tb">${D.trainBar}</div>`:'')+c;$('#ac').innerHTML=a;
 $('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
-if(cur!=seen){seen=cur;$('h1').focus()}bindSwipe()}
-function fly(dir){const c=$('#sw');if(!c)return act('adv');c.classList.add('anim');c.style.transform=`translateX(${dir*420}px) rotate(${dir*18}deg)`;c.style.opacity=0;setTimeout(()=>act('adv'),230)}
+if(cur!=seen){seen=cur;$('#mn').scrollTop=0;$('h1').focus()}bindSwipe()}
+function fly(dir){const c=$('#sw');if(c&&!cs().sc[cs().k]){c.classList.add('anim');c.style.transform='';return toast(D.scanFirst)}if(!c)return act('adv');c.classList.add('anim');c.style.transform=`translateX(${dir*420}px) rotate(${dir*18}deg)`;c.style.opacity=0;setTimeout(()=>act('adv'),230)}
 function bindSwipe(){const c=$('#sw');if(!c)return;let x0=null,dx=0;
 c.onpointerdown=e=>{x0=e.clientX;dx=0;c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.classList.remove('anim')};
 c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/15}deg)`};
@@ -162,16 +257,25 @@ function act(a){const[k,v]=a.split(':'),s=S.pt[S.cur],p=P[S.cur];
 tab:()=>{S.st=[v]},
 back:()=>{if(S.st.length>1)S.st.pop();else toast(D.bgToast)},
 sort:()=>S.sort=v,
-open:()=>{S.cur=+v;S.st=['list','patient']},
-ask:()=>{s.ack=2;toast(D.sent)},ack:()=>s.ack=1,
-fill:()=>{if(p.warn&&!s.ack)return toast(D.needAck);s.k=0;S.st.push('fill')},
-adv:()=>{s.k=Math.min(s.k+1,due(p).length)},
-prev:()=>{s.k=Math.max(s.k-1,0)},
-todoc:()=>S.st.push('doc'),
-save:()=>{s.done=1;S.log.unshift(`${now()} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}`);toast('✓ '+D.saved);const n=nextI();if(n>=0)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
-next:()=>{S.cur=nextI();S.st=['list','patient']},
+open:()=>{S.cur=+v;if(!S.pt[v].tl.length)ev('order');S.st=['list','patient']},
+ask:()=>{s.ack=2;ev('ask');toast(D.sent)},ack:()=>{s.ack=1;ev('ack')},
+fill:()=>{if(p.warn&&!s.ack)return toast(D.needAck);s.k=0;s.err='';S.st.push('fill')},
+scan:()=>scan(()=>{s.err='';v=='pkg'?s.sc[s.k]=1:v=='wb'?s.wb=1:s.pb=1;const m=due(p)[s.k];ev(v,v=='pkg'?m[0]+' '+m[1]:'')}),
+bad:()=>scan(()=>{const x=P.flatMap(q=>q.meds).find(m=>!p.meds.some(n=>n[0]==m[0]));S.cnt[v]++;ev('bad'+v,x[0]+' '+x[1]);s.err=v=='pkg'?D.pkgBad(x[0]+' '+x[1],p.n):D.boxBad(P[(S.cur+1)%P.length].n,p.n)}),
+adv:()=>{if(!s.sc[s.k])return toast(D.scanFirst);s.k=Math.min(s.k+1,due(p).length)},
+prev:()=>{s.err='';s.k=Math.max(s.k-1,0)},
+todoc:()=>{s.prep=1;ev('label');S.st=['list','patient','label']},
+bed:()=>{s.err='';S.st=['list','patient','bed']},
+by:()=>s.by=!s.by,obs:()=>{s.obs=!s.obs;if(s.obs)ev('obs')},
+quiz:()=>{s.q=+v;if(s.q==D.quiz[S.cur][2])ev('quiz');else s.qf=1},proto:()=>{S.pc=+v;S.st.push('proto')},stats:()=>S.st.push('stats'),train:()=>S.st.push('train'),
+traingo:()=>{clearTimeout(later.h);clearN();S0=S;P=TRAIN;S=init();S.tr=1;S.big=S0.big;S.st=['list']},again:()=>{const o=S.big;S=init();S.tr=1;S.big=o;S.st=['list']},trainend:()=>{clearN();S=S0;P=REAL;S.st=[S.st[0]=='welcome'?'welcome':'more']},
+give:()=>{if(S.tr&&s.q!=D.quiz[S.cur][2])return toast(D.needQuiz);if(sup()&&!s.obs)return toast(D.needObs);s.done=1;s.at=now();S.st=['list','doc'];ev('give');S.log.unshift([`${s.at} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}<br><small>${who(s)}${s.obs?' · '+D.obs:''}</small>`,S.cur]);toast('✓ '+D.saved);const n=nextI();if(n>=0&&!S.tr)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
+nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=['list','patient']},
+next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=['list','patient']},
 tolist:()=>S.st=['list'],
 big:()=>S.big=!S.big,
+addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>S.rem=1,
+help:()=>{S.hp={};S.st.push('help')},hp:()=>S.hp[v]=1,
 end:()=>{clearTimeout(later.h);clearN();S=init()},
 ntx:()=>clearN()}[k]||(()=>{}))();render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a)});
