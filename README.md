@@ -57,7 +57,7 @@ The earlier PillPal course-exercise prototype is kept on the [`pillpal`](https:/
 
 ## Team
 
-Tatiana Chrzeszczyk · Koan Chung · Daniel El-Khachen · Kathrin Mikosch
+Tatiana Chrzeszczyk · Koan Chung 
 
 ## Status
 
