@@ -69,6 +69,7 @@ The prototype shows how hospital nurses use MediMatch during a medication round 
 8. **Intake instructions:** before, with or after a meal, and how much water.
 9. **After an error:** next steps and support for the nurse.
 10. **Practice mode:** can be started directly on the start screen with *Practise* (German: *Üben*).
+11. **Larger text:** a display setting for easier reading, switched on or off under *More → Display* (German: *Mehr → Anzeige*).
 
 All scans are **simulated**; no camera is used. The dashed "Demo" buttons show what happens when a wrong package or a wrong pillbox is scanned.
 
