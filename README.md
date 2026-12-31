@@ -28,7 +28,7 @@ The hospital's subscription decides which add-ons are active. In the prototype, 
 - **Order delay alert:** reminds the team when an order is still open.
 - **Roles and training levels:** records delegated tasks with the supervising nurse.
 - **Perioperative medication:** reminders before and after surgery, based on the table by *Stationsapotheker:in NRW* (2025). The physician decides.
-- **Practice mode:** trainees practise the round with fictional patients, practice codes and short questions. Practice data stay separate from the real documentation.
+- **Practice mode:** trainees practise the round with fictional patients, practice codes and short questions. Practice data stay separate from the real documentation. An *End practice* button (German: *Übung beenden*) stays visible at the top the whole time.
 - **Support after an error:** protect the patient, report the event, get support. In a German survey, 60% of nurses had been a "second victim" at least once (Strametz et al., 2021).
 
 ## Technical concept
