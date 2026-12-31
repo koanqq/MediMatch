@@ -16,7 +16,7 @@ button:focus-visible,h1:focus-visible,.sw:focus-visible{outline:3px solid #b3590
 #ph.big{font-size:19px}
 .hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:2px solid #1a1a1a}
 .hd button{position:relative;flex:none;margin-left:-4px;width:36px;height:36px;min-height:0;min-width:0;padding:0;border:0;border-radius:50%;background:#e3edf8;font-size:1.15em;line-height:1}.hd button::after{content:"";position:absolute;inset:-6px}
-.hd h1{margin:0;font-size:1.25em}
+.hd h1{margin:0;font-size:1.25em;line-height:1.15}
 #mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-x:hidden}
 #mn>*{flex-shrink:0}
 #mn .ad{display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -98,6 +98,9 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 .set button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;border:0;border-radius:8px;background:none;color:#1a1a1a}.set button:active{background:#e6f0f5}@media(hover:hover){.set button:hover{background:#e6f0f5}}
 .set .aa{flex:none;width:1.6em;text-align:center;white-space:nowrap;font-size:1.4em;line-height:1;font-weight:800;color:var(--bl)}.set .aa small{font-size:.65em}.set .aa svg{display:block;width:1.2em;height:1.2em;margin:auto}
 .set .go{margin-left:auto;padding-right:6px;font-style:normal;font-size:1.5em;line-height:1;color:var(--bl)}
+/* Rückfrage vor dem Beenden */
+#cf:empty{display:none}#cf{position:absolute;inset:0;z-index:8;display:flex;align-items:center;padding:24px;background:rgba(10,20,40,.6)}
+#cf>div{width:100%;display:grid;gap:12px;padding:20px;border-radius:16px;background:#fff}#cf .y1{background:#b3261e;border-color:#b3261e;color:#fff}
 .sl{flex:none;margin-left:auto;width:56px;height:32px;padding:3px;border-radius:16px;border:2px solid #4a4a4a;background:#fff}
 .sl::before{content:'';display:block;width:22px;height:22px;border-radius:50%;background:#4a4a4a}
 [aria-checked=true]>.sl{background:var(--gn);border-color:var(--gn)}[aria-checked=true]>.sl::before{background:#fff;transform:translateX(24px)}
@@ -110,7 +113,7 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 #mn>button.rb,#rm{align-self:center;width:auto;min-width:75%;min-height:56px;padding:8px 24px;border-radius:32px;text-align:center}#mn>button.rb{border:4px solid #b45309;background:#fff;color:#6b3200}#rm{display:flex;align-items:center;justify-content:center;border-width:4px}
 </style></head><body>
 <div id="demo" role="region" aria-label="Benachrichtigungen" aria-live="polite"></div>
-<div id="ph"><div id="hd" class="hd"></div><div id="pb"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="t" role="status" hidden></div></div>
+<div id="ph"><div id="hd" class="hd"></div><div id="pb"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="cf"></div><div id="t" role="status" hidden></div></div>
 <script id="js">
 // Self-update: compares this page with the published one, so no version number has to be kept up to date.
 // Nothing happens in a downloaded file, offline, or if the reload would interrupt a round (fresh() is false).
@@ -130,7 +133,7 @@ const k=key(d);found=k==own?'':k;apply(fresh,notice)}catch{}};
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}}})();
 const LANG='de';
 const D={
-en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Add-ons',plan:'Subscription',help:'Help after an error',proto:'Protocol',stats:'Ward statistics',train:'Practice round',doc:'Documentation',log:'Progress',more:'More'},
+en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Plan and add-ons',plan:'Subscription',help:'Help after an error',proto:'Protocol',stats:'Ward statistics',train:'Practice round',doc:'Documentation',log:'Progress',more:'More'},
 tabs:['Patients','Progress','More'],back:'Back',
 welcome:'The nurse’s best friend on every medication round',start:'Start round',
 sortRoom:'By room',sortAZ:'By A–Z',sortBy:'Sort',sortCat:'By category',room:'Room',years:'years',medsNow:'meds now',medNow:'med now',stTodo:'○ Pillbox to prepare',stWarn:'⚠ Check needed',stReady:'▣ Pillbox ready, give at bedside',stDone:'✓ Given and documented',
@@ -144,9 +147,9 @@ complete:'✓ Pillbox complete',checkAll:'Compare the contents with the images o
 docInfo:'The administration has been saved.',patientL:'Patient',time:'Time',checks:'Checks',inBasket:'Medications given',
 saved:'Documentation saved',next:'Next patient',toList:'Back to round',
 logEmpty:'No documentation yet this round.',logEntry:'given and documented',
-big:'Larger text',disp:'Display',gSup:'Support',gWard:'Ward',gRound:'This round',end:'End round',bgToast:'Prototype: the app would move to the background here.',
+big:'Larger text',disp:'Display',gSup:'Support',gWard:'Ward',gRound:'This round',end:'End round',endQ:'Are you sure?',endT:'Ending the round clears all progress. This cannot be undone.',endNo:'Continue round',bgToast:'Prototype: the app would move to the background here.',
 nNew:['New version available','It loads by itself when you end the round (More → End round).'],nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their medication`],dismiss:'Tap to dismiss',
-before:'surgery tomorrow',addons:'Add-ons',planNow:'Current plan',adNow:n=>`Active now (${n})`,adOff:n=>`Not active (${n})`,adNone:'No add-ons are active.',planBtn:'Change subscription plan',planPick:'Plan',planAd:'Add-ons in this plan',planHint:'If you switch an add-on on or off, the plan changes to Flex.',planSave:'Save changes',planSame:'No changes',planSaved:'✓ Subscription changed',
+before:'surgery tomorrow',addons:'Plan and add-ons',planNow:'Current plan',adNow:n=>`Active now (${n})`,adOff:n=>`Not active (${n})`,adNone:'No add-ons are active.',planBtn:'Change subscription plan',planPick:'Plan',planAd:'Add-ons in this plan',planHint:'If you switch an add-on on or off, the plan changes to Flex.',planSave:'Save changes',planSame:'No changes',planSaved:'✓ Subscription changed',
 plans:{basic:['Basic','The medication round, without add-ons'],flex:['Flex','Choose the add-ons one by one'],full:['Complete','All add-ons included']},
 ad:{flag:['Support level flag','Marks patients who need supervised intake.'],delay:['Order delay alert','Reminds the team when an order is still open.'],roles:['Roles and training levels','Records delegated tasks with the supervising nurse.'],perio:['Perioperative medication','Reminders before and after surgery: continue, pause or ask the physician.'],help:['Help after an error','Shows the next steps and where nurses can find support.'],train:['Practice round','Trainees practise the round with fictional patients and practice codes.']},
 flagT:'Supervised intake: stay until the medication has been swallowed.',delayT:'⏱ Order still open: a dose change for Elif Yilmaz (Room 103) was requested 2 hours ago.',remind:'Remind physician',reminded:'✓ Physician reminded',
@@ -167,7 +170,7 @@ w0:'Lacosamid is reduced too fast: yesterday 200 mg per dose, today 100 mg. This
 w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitors are usually given twice a day.',
 shape:{round:'round',oval:'oval',oblong:'oblong',capsule:'capsule'},col:{white:'white',dyellow:'dark yellow',blue:'blue',yellow:'yellow',pink:'pink',lblue:'light blue',redwhite:'red and white'},
 fmt:(c,s,k)=>k?`${c} ${s}`:`${c}, ${s} tablet`,q:['“','”'],look:'Looks like:'},
-de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Pillenbox stellen',label:'Pillenbox-Barcode',bed:'Am Patientenbett',addons:'Zusatzfunktionen',plan:'Abonnement',help:'Hilfe nach einem Fehler',proto:'Protokoll',stats:'Stationsstatistik',train:'Übungsrunde',doc:'Dokumentation',log:'Fortschritt',more:'Mehr'},
+de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Pillenbox stellen',label:'Pillenbox-Barcode',bed:'Am Patientenbett',addons:'Abo und Zusatzfunktionen',plan:'Abonnement',help:'Hilfe nach einem Fehler',proto:'Protokoll',stats:'Stationsstatistik',train:'Übungsrunde',doc:'Dokumentation',log:'Fortschritt',more:'Mehr'},
 tabs:['Patienten','Fortschritt','Mehr'],back:'Zurück',
 welcome:'Der beste Freund der Pflege bei jeder Medikamentenrunde',start:'Runde starten',
 sortRoom:'Nach Zimmer',sortAZ:'Nach A–Z',sortBy:'Sortieren',sortCat:'Nach Kategorie',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',medNow:'Medikament jetzt',stTodo:'○ Pillenbox stellen',stWarn:'⚠ Prüfung nötig',stReady:'▣ Pillenbox bereit, am Bett geben',stDone:'✓ Gegeben und dokumentiert',
@@ -181,9 +184,9 @@ complete:'✓ Pillenbox vollständig',checkAll:'Bitte den Inhalt noch einmal mit
 docInfo:'Die Gabe wurde gespeichert.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',inBasket:'Gegebene Medikamente',
 saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
 logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'gegeben und dokumentiert',
-big:'Schrift größer',disp:'Anzeige',gSup:'Unterstützung',gWard:'Station',gRound:'Diese Runde',end:'Runde beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
+big:'Schrift größer',disp:'Anzeige',gSup:'Unterstützung',gWard:'Station',gRound:'Diese Runde',end:'Runde beenden',endQ:'Wirklich beenden?',endT:'Beim Beenden wird der gesamte Fortschritt dieser Runde gelöscht. Das lässt sich nicht rückgängig machen.',endNo:'Runde fortsetzen',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
 nNew:['Neue Version verfügbar','Sie wird geladen, sobald Sie die Runde beenden (Mehr → Runde beenden).'],nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
-before:'Operation morgen',addons:'Zusatzfunktionen',planNow:'Aktueller Tarif',adNow:n=>`Jetzt aktiv (${n})`,adOff:n=>`Nicht aktiv (${n})`,adNone:'Keine Zusatzfunktionen aktiv.',planBtn:'Abonnement ändern',planPick:'Tarif',planAd:'Zusatzfunktionen in diesem Tarif',planHint:'Wird eine Zusatzfunktion ein- oder ausgeschaltet, wechselt der Tarif zu Flex.',planSave:'Änderungen speichern',planSame:'Keine Änderungen',planSaved:'✓ Abonnement geändert',
+before:'Operation morgen',addons:'Abo und Zusatzfunktionen',planNow:'Aktueller Tarif',adNow:n=>`Jetzt aktiv (${n})`,adOff:n=>`Nicht aktiv (${n})`,adNone:'Keine Zusatzfunktionen aktiv.',planBtn:'Abonnement ändern',planPick:'Tarif',planAd:'Zusatzfunktionen in diesem Tarif',planHint:'Wird eine Zusatzfunktion ein- oder ausgeschaltet, wechselt der Tarif zu Flex.',planSave:'Änderungen speichern',planSame:'Keine Änderungen',planSaved:'✓ Abonnement geändert',
 plans:{basic:['Basis','Die Medikamentenrunde, ohne Zusatzfunktionen'],flex:['Flex','Zusatzfunktionen einzeln auswählen'],full:['Komplett','Alle Zusatzfunktionen enthalten']},
 ad:{flag:['Unterstützungsstufe','Markiert Patient:innen, die eine beaufsichtigte Einnahme brauchen.'],delay:['Verzögerungs-Hinweis','Erinnert das Team, wenn eine Anordnung noch offen ist.'],roles:['Rollen und Ausbildungsstufen','Hält delegierte Aufgaben mit der Aufsicht fest.'],perio:['Perioperative Medikation','Erinnerungen vor und nach der OP: weitergeben, pausieren oder ärztlich klären.'],help:['Hilfe nach einem Fehler','Zeigt die nächsten Schritte und wo Pflegekräfte Unterstützung finden.'],train:['Übungsrunde','Auszubildende üben die Runde mit erfundenen Patient:innen und Übungscodes.']},
 flagT:'Beaufsichtigte Einnahme: dabeibleiben, bis die Medikamente geschluckt sind.',delayT:'⏱ Anordnung noch offen: Eine Dosisänderung für Elif Yilmaz (Zimmer 103) wurde vor 2 Stunden angefragt.',remind:'Arzt/Ärztin erinnern',reminded:'✓ Arzt/Ärztin erinnert',
@@ -292,7 +295,9 @@ function render(){const cur=S.st.at(-1),[c,a]=V[cur](),tabs=[['list','🛏️'],
 $('#ph').className=(S.big?'big':'')+(S.tr?' tr':'')+(cur=='welcome'?' home':'');
 $('#hd').innerHTML=cur=='welcome'?'':`<button data-a="back" aria-label="${D.back}"><span aria-hidden="true">←</span></button><h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
 $('#pb').innerHTML=S.tr?`<div class="tb"><span>${D.trainBar}</span>${b('trainend',D.trainEnd)}</div>`:'';$('#mn').innerHTML=c;$('#ac').innerHTML=a;
+$('#cf').innerHTML=S.sure?`<div role="alertdialog" aria-modal="true" aria-labelledby="cfq" aria-describedby="cft"><h2 id="cfq">${D.endQ}</h2><p id="cft">${D.endT}</p>${b('endno',D.endNo)}${b('endyes',D.end,'y1')}</div>`:'';['hd','pb','mn','ac','tb'].forEach(i=>$('#'+i).inert=!!S.sure);
 $('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
+if(S.sure)$('#cf button').focus();
 if(cur!=seen){seen=cur;$('#mn').scrollTop=0;$('h1').focus()}bindSwipe()}
 function fly(dir){const c=$('#sw');if(c&&!cs().sc[cs().k]){c.classList.add('anim');c.style.transform='';return toast(D.scanFirst)}if(!c)return act('adv');c.classList.add('anim');c.style.transform=`translateX(${dir*420}px) rotate(${dir*18}deg)`;c.style.opacity=0;setTimeout(()=>act('adv'),230)}
 function bindSwipe(){const c=$('#sw');if(!c)return;let x0=null,dx=0;
@@ -327,9 +332,10 @@ pick:()=>{DR.plan=v;if(v!='flex')DR.ad=allAd(v=='full'?1:0)},ad:()=>{DR.ad[v]=DR
 plansave:()=>{const n=ADS.filter(k=>DR.ad[k]).length;SUB=DR;SUB.plan=!n?'basic':n==ADS.length?'full':'flex';S.st.pop();toast(D.planSaved)},
 remind:()=>{const q=S;q.rem=Date.now();setTimeout(()=>{q.rem=0;const r=$('#rm');if(r)r.outerHTML=b('remind','<span aria-hidden="true">🔔</span> '+D.remind,'rb')},REM)},
 help:()=>{S.hp={};S.st.push('help')},hp:()=>S.hp[v]=1,
-end:()=>{clearTimeout(later.h);clearN();S=init()},
-ntx:()=>clearN()}[k]||(()=>{}))();if(k!='end')S.used=1;render();update.apply(fresh,newNote)}
+end:()=>S.sure=1,endno:()=>S.sure=0,endyes:()=>{clearTimeout(later.h);clearN();S=init()},
+ntx:()=>clearN()}[k]||(()=>{}))();if(k!='endyes')S.used=1;render();if(k=='endno')$('[data-a=end]').focus();update.apply(fresh,newNote)}
 const fresh=()=>!S.used,newNote=()=>notify('🔄',D.nNew[0],D.nNew[1]); // used: something was tapped since the start or the last "End round"
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.sure)act('endno')});
 S=init();render();update.watch(fresh,newNote);
 </script></body></html>

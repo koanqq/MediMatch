@@ -22,7 +22,7 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 
 ## Add-ons
 
-The hospital's subscription decides which add-ons are active. In the prototype, *More → Add-ons* only shows which add-ons are active and which are not. *Change subscription plan* on that page opens the plans: Basic (no add-ons), Flex (choose one by one) and Complete (all add-ons). The plan names are demo data.
+The hospital's subscription decides which add-ons are active. In the prototype, *More → Plan and add-ons* only shows the current plan, the active add-ons and the ones that are not active. *Change subscription plan* on that page opens the plans: Basic (no add-ons), Flex (choose one by one) and Complete (all add-ons). The plan names are demo data.
 
 - **Support level flag:** marks patients who need supervised intake.
 - **Order delay alert:** reminds the team when an order is still open.
@@ -72,7 +72,7 @@ The prototype shows how hospital nurses use MediMatch during a medication round 
 9. **Help after an error:** next steps and support for the nurse.
 10. **Practice round:** can be started directly on the start screen with *Practise* (German: *Üben*).
 11. **Larger text:** a display setting for easier reading, switched on or off under *More → Display* (German: *Mehr → Anzeige*).
-12. **More:** *Help after an error* and *Practice round* under *Support*, *Ward statistics* and *Add-ons* under *Ward*, then the display setting and *End round*.
+12. **More:** *Help after an error* and *Practice round* under *Support*, *Ward statistics* and *Plan and add-ons* under *Ward*, then the display setting and *End round*, which asks for confirmation because it clears the round.
 
 All scans are **simulated**; no camera is used. The dashed "Demo" buttons show what happens when a wrong package or a wrong pillbox is scanned.
 
