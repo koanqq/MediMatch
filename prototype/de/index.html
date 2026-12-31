@@ -90,7 +90,6 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 .in{font-weight:500}.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid #9cc9bd;display:grid;gap:12px}
 .tl li{display:grid;gap:2px;position:relative}.tl li::before{content:'';position:absolute;left:-21.5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bl)}.tl .bad::before{background:#b3261e}.tl .bad{color:#7a120c}.tl .ok::before{background:var(--gn)}.tl b{font-variant-numeric:tabular-nums}
 .kp{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #c3d9e2;border-radius:14px;padding:12px 16px}.kp b{font-size:1.8em;color:var(--gn);min-width:1.4em}
-#mn>button.lg{background:#e2f4ee;color:#07523f;border:1px solid var(--gn)}
 .box.t{background:#fff0e0;color:#6b3200;border-color:#b45309}.tb{background:#ffd9ae;color:#6b3200;font-weight:700;line-height:1.25;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}#pb:empty{display:none}
 /* Beenden der Übung: dunkelrote, plastische Taste ohne Rahmen; die Leiste ist hell, damit das Rot auffällt */
 .tb button{flex:none;min-height:48px;margin-bottom:4px;padding:8px 18px;border:0;border-radius:14px;background:linear-gradient(#b3202f,#8f1424);box-shadow:0 4px 0 #5e0a16,0 7px 10px rgba(94,10,22,.3);color:#fff;font-weight:700;white-space:nowrap}.tb button:active{transform:translateY(3px);box-shadow:0 1px 0 #5e0a16}
@@ -101,6 +100,9 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 .set button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;border:0;border-radius:8px;background:none;color:#1a1a1a}.set button:active{background:#e6f0f5}@media(hover:hover){.set button:hover{background:#e6f0f5}}
 .set .aa{flex:none;width:1.6em;text-align:center;white-space:nowrap;font-size:1.4em;line-height:1;font-weight:800;color:var(--bl)}.set .aa small{font-size:.65em}.set .aa svg{display:block;width:1.2em;height:1.2em;margin:auto}
 .set .go{margin-left:auto;padding-right:6px;font-style:normal;font-size:1.5em;line-height:1;color:var(--bl)}
+/* Fortschritt: Balken, darunter rahmenlose Zeilen */
+.pb{display:grid;gap:8px;padding-bottom:4px}.pb h2{color:#06305f}.pb div{height:14px;border-radius:7px;background:#d3dfe6;overflow:hidden}.pb i{display:block;height:100%;border-radius:7px;background:var(--gn)}#ph.tr .pb i{background:#b45309}
+.pb+.set{padding-top:4px;border-top:0}.ls button{padding:12px 0;font-weight:400}.ls button+button{border-top:1px solid #dbe7ec;border-radius:0}.ls button>span{display:grid;gap:4px;justify-items:start;min-width:0}.ls b{color:#06305f}.ls .box{padding:2px 8px;border:0;border-radius:8px;font-size:.9em}
 /* Rückfrage vor dem Beenden */
 #cf:empty{display:none}#cf{position:absolute;inset:0;z-index:8;display:flex;align-items:center;padding:24px;background:rgba(10,20,40,.6)}
 #cf>div{width:100%;display:grid;gap:12px;padding:20px;border-radius:16px;background:#fff}#cf .y1{background:#b3261e;border-color:#b3261e;color:#fff}
@@ -197,10 +199,10 @@ warnR:'⚠ Warnung',warnY:'ⓘ Hinweis',ask:'Arzt/Ärztin fragen',ackB:'Zur Kenn
 needAck:'Bitte zuerst die Warnung bearbeiten.',sent:'Nachricht an Stationsarzt/-ärztin gesendet',
 of:(a,b)=>`Medikament ${a} von ${b}`,into:n=>`In die Pillenbox von ${n} legen`,swipe:'Mit dem Bild vergleichen, dann wischen, wenn es in der Pillenbox ist',scanFirst:'Bitte zuerst die Packung scannen',
 prev:'← Zurück',nextB:'In der Box, weiter →',lastB:'In der Box, fertig ✓',scanPkg:'▥ Packung scannen',pkgOk:'✓ Packung passt zur Verordnung',badPkg:'Demo: falsche Packung scannen',pkgBad:(m,n)=>`⚠ Falsche Packung: ${m} ist für ${n} nicht verordnet. Bitte zurücklegen und neu scannen.`,scanning:'Scan läuft …',tab:n=>n==1?'1 Tablette':n+' Tabletten',caps:n=>n==1?'1 Kapsel':n+' Kapseln',
-complete:'✓ Pillenbox vollständig',checkAll:'Bitte den Inhalt noch einmal mit den Bildern vergleichen.',toDoc:'Pillenbox-Barcode erstellen',labelInfo:'Etikett auf die Pillenbox kleben. Es gehört zu genau einem Patienten, einem Tag und einem Zeitpunkt.',slot:'Morgens, 08:00',boxReady:'Pillenbox bereit',nextPrep:'Nächste Pillenbox stellen',wbScan:'1. Armband scannen',pbScan:'2. Pillenbox scannen',wbOk:n=>`✓ Armband: ${n}`,pbOk:'✓ Pillenbox gehört zu Patient:in und Zeitpunkt',badBox:'Demo: falsche Pillenbox scannen',boxBad:(a,n)=>`⚠ Falsche Pillenbox: Sie gehört zu ${a}, nicht zu ${n}. Medikamente nicht geben.`,wbFirst:'Bitte zuerst das Armband scannen',rights:['Richtige:r Patient:in','Richtiges Medikament','Richtige Dosis','Richtiger Weg (oral)','Richtige Zeit'],same:'Verordnung seit dem Stellen unverändert',compare:'Tabletten mit den Bildern vergleichen',byMe:'Gegeben von: Lena Becker, Pflegefachkraft',byTr:'Gegeben von: Auszubildende:r, Aufsicht Lena Becker',tapBy:'zum Ändern tippen',obs:'Einnahme beobachtet',needObs:'Bitte bestätigen, dass die Einnahme beobachtet wurde.',confirm:'Gabe bestätigen',openL:'Noch zu geben',doneL:'Gegeben',noOpen:'Nichts mehr zu geben.',
+complete:'✓ Pillenbox vollständig',checkAll:'Bitte den Inhalt noch einmal mit den Bildern vergleichen.',toDoc:'Pillenbox-Barcode erstellen',labelInfo:'Etikett auf die Pillenbox kleben. Es gehört zu genau einem Patienten, einem Tag und einem Zeitpunkt.',slot:'Morgens, 08:00',boxReady:'Pillenbox bereit',nextPrep:'Nächste Pillenbox stellen',wbScan:'1. Armband scannen',pbScan:'2. Pillenbox scannen',wbOk:n=>`✓ Armband: ${n}`,pbOk:'✓ Pillenbox gehört zu Patient:in und Zeitpunkt',badBox:'Demo: falsche Pillenbox scannen',boxBad:(a,n)=>`⚠ Falsche Pillenbox: Sie gehört zu ${a}, nicht zu ${n}. Medikamente nicht geben.`,wbFirst:'Bitte zuerst das Armband scannen',rights:['Richtige:r Patient:in','Richtiges Medikament','Richtige Dosis','Richtiger Weg (oral)','Richtige Zeit'],same:'Verordnung seit dem Stellen unverändert',compare:'Tabletten mit den Bildern vergleichen',byMe:'Gegeben von: Lena Becker, Pflegefachkraft',byTr:'Gegeben von: Auszubildende:r, Aufsicht Lena Becker',tapBy:'zum Ändern tippen',obs:'Einnahme beobachtet',needObs:'Bitte bestätigen, dass die Einnahme beobachtet wurde.',confirm:'Gabe bestätigen',openL:'Noch zu geben',doneL:'Gegeben',
 docInfo:'Die Gabe wurde gespeichert.',patientL:'Patient:in',time:'Uhrzeit',checks:'Prüfungen',inBasket:'Gegebene Medikamente',
 saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
-logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'gegeben und dokumentiert',
+given:(a,b)=>`${a} von ${b} gegeben`,sMe:'Lena Becker',sBy:'Auszubildende:r, Aufsicht Lena Becker',sTr:'Auszubildende:r',
 big:'Schrift größer',disp:'Anzeige',gSup:'Unterstützung',gWard:'Station',gRound:'Diese Runde',end:'Runde beenden',endQ:'Wirklich beenden?',endT:'Beim Beenden wird der gesamte Fortschritt dieser Runde gelöscht. Das lässt sich nicht rückgängig machen.',endNo:'Runde fortsetzen',
 nNew:['Neue Version verfügbar','Sie wird geladen, sobald Sie die Runde beenden (Mehr → Runde beenden).'],nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
 before:'Operation morgen',addons:'Abo und Zusatzfunktionen',planNow:'Aktueller Tarif',adNow:n=>`Jetzt aktiv (${n})`,adOff:n=>`Nicht aktiv (${n})`,adNone:'Keine Zusatzfunktionen aktiv.',planBtn:'Tarif ändern',planPick:'Tarif',planAd:'Zusatzfunktionen in diesem Tarif',planHint:'Wird eine Zusatzfunktion ein- oder ausgeschaltet, wechselt der Tarif zu Flex.',planSave:'Änderungen speichern',planSame:'Keine Änderungen',planSaved:'✓ Abonnement geändert',
@@ -253,7 +255,8 @@ let S0=null;const who=s=>S.tr?D.trainBy:s.by?D.byTr:D.byMe,ev=(k,x)=>{const s=cs
 const now=()=>new Date().toTimeString().slice(0,5),cp=()=>P[S.cur],cs=()=>S.pt[S.cur];
 const due=p=>p.meds.filter(m=>m[2][R]);
 const CAT=['stWarn','stTodo','stReady','stDone'],cat=i=>CAT.findIndex(k=>D[k]==status(i)[1]); // category order: most urgent first
-const order=()=>P.map((p,i)=>i).sort((a,c)=>S.sort=='az'?P[a].ln.localeCompare(P[c].ln):(S.sort=='cat'?cat(a)-cat(c):0)||P[a].room.localeCompare(P[c].room));
+// Progress always lists the most urgent patients first; a patient opened from there is followed by the next most urgent one
+const order=(by=S.st[0]=='log'?'cat':S.sort)=>P.map((p,i)=>i).sort((a,c)=>by=='az'?P[a].ln.localeCompare(P[c].ln):(by=='cat'?cat(a)-cat(c):0)||P[a].room.localeCompare(P[c].room));
 const pill=m=>`<span class="pill ${m[3]}" style="--c:${m[5][0]};--c2:${m[5][1]||m[5][0]}" aria-hidden="true"></span>`;
 const qty=m=>m[3]=='capsule'?D.caps(m[2][R]||1):D.tab(m[2][R]||1);
 const look=m=>`${D.fmt(D.col[m[4]],D.shape[m[3]],m[3]=='capsule')}${m[6]?` · ${D.q[0]}${m[6]}${D.q[1]}`:''}`;
@@ -298,7 +301,11 @@ ok?b('give',D.confirm,'p dn'):!s.wb?b('scan:wb',D.wbScan,'p'):b('scan:pb',D.pbSc
 doc:()=>{const p=cp(),s=cs();return[`<p>${D.docInfo}</p><div class="box i">${D.patientL}: ${p.n}, ${D.room} ${p.room}<br>${D.time}: ${s.at}<br>${who(s)}${s.obs?'<br>✓ '+D.obs:''}</div>`+
 (p.warn?`<div class="box g">${D.checks}: ${s.ack==2?D.asked:D.acked}</div>`:'')+`<div class="box g">${D.inBasket}: ${due(p).length}/${due(p).length}</div>`+due(p).map(m=>row(m)).join('')+b('proto:'+S.cur,`${D.proto} ›<br><small class="mut">${D.protoShort}</small>`)+(SUB.ad.help&&!S.tr?b('help',D.wrong+' ›'):''),
 (nextI()<0?b('tolist',D.toList,'p'):b('next',D.next,'p')+b('tolist',D.toList))]},
-log:()=>[`<h2>${D.openL}</h2>`+(order().filter(i=>!S.pt[i].done).map(i=>`<div class="box ${status(i)[0]}">${D.room} ${P[i].room}: ${P[i].n}<br><small>${status(i)[1]}</small></div>`).join('')||`<p class="mut">${D.noOpen}</p>`)+`<h2>${D.doneL}</h2>`+(S.log.length?S.log.map(([l,i])=>`<button data-a="proto:${i}" class="lg">${l}<br><small>${D.proto} ›</small></button>`).join(''):`<p class="mut">${D.logEmpty}</p>`),''],
+log:()=>{const n=S.log.length,open=order().filter(i=>!S.pt[i].done),by=s=>S.tr?D.sTr:s.by?D.sBy:D.sMe,
+it=(a,t,x)=>`<button data-a="${a}"><span><b>${t}</b>${x}</span><i class="go" aria-hidden="true">›</i></button>`,grp=(t,c)=>c?`<section class="set ls"><h2>${t}</h2>${c}</section>`:'';
+return[`<div class="pb"><h2>${D.given(n,P.length)}</h2><div aria-hidden="true"><i style="width:${n/P.length*100}%"></i></div></div>`+
+grp(D.openL,open.map(i=>it('open:'+i,`${D.room} ${P[i].room}: ${P[i].n}`,`<span class="box ${status(i)[0]}">${status(i)[1]}</span>`)).join(''))+
+grp(D.doneL,S.log.map(i=>it('proto:'+i,P[i].n,`<small class="mut">${S.pt[i].at} · ${by(S.pt[i])}</small>`)).join('')),'']},
 proto:()=>{const p=P[S.pc],s=S.pt[S.pc];return[`<h2>${p.n}</h2><p>${D.protoInfo}</p><div class="box i">${D.where}: ${D.room} ${p.room}<br>${who(s)}<br>${today()}</div><ol class="tl">${s.tl.map(([t,k,x])=>`<li class="${k.startsWith('bad')?'bad':k=='give'?'ok':''}"><b>${t}</b><span>${typeof D.ev[k]=='function'?D.ev[k](x):D.ev[k]}</span></li>`).join('')}</ol>`,'']},
 stats:()=>[`<p>${D.statsInfo}</p>`+[['st1',S.log.length],['st2',S.cnt.pkg],['st3',S.cnt.pb],['st4',S.pt.filter(s=>s.ack).length]].map(([k,n])=>`<div class="kp"><b>${n}</b><span>${D[k]}</span></div>`).join('')+`<div class="box i">${D.statsHint}</div>`,''],
 train:()=>[`<div class="box t">${D.trainInfo}</div>`+TRAIN.map(p=>`<div class="med"><span><b>${p.n}</b><br><small>${D[p.info]} · ${p.meds.map(m=>m[0]+' '+m[1]).join(', ')}</small></span></div>`).join(''),b('traingo',D.trainGo,'p')],
@@ -333,21 +340,21 @@ function act(a){const[k,v]=a.split(':'),s=S.pt[S.cur],p=P[S.cur];
 tab:()=>{S.st=[v]},
 back:()=>{if(S.st.length>1)S.st.pop();else if(S.tr){S0.tp=S;act('trainend');S.st.pop()}else S.st=['welcome']},
 sort:()=>S.sort=v,
-open:()=>{S.cur=+v;if(!S.pt[v].tl.length)ev('order');S.st=['list','patient']},
+open:()=>{S.cur=+v;if(!S.pt[v].tl.length)ev('order');S.st=[S.st[0],'patient']},
 ask:()=>{s.ack=2;ev('ask');toast(D.sent)},ack:()=>{s.ack=1;ev('ack')},
 fill:()=>{if(p.warn&&!s.ack)return toast(D.needAck);s.k=0;s.err='';S.st.push('fill')},
 scan:()=>scan(()=>{s.err='';v=='pkg'?s.sc[s.k]=1:v=='wb'?s.wb=1:s.pb=1;const m=due(p)[s.k];ev(v,v=='pkg'?m[0]+' '+m[1]:'')}),
 bad:()=>scan(()=>{const x=P.flatMap(q=>q.meds).find(m=>!p.meds.some(n=>n[0]==m[0]));S.cnt[v]++;ev('bad'+v,x[0]+' '+x[1]);s.err=v=='pkg'?D.pkgBad(x[0]+' '+x[1],p.n):D.boxBad(P[(S.cur+1)%P.length].n,p.n)}),
 adv:()=>{if(!s.sc[s.k])return toast(D.scanFirst);s.k=Math.min(s.k+1,due(p).length)},
 prev:()=>{s.err='';s.k=Math.max(s.k-1,0)},
-todoc:()=>{s.prep=1;ev('label');S.st=['list','patient','label']},
-bed:()=>{s.err='';S.st=['list','patient','bed']},
+todoc:()=>{s.prep=1;ev('label');S.st=[S.st[0],'patient','label']},
+bed:()=>{s.err='';S.st=[S.st[0],'patient','bed']},
 by:()=>s.by=!s.by,obs:()=>{s.obs=!s.obs;if(s.obs)ev('obs')},
 quiz:()=>{s.q=+v;if(s.q==D.quiz[S.cur][2])ev('quiz');else s.qf=1},proto:()=>{S.pc=+v;S.st.push('proto')},stats:()=>S.st.push('stats'),train:()=>S.st.push('train'),
 traingo:()=>{clearTimeout(later.h);clearN();S0=S;P=TRAIN;S=S0.tp||init();S0.tp=0;S.tr=1;S.big=S0.big;S.st=['list']},again:()=>{const o=S.big;S=init();S.tr=1;S.big=o;S.st=['list']},trainend:()=>{clearN();S=S0;P=REAL;S.st=[S.st[0]=='welcome'?'welcome':'more','train']},
-give:()=>{if(S.tr&&s.q!=D.quiz[S.cur][2])return toast(D.needQuiz);if(sup()&&!s.obs)return toast(D.needObs);s.done=1;s.at=now();S.st=['list','doc'];ev('give');S.log.unshift([`${s.at} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}<br><small>${who(s)}${s.obs?' · '+D.obs:''}</small>`,S.cur]);toast('✓ '+D.saved);const n=nextI();if(n>=0&&!S.tr)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
-nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=['list','patient']},
-next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=['list','patient']},
+give:()=>{if(S.tr&&s.q!=D.quiz[S.cur][2])return toast(D.needQuiz);if(sup()&&!s.obs)return toast(D.needObs);s.done=1;s.at=now();S.st=[S.st[0],'doc'];ev('give');S.log.unshift(S.cur);toast('✓ '+D.saved);const n=nextI();if(n>=0&&!S.tr)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
+nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=[S.st[0],'patient']},
+next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=[S.st[0],'patient']},
 tolist:()=>S.st=['list'],
 big:()=>S.big=!S.big,
 addons:()=>S.st.push('addons'),plan:()=>{DR={plan:SUB.plan,ad:{...SUB.ad}};S.st.push('plan')},
