@@ -18,7 +18,7 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 3. **Compare the tablets** – for every medication, the app shows image, colour, shape, imprint and number of tablets. Hospital pharmacies also use comparison images (Schlosser, 2018). The prototype uses simple drawings; for a real product, photos could be licensed, for example from ABDATA Plus X (ABDATA, 2026).
 4. **Pillbox barcode** – each pillbox gets a barcode for one patient, one day and one time slot.
 5. **Scan at the bedside** – the nurse scans the wristband and the pillbox. The app checks the five rights: patient, medication, dose, route and time.
-6. **Document** – one tap confirms the administration. Delegated tasks are recorded with the supervising nurse. Open and completed administrations stay visible for handover.
+6. **Document** – one tap confirms the administration. Delegated tasks are recorded with the supervising nurse. The *Progress* tab shows what is still to give and what has been given.
 
 ## Add-ons
 
@@ -66,7 +66,7 @@ The prototype shows how hospital nurses use MediMatch during a medication round 
 3. **Prepare the pillbox:** scan the package, compare the tablet with the image, then swipe to the next medication.
 4. **Pillbox barcode:** label for patient, day and time slot.
 5. **At the bedside:** scan wristband and pillbox, check the five rights, confirm the administration.
-6. **Handover:** open and completed administrations.
+6. **Progress:** which patients still need their medication, and what has been given (lists *Still to give* and *Given*).
 7. **Protocol:** every scan, alert and reaction with time, place and person. If a medically necessary key measure is not documented, German law presumes that it did not take place (§ 630h (3) BGB).
 8. **Intake instructions:** before, with or after a meal, and how much water.
 9. **After an error:** next steps and support for the nurse.
