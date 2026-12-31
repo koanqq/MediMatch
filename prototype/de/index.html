@@ -260,9 +260,9 @@ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`trans
 c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>90)fly(Math.sign(dx));else{c.classList.add('anim');c.style.transform=''}};
 c.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();fly(e.key=='ArrowRight'?1:-1)}}}
 function act(a){const[k,v]=a.split(':'),s=S.pt[S.cur],p=P[S.cur];
-({start:()=>{S.st=['list'];later(5000,()=>notify('💊',D.nRx[0],D.nRx[1]))},
+({start:()=>{S.st=['list'];if(!S.go){S.go=1;later(5000,()=>notify('💊',D.nRx[0],D.nRx[1]))}},
 tab:()=>{S.st=[v]},
-back:()=>{if(S.st.length>1)S.st.pop();else toast(D.bgToast)},
+back:()=>{if(S.st.length>1)S.st.pop();else if(S.st[0]!='list')toast(D.bgToast);else if(S.tr){S0.tp=S;act('trainend')}else S.st=['welcome']},
 sort:()=>S.sort=v,
 open:()=>{S.cur=+v;if(!S.pt[v].tl.length)ev('order');S.st=['list','patient']},
 ask:()=>{s.ack=2;ev('ask');toast(D.sent)},ack:()=>{s.ack=1;ev('ack')},
@@ -275,7 +275,7 @@ todoc:()=>{s.prep=1;ev('label');S.st=['list','patient','label']},
 bed:()=>{s.err='';S.st=['list','patient','bed']},
 by:()=>s.by=!s.by,obs:()=>{s.obs=!s.obs;if(s.obs)ev('obs')},
 quiz:()=>{s.q=+v;if(s.q==D.quiz[S.cur][2])ev('quiz');else s.qf=1},proto:()=>{S.pc=+v;S.st.push('proto')},stats:()=>S.st.push('stats'),train:()=>S.st.push('train'),
-traingo:()=>{clearTimeout(later.h);clearN();S0=S;P=TRAIN;S=init();S.tr=1;S.big=S0.big;S.st=['list']},again:()=>{const o=S.big;S=init();S.tr=1;S.big=o;S.st=['list']},trainend:()=>{clearN();S=S0;P=REAL;S.st=[S.st[0]=='welcome'?'welcome':'more']},
+traingo:()=>{clearTimeout(later.h);clearN();S0=S;P=TRAIN;S=S0.tp||init();S0.tp=0;S.tr=1;S.big=S0.big;S.st=['list']},again:()=>{const o=S.big;S=init();S.tr=1;S.big=o;S.st=['list']},trainend:()=>{clearN();S=S0;P=REAL;S.st=[S.st[0]=='welcome'?'welcome':'more']},
 give:()=>{if(S.tr&&s.q!=D.quiz[S.cur][2])return toast(D.needQuiz);if(sup()&&!s.obs)return toast(D.needObs);s.done=1;s.at=now();S.st=['list','doc'];ev('give');S.log.unshift([`${s.at} · ${p.n} (${D.room} ${p.room}) · ${D.logEntry}<br><small>${who(s)}${s.obs?' · '+D.obs:''}</small>`,S.cur]);toast('✓ '+D.saved);const n=nextI();if(n>=0&&!S.tr)later(6000,()=>notify('🛏️',D.nNext[0],`${D.room} ${P[n].room}: `+D.nNext[1](P[n].n)))},
 nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=['list','patient']},
 next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=['list','patient']},
