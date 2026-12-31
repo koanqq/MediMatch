@@ -15,7 +15,7 @@ button:focus-visible,h1:focus-visible,.sw:focus-visible{outline:3px solid #b3590
 #ph{position:relative;width:390px;height:844px;background:#fff;border-radius:40px;box-shadow:0 0 0 10px #1a1a1a;overflow:hidden;display:flex;flex-direction:column;font-size:16px;flex:none;margin:10px 0}
 #ph.big{font-size:19px}
 .hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:2px solid #1a1a1a}
-.hd button{position:relative;flex:none;margin-left:-4px;width:36px;height:36px;min-height:0;min-width:0;padding:0;border:0;border-radius:50%;background:#e3edf8;font-size:1.15em;line-height:1}.hd button::after{content:"";position:absolute;inset:-6px}
+.hd button{position:relative;flex:none;margin-left:-4px;width:36px;height:36px;min-height:0;min-width:0;padding:0;border:0;border-radius:50%;background:#e3edf8;font-size:1.15em;line-height:1}.hd button svg{width:20px;height:20px;display:block;margin:auto}.hd button::after{content:"";position:absolute;inset:-6px}
 .hd h1{margin:0;font-size:1.25em;line-height:1.15}
 #mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-x:hidden}
 #mn>*{flex-shrink:0}
@@ -143,7 +143,7 @@ check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ch
 const LANG='en';
 const D={
 en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Plan and add-ons',plan:'Subscription',help:'Help after an error',proto:'Protocol',stats:'Ward statistics',train:'Practice round',doc:'Documentation',log:'Progress',more:'More'},
-tabs:['Patients','Progress','More'],back:'Back',
+tabs:['Patients','Progress','More'],back:'Back',home:'Home',
 welcome:'The nurse’s best friend on every medication round',start:'Start round',
 sortRoom:'By room',sortAZ:'By A–Z',sortBy:'Sort',sortCat:'By category',room:'Room',years:'years',medsNow:'meds now',medNow:'med now',stTodo:'○ Pillbox to prepare',stWarn:'⚠ Check needed',stReady:'▣ Pillbox ready, give at bedside',stDone:'✓ Given and documented',
 allDone:'✓ All medication for this round has been given.',
@@ -180,7 +180,7 @@ w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitor
 shape:{round:'round',oval:'oval',oblong:'oblong',capsule:'capsule'},col:{white:'white',dyellow:'dark yellow',blue:'blue',yellow:'yellow',pink:'pink',lblue:'light blue',redwhite:'red and white'},
 fmt:(c,s,k)=>k?`${c} ${s}`:`${c}, ${s} tablet`,q:['“','”'],look:'Looks like:'},
 de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Pillenbox stellen',label:'Pillenbox-Barcode',bed:'Am Patientenbett',addons:'Abo und Zusatzfunktionen',plan:'Abonnement',help:'Hilfe nach einem Fehler',proto:'Protokoll',stats:'Stationsstatistik',train:'Übungsrunde',doc:'Dokumentation',log:'Fortschritt',more:'Mehr'},
-tabs:['Patienten','Fortschritt','Mehr'],back:'Zurück',
+tabs:['Patienten','Fortschritt','Mehr'],back:'Zurück',home:'Startseite',
 welcome:'Der beste Freund der Pflege bei jeder Medikamentenrunde',start:'Runde starten',
 sortRoom:'Nach Zimmer',sortAZ:'Nach A–Z',sortBy:'Sortieren',sortCat:'Nach Kategorie',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',medNow:'Medikament jetzt',stTodo:'○ Pillenbox stellen',stWarn:'⚠ Prüfung nötig',stReady:'▣ Pillenbox bereit, am Bett geben',stDone:'✓ Gegeben und dokumentiert',
 allDone:'✓ Alle Medikamente dieser Runde wurden gegeben.',
@@ -300,9 +300,12 @@ const today=()=>new Date().toLocaleDateString(LANG=='de'?'de-DE':'en-GB');
 function nextP(){return order().find(i=>!S.pt[i].done&&!S.pt[i].prep)??-1}
 function scan(f){const o=document.createElement('div');o.className='scan';o.innerHTML=`<div><span class="bc" style="display:block"></span></div>${D.scanning}`;$('#ph').append(o);setTimeout(()=>{o.remove();f();render()},900)}
 function nextI(){return order().find(i=>!S.pt[i].done)??-1}
+// the header button shows a house on a main page that returns to the welcome screen, and an arrow where it goes back one page
+const HOME='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/></svg>';
+const toHome=()=>S.st.length==1&&(!S.tr||S0.st[0]=='welcome');
 function render(){const cur=S.st.at(-1),[c,a]=V[cur](),tabs=[['list','🛏️'],['log','📋'],['more','⋯']];
 $('#ph').className=(S.big?'big':'')+(S.tr?' tr':'')+(cur=='welcome'?' home':'');
-$('#hd').innerHTML=cur=='welcome'?'':`<button data-a="back" aria-label="${D.back}"><span aria-hidden="true">←</span></button><h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
+$('#hd').innerHTML=cur=='welcome'?'':`<button data-a="back" aria-label="${toHome()?D.home:D.back}">${toHome()?HOME:'<span aria-hidden="true">←</span>'}</button><h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
 $('#pb').innerHTML=S.tr?`<div class="tb"><span>${D.trainBar}</span>${b('trainend',D.trainEnd)}</div>`:'';$('#mn').innerHTML=c;$('#ac').innerHTML=a;
 $('#cf').innerHTML=S.sure?`<div role="alertdialog" aria-modal="true" aria-labelledby="cfq" aria-describedby="cft"><h2 id="cfq">${D.endQ}</h2><p id="cft">${D.endT}</p>${b('endno',D.endNo)}${b('endyes',D.end,'y1')}</div>`:'';['hd','pb','mn','ac','tb'].forEach(i=>$('#'+i).inert=!!S.sure);
 $('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
