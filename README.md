@@ -22,7 +22,7 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 
 ## Add-ons
 
-The hospital's subscription decides which add-ons are active. In the prototype, *More → Plan and add-ons* only shows the current plan, the active add-ons and the ones that are not active. *Change subscription plan* on that page opens the plans: Basic (no add-ons), Flex (choose one by one) and Complete (all add-ons). The plan names are demo data.
+The hospital's subscription decides which add-ons are active. In the prototype, *More → Plan and add-ons* only shows the current plan, the active add-ons and the ones that are not active. *Change plan* at the top right of that page opens the plans: Basic (no add-ons), Flex (choose one by one) and Complete (all add-ons). The plan names are demo data.
 
 - **Support level flag:** marks patients who need supervised intake.
 - **Order delay alert:** reminds the team when an order is still open.
