@@ -57,6 +57,8 @@ A clickable smartphone prototype, available in **English** and **German**. Pick 
 
 **Run locally:** download the file for your language and open it in any browser. No installation needed.
 
+**Updates:** the online prototype checks for a newer version each time it is opened and loads it by itself. A round in progress is never interrupted; the new version then loads when the round is ended.
+
 The prototype shows how hospital nurses use MediMatch during a medication round (demo patients, morning round):
 
 1. **Round overview:** patients with status (pillbox to prepare, check needed, pillbox ready, given).
