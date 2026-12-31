@@ -101,6 +101,7 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 .sl{flex:none;margin-left:auto;width:56px;height:32px;padding:3px;border-radius:16px;border:2px solid #4a4a4a;background:#fff}
 .sl::before{content:'';display:block;width:22px;height:22px;border-radius:50%;background:#4a4a4a}
 [aria-checked=true]>.sl{background:var(--gn);border-color:var(--gn)}[aria-checked=true]>.sl::before{background:#fff;transform:translateX(24px)}
+#rm{position:relative;overflow:hidden}#rm i{position:absolute;left:0;bottom:0;width:100%;height:6px;background:#0a7a5e;transform-origin:left;animation:rm linear both}@keyframes rm{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style></head><body>
 <div id="demo" role="region" aria-label="Benachrichtigungen" aria-live="polite"></div>
 <div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="t" role="status" hidden></div></div>
@@ -190,6 +191,7 @@ const REAL=P,TRAIN=[
 // intake hints: based on German product information (Fachinformation)
 const MEAL={Lacosamid:'any',Levetiracetam:'any',Cortison:'with',Pantoprazol:'pre',Ibuprofen:'with',Cefuroxim:'post',Donepezil:'any',Metformin:'with',Ramipril:'any',Bisoprolol:'any','Alendronsäure':'fast'};
 const LOGO=k=>`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f86dd"/><stop offset="1" stop-color="#0b4f9c"/></linearGradient><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17a589"/><stop offset="1" stop-color="#0a7a5e"/></linearGradient></defs><g transform="rotate(-45 60 60)"><path d="M58 34H34a26 26 0 0 0 0 52H58Z" fill="url(#${k}a)"/><path d="M62 34H86a26 26 0 0 1 0 52H62Z" fill="url(#${k}b)"/><path d="M30 42H52" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><path d="M68 42H88" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/></g><path d="M38 62L54 78L84 44" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const REM=3000; // countdown after "Remind physician", in ms
 const $=s=>document.querySelector(s),b=(a,t,c='',dis=0)=>`<button data-a="${a}" class="${c}"${dis?' disabled':''}>${t}</button>`;
 let S,seen;
 const init=()=>({cnt:{pkg:0,pb:0},ad:{flag:1,delay:1,roles:1,perio:1,help:1,train:1},rem:0,hp:{},st:['welcome'],sort:'room',cur:0,big:0,log:[],pt:P.map(()=>({ack:0,k:0,sc:{},err:'',prep:0,wb:0,pb:0,obs:0,by:0,done:0,tl:[],q:-1,qf:0}))});
@@ -215,7 +217,7 @@ const intake=()=>{const p=cp(),ms=due(p),k=ms.map(m=>MEAL[m[0]]);return `<div cl
 const quizBox=()=>{const q=D.quiz[S.cur],s=cs();return `<div class="box t"><b>${D.quizT}</b><br>${q[0]}</div>`+(s.q==q[2]?`<div class="box g">${D.right} ${q[3]}</div>`:(s.q>=0?`<div class="box y" role="alert">${D.wrongA}</div>`:'')+q[1].map((x,i)=>b('quiz:'+i,x)).join(''))};
 const V={
 welcome:()=>[`<div class="wel"><h1 class="logo" tabindex="-1"><span>Medi</span><span>Match</span></h1><div class="sym">${LOGO('w')}</div><p class="slog">${D.welcome}</p></div>`,b('start',D.start,'p')+(S.ad.train?b('train',D.trainBtn,'pr'):'')],
-list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${S.tr?D.trainDone(S.pt.filter(s=>!s.qf).length,P.length):D.allDone}</div>`+(S.tr?b('again',D.trainAgain)+b('trainend',D.trainEnd):''):'')+(S.ad.delay&&!S.tr?`<div class="box y">${D.delayT}</div>`+(S.rem?`<div class="box g" id="rm">${D.reminded}</div>`:b('remind',D.remind)):'')+
+list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${S.tr?D.trainDone(S.pt.filter(s=>!s.qf).length,P.length):D.allDone}</div>`+(S.tr?b('again',D.trainAgain)+b('trainend',D.trainEnd):''):'')+(S.ad.delay&&!S.tr?`<div class="box y">${D.delayT}</div>`+(S.rem?`<div class="box g" id="rm">${D.reminded}<i aria-hidden="true" style="animation-duration:${REM}ms;animation-delay:${S.rem-Date.now()}ms"></i></div>`:b('remind',D.remind)):'')+
 order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]} · ${due(p).length} ${due(p).length==1?D.medNow:D.medsNow}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
 patient:()=>{const p=cp(),other=p.meds.filter(m=>!m[2][R]);return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+extra()+
 `<h2>${D.nowRound}</h2>`+due(p).map(m=>row(m)).join('')+intake()+(other.length?`<h2>${D.laterRound}</h2>`+other.map(m=>row(m,1)).join(''):''),
@@ -281,7 +283,7 @@ nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=['list','patient
 next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=['list','patient']},
 tolist:()=>S.st=['list'],
 big:()=>S.big=!S.big,
-addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>{const q=S;q.rem=1;setTimeout(()=>{q.rem=0;const r=$('#rm');if(r)r.outerHTML=b('remind',D.remind)},3000)},
+addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>{const q=S;q.rem=Date.now();setTimeout(()=>{q.rem=0;const r=$('#rm');if(r)r.outerHTML=b('remind',D.remind)},REM)},
 help:()=>{S.hp={};S.st.push('help')},hp:()=>S.hp[v]=1,
 end:()=>{clearTimeout(later.h);clearN();S=init()},
 ntx:()=>clearN()}[k]||(()=>{}))();render()}
