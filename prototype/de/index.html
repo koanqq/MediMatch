@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fa%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f86dd%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b4f9c%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22fb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317a589%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a7a5e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22rotate%28-45%2060%2060%29%22%3E%3Cpath%20d%3D%22M58%2034H34a26%2026%200%200%200%200%2052H58Z%22%20fill%3D%22url%28%23fa%29%22/%3E%3Cpath%20d%3D%22M62%2034H86a26%2026%200%200%201%200%2052H62Z%22%20fill%3D%22url%28%23fb%29%22/%3E%3Cpath%20d%3D%22M30%2042H52%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M68%2042H88%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M38%2062L54%2078L84%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <title>MediMatch – klickbarer Prototyp</title>
-<style>
+<style id="css">
 *{box-sizing:border-box}
 body{margin:0;padding:16px;font:16px/1.4 system-ui,Arial,sans-serif;background:#dfe3ea;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:24px}
 button{font:inherit;font-weight:600;min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;cursor:pointer}
@@ -106,7 +106,23 @@ button.pr{border:2px solid #b45309;color:#8a3d00;background:#fff8f0}#ph.home #ac
 </style></head><body>
 <div id="demo" role="region" aria-label="Benachrichtigungen" aria-live="polite"></div>
 <div id="ph"><div id="hd" class="hd"></div><div id="mn"></div><div id="ac"></div><nav id="tb" aria-label="Hauptnavigation"></nav><div id="t" role="status" hidden></div></div>
-<script>
+<script id="js">
+// Self-update: compares this page with the published one, so no version number has to be kept up to date.
+// Nothing happens in a downloaded file, offline, or if the reload would interrupt a round (fresh() is false).
+const update=(()=>{
+const key=d=>['title','#css','main','#demo','#ph','#js'].map(q=>d.querySelector(q)?.outerHTML).join('');
+const own=key(document);let found='',told='';
+const apply=(fresh,notice)=>{if(!found)return;
+if(!fresh()){if(told!=found){told=found;notice()}return}
+try{ // reload only once per version and tab, so it can never loop
+const id=[...found].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)+';',k='mm-update:'+location.pathname,tried=sessionStorage.getItem(k)||'';
+if((';'+tried).includes(';'+id))return;sessionStorage.setItem(k,tried+id)}catch{return}
+location.reload()};
+return{apply,watch(fresh,notice){if(!location.protocol.startsWith('http'))return;
+const check=async()=>{try{const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;
+const d=new DOMParser().parseFromString(await r.text(),'text/html');if(!d.querySelector('#js'))return;
+const k=key(d);found=k==own?'':k;apply(fresh,notice)}catch{}};
+check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}}})();
 const LANG='de';
 const D={
 en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Add-ons',help:'After an error',proto:'Protocol',stats:'Ward analysis',train:'Practice mode',doc:'Documentation',log:'Handover',more:'More'},
@@ -124,7 +140,7 @@ docInfo:'The administration has been saved.',patientL:'Patient',time:'Time',chec
 saved:'Documentation saved',next:'Next patient',toList:'Back to round',
 logEmpty:'No documentation yet this round.',logEntry:'given and documented',
 big:'Larger text',disp:'Display',on:'✓ On',off:'✗ Off',end:'End round',bgToast:'Prototype: the app would move to the background here.',
-nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their medication`],dismiss:'Tap to dismiss',
+nNew:['New version available','It loads by itself when you end the round (More → End round).'],nRx:['Prescription changed','Helga Schneider (Room 101): Lacosamid reduced to 100 mg'],nNext:['Next patient',n=>`${n} is waiting for their medication`],dismiss:'Tap to dismiss',
 before:'surgery tomorrow',addons:'Add-ons',addonsShort:'Overview, switch on or off',addonsInfo:'The hospital decides which add-ons are active. Tap to switch on or off.',
 ad:{flag:['Support level flag','Marks patients who need supervised intake.'],delay:['Order delay alert','Reminds the team when an order is still open.'],roles:['Roles and training levels','Records delegated tasks with the supervising nurse.'],perio:['Perioperative medication','Reminders before and after surgery: continue, pause or ask the physician.'],help:['Support after an error','Shows the next steps and where nurses can find support.'],train:['Practice mode','Trainees practise the round with fictional patients and practice codes.']},
 flagT:'Supervised intake: stay until the medication has been swallowed.',delayT:'⏱ Order still open: a dose change for Elif Yilmaz (Room 103) was requested 2 hours ago.',remind:'Remind physician',reminded:'✓ Physician reminded',
@@ -160,7 +176,7 @@ docInfo:'Die Gabe wurde gespeichert.',patientL:'Patient:in',time:'Uhrzeit',check
 saved:'Dokumentation gespeichert',next:'Nächste:r Patient:in',toList:'Zurück zur Runde',
 logEmpty:'In dieser Runde noch keine Dokumentation.',logEntry:'gegeben und dokumentiert',
 big:'Schrift größer',disp:'Anzeige',on:'✓ An',off:'✗ Aus',end:'Runde beenden',bgToast:'Prototyp: Hier würde die App in den Hintergrund wechseln.',
-nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
+nNew:['Neue Version verfügbar','Sie wird geladen, sobald Sie die Runde beenden (Mehr → Runde beenden).'],nRx:['Verordnung geändert','Helga Schneider (Zimmer 101): Lacosamid auf 100 mg reduziert'],nNext:['Nächste:r Patient:in',n=>`${n} wartet auf die Medikamente`],dismiss:'Zum Schließen tippen',
 before:'Operation morgen',addons:'Zusatzfunktionen',addonsShort:'Übersicht, ein- und ausschalten',addonsInfo:'Das Krankenhaus entscheidet, welche Zusatzfunktionen aktiv sind. Zum Ein- und Ausschalten tippen.',
 ad:{flag:['Unterstützungsstufe','Markiert Patient:innen, die eine beaufsichtigte Einnahme brauchen.'],delay:['Verzögerungs-Hinweis','Erinnert das Team, wenn eine Anordnung noch offen ist.'],roles:['Rollen und Ausbildungsstufen','Hält delegierte Aufgaben mit der Aufsicht fest.'],perio:['Perioperative Medikation','Erinnerungen vor und nach der OP: weitergeben, pausieren oder ärztlich klären.'],help:['Hilfe nach einem Fehler','Zeigt die nächsten Schritte und wo Pflegekräfte Unterstützung finden.'],train:['Übungsmodus','Auszubildende üben die Runde mit erfundenen Patient:innen und Übungscodes.']},
 flagT:'Beaufsichtigte Einnahme: dabeibleiben, bis die Medikamente geschluckt sind.',delayT:'⏱ Anordnung noch offen: Eine Dosisänderung für Elif Yilmaz (Zimmer 103) wurde vor 2 Stunden angefragt.',remind:'Arzt/Ärztin erinnern',reminded:'✓ Arzt/Ärztin erinnert',
@@ -294,7 +310,8 @@ big:()=>S.big=!S.big,
 addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>{const q=S;q.rem=Date.now();setTimeout(()=>{q.rem=0;const r=$('#rm');if(r)r.outerHTML=b('remind','<span aria-hidden="true">🔔</span> '+D.remind,'rb')},REM)},
 help:()=>{S.hp={};S.st.push('help')},hp:()=>S.hp[v]=1,
 end:()=>{clearTimeout(later.h);clearN();S=init()},
-ntx:()=>clearN()}[k]||(()=>{}))();render()}
+ntx:()=>clearN()}[k]||(()=>{}))();if(k!='end')S.used=1;render();update.apply(fresh,newNote)}
+const fresh=()=>!S.used,newNote=()=>notify('🔄',D.nNew[0],D.nNew[1]); // used: something was tapped since the start or the last "End round"
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a)});
-S=init();render();
+S=init();render();update.watch(fresh,newNote);
 </script></body></html>
