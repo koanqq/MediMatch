@@ -13,7 +13,7 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 
 ## How MediMatch works
 
-1. **Select patient** – the nurse opens the patient's prescription (sorted by room or alphabetically). Warnings are shown first.
+1. **Select patient** – the nurse opens the patient's prescription (sorted by room, alphabetically or by category, with *check needed* first). Warnings are shown first.
 2. **Prepare the pillbox** – the nurse scans each medication package, and the app compares it with the order.
 3. **Compare the tablets** – for every medication, the app shows image, colour, shape, imprint and number of tablets. Hospital pharmacies also use comparison images (Schlosser, 2018). The prototype uses simple drawings; for a real product, photos could be licensed, for example from ABDATA Plus X (ABDATA, 2026).
 4. **Pillbox barcode** – each pillbox gets a barcode for one patient, one day and one time slot.
