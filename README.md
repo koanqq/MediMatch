@@ -18,7 +18,7 @@ Final project for the course **Digital Health Engineering and Entrepreneurial In
 3. **Compare the tablets** – for every medication, the app shows image, colour, shape, imprint and number of tablets. Hospital pharmacies also use comparison images (Schlosser, 2018). The prototype uses simple drawings; for a real product, photos could be licensed, for example from ABDATA Plus X (ABDATA, 2026).
 4. **Pillbox barcode** – each pillbox gets a barcode for one patient, one day and one time slot.
 5. **Scan at the bedside** – the nurse scans the wristband and the pillbox. The app checks the five rights: patient, medication, dose, route and time.
-6. **Document** – one tap confirms the administration. Delegated tasks are recorded with the supervising nurse. The *Progress* tab shows what is still to give and what has been given.
+6. **Document** – one tap confirms the administration. Delegated tasks are recorded with the supervising nurse. The *Progress* tab shows how far the round is, who still needs medication (most urgent first) and what has been given.
 
 ## Add-ons
 
