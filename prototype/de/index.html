@@ -15,7 +15,7 @@ button:focus-visible,h1:focus-visible,.sw:focus-visible{outline:3px solid #b3590
 #ph{position:relative;width:390px;height:844px;background:#fff;border-radius:40px;box-shadow:0 0 0 10px #1a1a1a;overflow:hidden;display:flex;flex-direction:column;font-size:16px;flex:none;margin:10px 0}
 #ph.big{font-size:19px}
 .hd{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:2px solid #1a1a1a}
-.hd button{position:relative;margin-left:-4px;min-height:32px;min-width:0;padding:3px 9px;border-width:1px;border-radius:9px;font-size:.82em;white-space:nowrap}.hd button::after{content:"";position:absolute;inset:-9px -6px}
+.hd button{position:relative;flex:none;margin-left:-4px;width:36px;height:36px;min-height:0;min-width:0;padding:0;border:0;border-radius:50%;background:#e3edf8;font-size:1.15em;line-height:1}.hd button::after{content:"";position:absolute;inset:-6px}
 .hd h1{margin:0;font-size:1.25em}
 #mn{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-x:hidden}
 #mn>*{flex-shrink:0}
@@ -126,7 +126,7 @@ check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)ch
 const LANG='de';
 const D={
 en:{title:{welcome:'MediMatch',list:'Morning round',patient:'Prescription',fill:'Prepare pillbox',label:'Pillbox barcode',bed:'At the bedside',addons:'Add-ons',help:'After an error',proto:'Protocol',stats:'Ward analysis',train:'Practice mode',doc:'Documentation',log:'Progress',more:'More'},
-tabs:['Patients','Progress','More'],back:'← Back',
+tabs:['Patients','Progress','More'],back:'Back',
 welcome:'The nurse’s best friend on every medication round',start:'Start round',
 sortRoom:'By room',sortAZ:'By A–Z',sortBy:'Sort',sortCat:'By category',room:'Room',years:'years',medsNow:'meds now',medNow:'med now',stTodo:'○ Pillbox to prepare',stWarn:'⚠ Check needed',stReady:'▣ Pillbox ready, give at bedside',stDone:'✓ Given and documented',
 allDone:'✓ All medication for this round has been given.',
@@ -162,7 +162,7 @@ w1:'Pantoprazol is missing in the evening. With cortisone, proton pump inhibitor
 shape:{round:'round',oval:'oval',oblong:'oblong',capsule:'capsule'},col:{white:'white',dyellow:'dark yellow',blue:'blue',yellow:'yellow',pink:'pink',lblue:'light blue',redwhite:'red and white'},
 fmt:(c,s,k)=>k?`${c} ${s}`:`${c}, ${s} tablet`,q:['“','”'],look:'Looks like:'},
 de:{title:{welcome:'MediMatch',list:'Morgenrunde',patient:'Verordnung',fill:'Pillenbox stellen',label:'Pillenbox-Barcode',bed:'Am Patientenbett',addons:'Zusatzfunktionen',help:'Nach einem Fehler',proto:'Protokoll',stats:'Auswertung',train:'Übungsmodus',doc:'Dokumentation',log:'Fortschritt',more:'Mehr'},
-tabs:['Patienten','Fortschritt','Mehr'],back:'← Zurück',
+tabs:['Patienten','Fortschritt','Mehr'],back:'Zurück',
 welcome:'Der beste Freund der Pflege bei jeder Medikamentenrunde',start:'Runde starten',
 sortRoom:'Nach Zimmer',sortAZ:'Nach A–Z',sortBy:'Sortieren',sortCat:'Nach Kategorie',room:'Zimmer',years:'Jahre',medsNow:'Medikamente jetzt',medNow:'Medikament jetzt',stTodo:'○ Pillenbox stellen',stWarn:'⚠ Prüfung nötig',stReady:'▣ Pillenbox bereit, am Bett geben',stDone:'✓ Gegeben und dokumentiert',
 allDone:'✓ Alle Medikamente dieser Runde wurden gegeben.',
@@ -275,7 +275,7 @@ function scan(f){const o=document.createElement('div');o.className='scan';o.inne
 function nextI(){return order().find(i=>!S.pt[i].done)??-1}
 function render(){const cur=S.st.at(-1),[c,a]=V[cur](),tabs=[['list','🛏️'],['log','📋'],['more','⋯']];
 $('#ph').className=(S.big?'big':'')+(S.tr?' tr':'')+(cur=='welcome'?' home':'');
-$('#hd').innerHTML=cur=='welcome'?'':b('back',D.back)+`<h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
+$('#hd').innerHTML=cur=='welcome'?'':`<button data-a="back" aria-label="${D.back}"><span aria-hidden="true">←</span></button><h1 tabindex="-1">${D.title[cur]}</h1><span class="mk">${LOGO('h')}</span>`;
 $('#mn').innerHTML=(S.tr?`<div class="tb">${D.trainBar}</div>`:'')+c;$('#ac').innerHTML=a;
 $('#tb').innerHTML=cur=='welcome'?'':tabs.map(([id,i],k)=>`<button data-a="tab:${id}"${(S.st[0]==id)?' aria-current="page"':''}><span aria-hidden="true">${i}</span>${D.tabs[k]}</button>`).join('');
 if(cur!=seen){seen=cur;$('#mn').scrollTop=0;$('h1').focus()}bindSwipe()}
