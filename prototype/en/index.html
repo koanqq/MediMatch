@@ -215,7 +215,7 @@ const intake=()=>{const p=cp(),ms=due(p),k=ms.map(m=>MEAL[m[0]]);return `<div cl
 const quizBox=()=>{const q=D.quiz[S.cur],s=cs();return `<div class="box t"><b>${D.quizT}</b><br>${q[0]}</div>`+(s.q==q[2]?`<div class="box g">${D.right} ${q[3]}</div>`:(s.q>=0?`<div class="box y" role="alert">${D.wrongA}</div>`:'')+q[1].map((x,i)=>b('quiz:'+i,x)).join(''))};
 const V={
 welcome:()=>[`<div class="wel"><h1 class="logo" tabindex="-1"><span>Medi</span><span>Match</span></h1><div class="sym">${LOGO('w')}</div><p class="slog">${D.welcome}</p></div>`,b('start',D.start,'p')+(S.ad.train?b('train',D.trainBtn,'pr'):'')],
-list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${S.tr?D.trainDone(S.pt.filter(s=>!s.qf).length,P.length):D.allDone}</div>`+(S.tr?b('again',D.trainAgain)+b('trainend',D.trainEnd):''):'')+(S.ad.delay&&!S.tr?S.rem?`<div class="box g">${D.reminded}</div>`:`<div class="box y">${D.delayT}</div>`+b('remind',D.remind):'')+
+list:()=>{const all=S.pt.every(s=>s.done);return[`<div class="seg"><button data-a="sort:room" aria-pressed="${S.sort=='room'}">${D.sortRoom}</button><button data-a="sort:az" aria-pressed="${S.sort=='az'}">${D.sortAZ}</button></div>`+(all?`<div class="box g">${S.tr?D.trainDone(S.pt.filter(s=>!s.qf).length,P.length):D.allDone}</div>`+(S.tr?b('again',D.trainAgain)+b('trainend',D.trainEnd):''):'')+(S.ad.delay&&!S.tr?`<div class="box y">${D.delayT}</div>`+(S.rem?`<div class="box g" id="rm">${D.reminded}</div>`:b('remind',D.remind)):'')+
 order().map(i=>{const p=P[i],[c,t]=status(i);return `<button data-a="open:${i}" class="pt"><span>${D.room} ${p.room} · ${p.n}</span><small class="mut">${p.age} ${D.years} · ${D[p.info]} · ${due(p).length} ${due(p).length==1?D.medNow:D.medsNow}</small><span class="box ${c}" style="padding:4px 8px">${t}</span></button>`}).join(''),'']},
 patient:()=>{const p=cp(),other=p.meds.filter(m=>!m[2][R]);return[`<h2>${p.n}</h2><p class="mut">${D.room} ${p.room} · ${p.age} ${D.years} · ${D[p.info]}</p>`+warnBox()+extra()+
 `<h2>${D.nowRound}</h2>`+due(p).map(m=>row(m)).join('')+intake()+(other.length?`<h2>${D.laterRound}</h2>`+other.map(m=>row(m,1)).join(''):''),
@@ -281,7 +281,7 @@ nextprep:()=>{S.cur=nextP();if(!cs().tl.length)ev('order');S.st=['list','patient
 next:()=>{S.cur=nextI();if(!cs().tl.length)ev('order');S.st=['list','patient']},
 tolist:()=>S.st=['list'],
 big:()=>S.big=!S.big,
-addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>S.rem=1,
+addons:()=>S.st.push('addons'),ad:()=>S.ad[v]=!S.ad[v],remind:()=>{const q=S;q.rem=1;setTimeout(()=>{q.rem=0;const r=$('#rm');if(r)r.outerHTML=b('remind',D.remind)},3000)},
 help:()=>{S.hp={};S.st.push('help')},hp:()=>S.hp[v]=1,
 end:()=>{clearTimeout(later.h);clearN();S=init()},
 ntx:()=>clearN()}[k]||(()=>{}))();render()}
