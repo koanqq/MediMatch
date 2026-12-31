@@ -28,8 +28,8 @@ The hospital's subscription decides which add-ons are active. In the prototype, 
 - **Order delay alert:** reminds the team when an order is still open.
 - **Roles and training levels:** records delegated tasks with the supervising nurse.
 - **Perioperative medication:** reminders before and after surgery, based on the table by *Stationsapotheker:in NRW* (2025). The physician decides.
-- **Practice mode:** trainees practise the round with fictional patients, practice codes and short questions. Practice data stay separate from the real documentation. An *End practice* button (German: *Übung beenden*) stays visible at the top the whole time.
-- **Support after an error:** protect the patient, report the event, get support. In a German survey, 60% of nurses had been a "second victim" at least once (Strametz et al., 2021).
+- **Practice round:** trainees practise the round with fictional patients, practice codes and short questions. Practice data stay separate from the real documentation. An *End practice* button (German: *Übung beenden*) stays visible at the top the whole time.
+- **Help after an error:** protect the patient, report the event, get support. In a German survey, 60% of nurses had been a "second victim" at least once (Strametz et al., 2021).
 
 ## Technical concept
 
@@ -69,9 +69,10 @@ The prototype shows how hospital nurses use MediMatch during a medication round 
 6. **Progress:** which patients still need their medication, and what has been given (lists *Still to give* and *Given*).
 7. **Protocol:** every scan, alert and reaction with time, place and person. If a medically necessary key measure is not documented, German law presumes that it did not take place (§ 630h (3) BGB).
 8. **Intake instructions:** before, with or after a meal, and how much water.
-9. **After an error:** next steps and support for the nurse.
-10. **Practice mode:** can be started directly on the start screen with *Practise* (German: *Üben*).
+9. **Help after an error:** next steps and support for the nurse.
+10. **Practice round:** can be started directly on the start screen with *Practise* (German: *Üben*).
 11. **Larger text:** a display setting for easier reading, switched on or off under *More → Display* (German: *Mehr → Anzeige*).
+12. **More:** *Help after an error* and *Practice round* under *Support*, *Ward statistics* and *Add-ons* under *Ward*, then the display setting and *End round*.
 
 All scans are **simulated**; no camera is used. The dashed "Demo" buttons show what happens when a wrong package or a wrong pillbox is scanned.
 
